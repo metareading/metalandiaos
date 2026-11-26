@@ -1196,7 +1196,8 @@ html.reduce .i4-heart .cta{animation:none}
     #o8 .o8s .gl{fill:none;stroke:rgba(232,199,126,.85);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     #o8 .o8s.hot .gl{stroke:#ffb4a8}
     #o8 .o8s .med .ring{fill:#171210;stroke:rgba(232,199,126,.6);stroke-width:1.6}
-    #o8 .o8s .sp{font-family:var(--serif);font-size:14px;fill:#fff5d6;pointer-events:none}
+    #o8 .o8s .sp{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.01em;fill:#fff5d6;stroke:#140c0a;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}   /* MET-1979 r4 · дума 15.11 „на самите парчета … да пише Оплакване, Обясняване и тн - това Среда и Любов е излишна информация“ (курсът · MET-2517 r2) */
+    #o8svg image[clip-path],#o8svg text.ag{display:none!important}   /* MET-1979 r4 · дума 15.11 „B · hide the kids“ (курсът · MET-2425) */
     #o8 .o8s .ag{font-family:var(--sans);font-size:12.4px;letter-spacing:.02em;fill:rgba(240,235,224,.8);pointer-events:none}
     #o8 .o8dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
     #o8 .o8m{position:absolute;z-index:3;width:12.6%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#120d0b;-webkit-appearance:none;appearance:none;box-shadow:0 0 0 2px #c4281c,0 0 16px 3px rgba(224,60,40,.8);-webkit-tap-highlight-color:transparent}
@@ -4985,15 +4986,17 @@ function lights(k){ if(STILL||!wheel.animate) return; const c=chips[k], w=wheel.
   for(let q=0;q<3;q++){ const e=document.createElement('i'); e.className='o8seed'; wheel.appendChild(e); const mx=(sx+tx)/2+(q-1)*26, my=(sy+ty)/2-(q===1?20:-10), kf=[];
     for(let j=0;j<=8;j++){ const t=j/8, u=1-t; kf.push({transform:'translate('+(u*u*sx+2*u*t*mx+t*t*tx).toFixed(1)+'px,'+(u*u*sy+2*u*t*my+t*t*ty).toFixed(1)+'px) scale('+(1+.5*Math.sin(Math.PI*t)).toFixed(2)+')',opacity:j===8?0:1}) }
     const an=e.animate(kf,{duration:760+q*60,delay:q*40,easing:'cubic-bezier(.42,0,.22,1)',fill:'both'}); an.onfinish=()=>e.remove() } }
-function arrive(k){ if(arrived.indexOf(k)>=0) return; arrived.push(k); const c=chips[k]; c.hidden=false; if(!STILL){ void c.offsetWidth; c.classList.add('in') } ctl.dataset.arrived=arrived.length; mark(k); lights(k); if(!(sel>=0&&met[sel])) select(k); burst(k,46) }   /* докато четете срещнатия Антиагент (с причини или без), панелът не се сменя сам: новият проблем чака на колелото до докосването му · MET-1979: и не идва сам по таймер, докато не докоснете образа (беше 11 s) */
+function arrive(k){ if(arrived.indexOf(k)>=0) return; arrived.push(k); const c=chips[k]; c.hidden=false; if(!STILL){ void c.offsetWidth; c.classList.add('in') } ctl.dataset.arrived=arrived.length; mark(k); lights(k); if(!(sel>=0&&met[sel])) select(k); burst(k,46); clearTimeout(tmr); if(arrived.length<8) tmr=setTimeout(()=>{ if(inview) next() },STILL?0:1500) }   /* MET-1979 r4 · дума 15.11 „да се сменят динамично през няколко секунди (2 или 3)“: следващият проблем идва на 1,5 s · докато четете срещнатия Антиагент (с причини или без), панелът не се сменя сам: новият проблем чака на колелото до докосването му · MET-1979: и не идва сам по таймер, докато не докоснете образа (беше 11 s) */
 function next(){ const k=ORDER.filter(j=>arrived.indexOf(j)<0)[0]; if(k!==undefined) arrive(k) }
 function meet(k){ if(arrived.indexOf(k)<0) return; const first=!met[k]; select(k); if(!first) return; met[k]=1; save(); mark(k); select(k); burst(k,70);
   const gi=GROUPS.findIndex(g=>g.ks.indexOf(k)>=0), g=GROUPS[gi]; if(g.ks.every(j=>met[j])){ const gm=G(); if(gm) gm.карта('о-'+(gi+1),chips[k]) }
-  clearTimeout(tmr); tmr=setTimeout(()=>{ if(inview) next() },STILL?0:350) }   /* MET-1979 · следващият идва след 350 ms (беше 1,5 s) */
+  clearTimeout(tmr); tmr=setTimeout(()=>{ if(inview) next() },STILL?0:1500) }   /* MET-1979 r4 · след докосване следващият идва на 1,5 s (курсът · MET-2517) */
 /* MET-1979 · по думата му: докоснеш ли проблем, панелът с причините идва в кадър (под колелото на телефон) */
 function seePanel(){ const r=panel.getBoundingClientRect(), need=r.bottom-(innerHeight-12), room=r.top-80; if(need>0&&room>0) scrollBy({top:Math.min(need,room),behavior:RM?'auto':'smooth'}) }
 chips.forEach(c=>c.addEventListener('click',()=>{ meet(+c.dataset.k); seePanel() }));
 /* MET-1979 · докосване на парче: целият сектор отваря проблема като образа му (преди отваряше само малкият образ) · iOS Safari не праща click към SVG група без свой слушател → късо докосване с pointer (<12 px · <700 ms) отваря веднага, а click-ът след него не се брои втори път */
+/* MET-1979 r4 · името на парчето = проблемът (от aria-label на образа му), не областта */
+wedges.forEach(w=>{ const tp=w.querySelector('text.sp textPath'), ch=chips[+w.dataset.k]; if(tp&&ch) tp.textContent=(ch.getAttribute('aria-label')||'').split(' · ')[0] });
 { let lastTap=0; const wedgeGo=k=>{ const c=chips[k]; if(c&&!c.hidden){ meet(k); seePanel() } };
   wedges.forEach((w,k)=>{ let p=null; w.style.cursor='pointer'; w.style.webkitTapHighlightColor='transparent';
     w.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY,t:performance.now()} });
@@ -5005,10 +5008,12 @@ function bloom(){ if(!ctx) return; fit(); for(let i=0;i<110&&P.length<260;i++){ 
 function start(){ if(started) return; started=true; ctl.dataset.state='assembled'; bloom();
   if(STILL){ ORDER.forEach(k=>{ if(arrived.indexOf(k)<0){ arrived.push(k); chips[k].hidden=false } mark(k) }); ctl.dataset.arrived=arrived.length; select(Object.keys(met).length?arrived[arrived.length-1]:ORDER[0]); return }   /* плакат: осемте Антиагенти наведнъж · нищо не мърда */
   Object.keys(met).map(Number).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).forEach(k=>{ arrived.push(k); chips[k].hidden=false; mark(k) }); if(arrived.length){ ctl.dataset.arrived=arrived.length; select(arrived[arrived.length-1]) }
-  setTimeout(()=>{ if(inview&&!arrived.some(j=>!met[j])) next() },RM?200:1700) }
+  setTimeout(()=>{ if(inview&&!arrived.some(j=>!met[j])) next() },RM?200:400) }   /* MET-1979 r4 · първият проблем идва на 0,4 s */
 /* ако колелото излезе от екрана тъкмо когато таймерът за следващия проблем се задейства, редът не бива да замръзва: връщането му на екрана го подема (флак на гейтовете под натоварване) */
-function resume(){ if(arrived.length<8&&!arrived.some(j=>!met[j])) setTimeout(()=>{ if(inview&&arrived.length<8&&!arrived.some(j=>!met[j])) next() },RM?200:900) }
+function resume(){ if(arrived.length<8&&!arrived.some(j=>!met[j])) setTimeout(()=>{ if(inview&&arrived.length<8&&!arrived.some(j=>!met[j])) next() },RM?200:600) }
 new IntersectionObserver(es=>es.forEach(e=>{ inview=e.isIntersecting; if(inview){ const was=started; start(); loop(); if(was) resume() } }),{threshold:.4}).observe(wheel);
+/* MET-1979 r4 · дума 15.11 „да се сменят като скролваме“: един проблем повече на всеки 140 px скрол, докато половината колело е в кадър (курсът · MET-2517) */
+{ let acc=0, sy=scrollY; addEventListener('scroll',()=>{ const y=scrollY; acc+=Math.abs(y-sy); sy=y; if(acc<140) return; acc=0; if(STILL||!inview||arrived.length>=8) return; const r=wheel.getBoundingClientRect(); if(Math.min(innerHeight,r.bottom)-Math.max(0,r.top)>=r.height/2){ clearTimeout(tmr); next() } },{passive:true}) }
 /* червените искри: прахът на проблема се вдига от образа му (2D платно · без WebGL) · златни искри при срещнатите */
 const P=[], ctx=STILL||!cv?null:cv.getContext('2d'); let W=0,H=0,dpr=1,last=0,raf=0;
 function fit(){ if(!ctx) return; const r=wheel.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr) }
@@ -5023,8 +5028,8 @@ function tick(t){ raf=0; if(!inview){ return } const dt=Math.min(.05,(t-last)/10
   ctx.globalCompositeOperation='source-over'; raf=requestAnimationFrame(tick) }
 addEventListener('resize',()=>{ W=0; PIN=0 });
 /* Р3 (дума 28.10): скролът държи на колелото, докато не се срещнат всичките осем; „два резки скрола“ = излизане надолу · reduced motion: никога не държи · клавиатурата не се прихваща · нагоре се скролва свободно */
-const flk=window.__i4flick(), skipEl=document.getElementById('o8skip'), BAR=72; let released=STILL, PIN=0;   /* точката на закотвяне се заключва при първото закотвяне (панелът сменя височина) */
-ctl.dataset.hold=STILL?'off':'armed';
+const flk=window.__i4flick(), skipEl=document.getElementById('o8skip'), BAR=72; let released=true, PIN=0;   /* MET-1979 r4 · дума 15.11 „да може да се продължи надолу лесно, а не да блокира“: колелото никога не държи страницата */   /* точката на закотвяне се заключва при първото закотвяне (панелът сменя височина) */
+ctl.dataset.hold='off';
 function letGo(){ if(released) return; released=true; ctl.dataset.hold='off'; if(skipEl) skipEl.hidden=true }
 function holdNow(dy,esc){ if(released) return false; if(nMet()>=8||esc){ letGo(); return false } if(dy<=0) return false;
   const r=ctl.getBoundingClientRect(), pin=PIN||Math.max(BAR,(innerHeight-r.height)/2), over=r.top-pin;

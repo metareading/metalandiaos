@@ -1197,7 +1197,7 @@ html.reduce .i4-heart .cta{animation:none}
     #o8 .o8s.hot .gl{stroke:#ffb4a8}
     #o8 .o8s .med .ring{fill:#171210;stroke:rgba(232,199,126,.6);stroke-width:1.6}
     #o8 .o8s .sp{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.01em;fill:#fff5d6;stroke:#140c0a;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}   /* MET-1979 r4 · дума 15.11 „на самите парчета … да пише Оплакване, Обясняване и тн - това Среда и Любов е излишна информация“ (курсът · MET-2517 r2) */
-    #o8svg image[clip-path],#o8svg text.ag{display:none!important}   /* MET-1979 r4 · дума 15.11 „B · hide the kids“ (курсът · MET-2425) */
+    #o8svg .med,#o8svg .gl,#o8svg image[clip-path],#o8svg text.ag{display:none!important}   /* MET-1979 r5 · дума 26.11 „no 8 kidchers - only Antiagents and 8Os“: без будечителите (образ · пръстен · знак · име) в парчетата */
     #o8 .o8s .ag{font-family:var(--sans);font-size:12.4px;letter-spacing:.02em;fill:rgba(240,235,224,.8);pointer-events:none}
     #o8 .o8dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
     #o8 .o8m{position:absolute;z-index:3;width:12.6%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#120d0b;-webkit-appearance:none;appearance:none;box-shadow:0 0 0 2px #c4281c,0 0 16px 3px rgba(224,60,40,.8);-webkit-tap-highlight-color:transparent}
@@ -4976,7 +4976,7 @@ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.met) s.met.f
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({met:Object.keys(met).map(Number)})) }catch(x){} };
 const nMet=()=>Object.keys(met).length;
 function select(k){ const d=byK(k); sel=k; img.src=img.src.replace(/m-[a-z]+\.webp/,d.art); img.dataset.cr=d.art_cr; srv.src=srv.src.replace(/o-[a-z]+\.webp/,d.img); srvn.textContent=d.servant; nameEl.textContent=d.o;
-  whoEl.innerHTML='<b>'+d.servant+'</b> · област '+d.sphere+' · отговаря '+d.agent;
+  whoEl.innerHTML='<b>'+d.servant+'</b>';   /* MET-1979 r5 · дума 26.11: само Антиагентът и О-то, без област и будечител */
   const on=!!met[k]; panel.dataset.state=on?'met':'teaser'; kEl.textContent='Антиагент '+(ORDER.indexOf(k)+1)+' от 8 · антиумение'; cntEl.textContent='Срещнати: '+nMet()+' от 8';
   causesEl.innerHTML=''; if(on) d.causes.forEach(c=>{ const li=document.createElement('li'); li.innerHTML='<span class="kd"></span><span class="tx"></span>'; li.firstChild.textContent=c.kind; li.lastChild.textContent=c.text; causesEl.appendChild(li) });
   chips.forEach(c=>c.classList.toggle('sel',+c.dataset.k===k)); }

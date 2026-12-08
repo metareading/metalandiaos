@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetaTeen · Металандия</title>
+<meta name="description" content="MetaTeen: писане, в което младите откриват себе си. Изиграйте първите 8 карти.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* shell tokens: copied from the maitapp artifact app.css 3-30 (= clubs / Нова Жена) */
+:root{
+  --bg:#0d0a08; --bg2:#15100c; --bg3:#1d1611;
+  --ink:#F0EBE0; --ink2:#d9d0bd; --mute:#a99e8a;
+  --gold:#E8C77E; --gold2:#c9a25a; --gold3:#8a6a2e; --fire:#D4895E;
+  --parch:#efe4c9; --parch2:#e2d3b0; --parchink:#2a1f16;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:18px;
+}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--gold)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:740px;margin:0 auto;padding:0 18px}
+.kicker{letter-spacing:.22em;font-size:10.5px;text-transform:uppercase;color:var(--fire);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:#f7f1e3}
+h1{font-size:2.5rem;margin:8px 0 12px}
+h2{font-size:2.05rem;margin:8px 0 12px}
+h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:500}
+p{color:var(--ink2)}
+p.lead{font-size:1.06rem;font-weight:300}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#ffe1a0,#e2a458);color:#2a1908;font-weight:600;padding:14px 26px;border-radius:32px;text-decoration:none;box-shadow:0 12px 34px -12px rgba(226,164,88,.85);font-size:1rem;border:0;transition:transform .2s}
+.cta:hover{transform:translateY(-1px)}
+.cta.ghost{background:transparent;color:var(--gold);border:1px solid rgba(232,199,126,.5);box-shadow:none}
+.cta.sm{padding:9px 18px;font-size:.9rem}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(13,10,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,199,126,.18)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:52px}
+.brand{font-family:var(--serif);font-weight:600;color:var(--gold);font-size:1.25rem;text-decoration:none}
+section{padding:38px 0}
+/* the production card: gold double frame, ✦ corners, parchment plate (maitapp home) */
+.pcard{position:relative;border:1px solid rgba(232,199,126,.45);border-radius:22px;padding:7px;background:var(--bg2);box-shadow:0 30px 70px -30px #000;max-width:440px;margin:18px auto 0}
+.pcard .in{border:1px solid rgba(232,199,126,.3);border-radius:16px;overflow:hidden;background:#0f0b08;position:relative}
+.pcard .star{position:absolute;color:var(--gold);font-size:13px;line-height:1;z-index:2}
+.pcard .s1{left:12px;top:10px}.pcard .s2{right:12px;top:10px}.pcard .s3{left:12px;bottom:10px}.pcard .s4{right:12px;bottom:10px}
+.banner{display:table;margin:22px auto 16px;border:1px solid rgba(232,199,126,.55);padding:6px 14px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.pcard figure{margin:0 22px;border:1px solid rgba(232,199,126,.6);aspect-ratio:3/4;overflow:hidden}
+.pcard figure img{width:100%;height:100%;object-fit:cover}
+.plate{margin-top:20px;background:linear-gradient(180deg,var(--parch),var(--parch2));border-top:3px solid var(--gold2);padding:18px 22px 20px}
+.plate h3{color:var(--parchink);font-size:2.1rem;font-weight:500}
+.plate hr{border:0;height:1px;width:64px;background:var(--gold2);margin:8px 0 10px}
+.plate p{color:#4a3b2c;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.3}
+.chips{display:flex;gap:6px;padding:14px 16px 30px}
+.chips a{flex:1;text-align:center;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:9px 2px;border-radius:20px;text-decoration:none;background:linear-gradient(120deg,#ffe1a0,#e2a458);color:#2a1908;white-space:nowrap}
+.chips a.off{background:transparent;border:1px solid rgba(232,199,126,.25);color:var(--mute)}
+.hero .wrap{display:flex;flex-direction:column;gap:22px}.hero .pcard{order:-1;margin-top:0}
+.credit{font-size:.72rem;color:var(--mute);text-align:center;margin-top:8px;font-style:italic}
+/* the four stages */
+.stages{display:grid;gap:10px;margin-top:16px}
+.st{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid rgba(232,199,126,.22);border-radius:14px;background:linear-gradient(120deg,rgba(232,199,126,.05),transparent)}
+.st .n{font-family:var(--serif);font-size:1.6rem;color:var(--gold);line-height:1;text-align:center}
+.st b{font-family:var(--serif);font-size:1.25rem;color:#f7f1e3;font-weight:600;display:block}
+.st span{font-size:.9rem;color:var(--ink2)}
+.st em{font-style:normal;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fire);margin-left:6px}
+/* the game card (maitapp Metawriting deck) */
+.game{max-width:440px;margin:18px auto 0}
+.gcard{border:1px solid rgba(232,199,126,.35);border-radius:18px;overflow:hidden;background:#0f0b08;box-shadow:0 30px 70px -30px #000}
+.gcard figure{margin:0;aspect-ratio:4/3.4;overflow:hidden;position:relative}
+.gcard figure img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.gcard .num{position:absolute;left:18px;top:14px;font-family:var(--serif);font-size:1.6rem;color:#fff;text-shadow:0 2px 10px #000}
+.gcard .num small{font-size:.8rem;opacity:.7}
+.gcard .body{padding:16px 20px 20px;border-top:1px solid rgba(232,199,126,.4)}
+.gcard .stg{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.gcard h3{font-size:1.7rem;margin:4px 0 6px}
+.gcard p{font-size:.95rem}
+.gcard .art{font-size:.72rem;color:var(--mute);font-style:italic;margin-top:8px}
+.q{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.25;color:#f7f1e3;text-align:center;margin:20px 0 14px}
+.ans{display:grid;gap:9px}
+.ans button{display:flex;align-items:center;gap:14px;text-align:left;background:rgba(232,199,126,.03);border:1px solid rgba(232,199,126,.35);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:1rem;transition:all .2s}
+.ans button i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-style:normal;color:var(--gold);font-size:1.1rem}
+.ans button:hover,.ans button.on{border-color:var(--gold);background:rgba(232,199,126,.1)}
+.own{display:flex;gap:10px;margin-top:12px;align-items:center}
+.own input{flex:1;background:transparent;border:0;border-bottom:1px solid rgba(232,199,126,.4);color:var(--ink);font-family:var(--serif);font-style:italic;font-size:1.15rem;padding:8px 2px;outline:none}
+.own button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,199,126,.5);background:transparent;color:var(--gold);font-size:1.2rem}
+.dots{display:flex;justify-content:center;gap:9px;margin-top:18px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(232,199,126,.25)}
+.dots i.done{background:var(--gold2)}.dots i.now{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.story{display:none}
+.story.on{display:block}
+.story ol{list-style:none;padding:0;display:grid;gap:8px;margin-top:12px}
+.story li{border-left:2px solid var(--gold2);padding:4px 0 4px 12px}
+.story li b{font-family:var(--serif);font-size:1.1rem;color:var(--gold);font-weight:600;display:block}
+.story li span{font-size:.92rem;color:var(--ink2)}
+/* form: Нова Жена parchment card, copied from new-woman/index.html 460-478 */
+.fcard{background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--parchink);border-radius:var(--r);padding:22px 18px;border:1px solid rgba(232,199,126,.6);box-shadow:0 30px 70px -30px #000,inset 0 0 0 1px rgba(138,106,46,.25);max-width:440px;margin:18px auto 0}
+.fcard h3{color:var(--parchink);font-size:1.7rem}
+.fcard p{color:#4a3b2c;font-size:.93rem}
+.fcard label{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#7a5a2c;margin:14px 0 5px}
+.fcard input[type=text],.fcard input[type=email],.fcard input[type=tel]{width:100%;background:rgba(255,255,255,.55);border:1px solid rgba(138,106,46,.45);border-radius:10px;padding:12px;font-size:1rem;color:var(--parchink);font-family:var(--sans);outline:none}
+.fcard input:focus{border-color:var(--gold3);box-shadow:0 0 0 3px rgba(232,199,126,.35)}
+.fcard .cta{width:100%;margin-top:16px;background:linear-gradient(120deg,#2a1f16,#4a3520);color:#ffe1a0;box-shadow:0 14px 30px -14px #2a1f16}
+.fcard .micro{font-size:.76rem;color:#7a6a55;text-align:center;margin-top:10px}
+.choice{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.choice label{margin:0!important;letter-spacing:0!important;text-transform:none!important}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:block;text-align:center;border:1px solid rgba(138,106,46,.45);border-radius:10px;padding:9px 4px;font-size:.8rem;cursor:pointer;background:rgba(255,255,255,.4);color:var(--parchink)}
+.choice input:checked + span{background:#2a1f16;color:#ffe1a0;border-color:#2a1f16}
+.sealed{display:none;text-align:center;padding:10px 0 6px}
+.sealed .seal{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#e3ab77,#a8663d 50%,#6b3d22);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:1.8rem}
+.fcard.done form{display:none}.fcard.done .sealed{display:block}
+footer{border-top:1px solid rgba(232,199,126,.18);padding:26px 0 40px;font-size:.78rem;color:var(--mute)}
+footer b{color:var(--ink2);font-weight:500}
+/* 1280: card and game side by side */
+@media (min-width:900px){
+  .wrap{max-width:1120px}
+  .hero .pcard{order:0}
+  .hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center}
+  .hero .pcard{margin:0}
+  h1{font-size:3.4rem}
+  .stages{grid-template-columns:repeat(4,1fr)}
+  .st{grid-template-columns:1fr}.st .n{text-align:left}
+  .playwrap{display:grid;grid-template-columns:440px 1fr;gap:56px;align-items:start}
+  .game{margin:0}
+  .sidecol .q{text-align:left;font-size:1.8rem;margin-top:0}
+  .formwrap{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center}
+  .fcard{margin:0}
+}
+/* reveal · #fab · reduced motion: copied from new-woman/index.html 114-117, 535-540, 577, 580-583 (kit BASE-PARTS.md #4 #14 #16) */
+html:where(.js) [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html:where(.js) [data-reveal].in{opacity:1;transform:none}
+#fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:10px;background:rgba(21,16,12,.92);border:1px solid rgba(232,199,126,.4);border-radius:30px;padding:8px 8px 8px 16px;transform:translateY(120%);transition:transform .5s cubic-bezier(.2,.7,.2,1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 40px -18px #000}
+#fab.show{transform:none}
+#fab .t{font-size:.78rem;color:var(--ink2);line-height:1.2;flex:1;min-width:0}
+#fab .t b{display:block;color:#fff;font-size:.86rem}
+#fab .cta{padding:10px 16px;font-size:.85rem;white-space:nowrap}
+@media (min-width:720px){#fab{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="https://maitapp.com/">Металандия</a><a class="cta sm" href="#form">Запишете се</a></div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker" data-reveal>MetaTeen · продукция в 4 етапа</div><!-- MET-3060 · fix: 4 етапа (Пред · Кастинг · Продукция · Пост); играта остава 8 сцени/карти -->
+    <h1>Писане, в което младите <em>откриват себе си</em></h1>
+    <p class="lead">Всеки тийн пише своята история като герой. Осем сцени — от „Кой пише“ до „Героят се връща променен“. Първите осем карти можете да изиграете още сега, тук.</p>
+    <p class="lead" style="margin-top:10px"><b>Вторник 8.12 · 19:00–21:00</b></p><!-- his word 07.12 „МетаТийн 19–21“ -->
+    <p style="margin-top:16px"><a class="cta" href="#game">Изиграйте първите 8 карти</a></p>
+  </div>
+  <div class="pcard">
+    <div class="in">
+      <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span><span class="star s4">✦</span>
+      <div class="banner">За младите, които търсят себе си</div>
+      <figure><img src="https://maitapp.com/metateen/img/04.jpg" alt="Millais · The Boyhood of Raleigh" style="object-position:42% 50%"></figure>
+      <div class="plate"><h3>MetaTeen</h3><hr><p>Играйте картите, натрупайте точки.</p></div>
+      <div class="chips"><a href="#game">Пред</a><a class="off" href="#stages">Кастинг</a><a href="#stages">Продукция</a><a class="off" href="#stages">Пост</a></div>
+    </div>
+  </div>
+</div>
+<p class="credit">John Everett Millais · The Boyhood of Raleigh · 1870</p>
+</section>
+
+<section id="stages"><div class="wrap">
+  <div class="kicker" data-reveal>Пътят на продукцията</div>
+  <h2 data-reveal>Четири етапа, <em>една история</em></h2><!-- MET-3060 · fix -->
+  <div class="stages" data-reveal>
+    <div class="st"><div class="n">I</div><div><b>Пред-продукция</b><span>Въведение · 8 карти · 8 минути. Отворена е тук, отдолу.</span></div></div>
+    <div class="st"><div class="n">II</div><div><b>Кастинг<em>скоро</em></b><span>Кой герой сте Вие: въпросите, които са най-близо до Вас.</span></div></div>
+    <div class="st"><div class="n">III</div><div><b>Продукция</b><span>Пълна игра · 24 карти в 8 сцени, в групата и на живо.</span></div></div>
+    <div class="st"><div class="n">IV</div><div><b>Пост-продукция<em>скоро</em></b><span>Историята излиза навън: споделяте я с хората.</span></div></div>
+  </div>
+</div></section>
+
+<section id="game"><div class="wrap">
+  <div class="kicker" data-reveal>Пред-продукция · играта</div>
+  <h2 data-reveal>Изиграйте <em>осемте сцени</em></h2>
+  <div class="playwrap">
+    <div class="game" id="play">
+      <div class="gcard">
+        <figure><img id="g-img" src="" alt=""><div class="num"><span id="g-n">01</span><small> /08</small></div></figure>
+        <div class="body"><div class="stg" id="g-stg"></div><h3 id="g-t"></h3><p id="g-i"></p><div class="art" id="g-art"></div></div>
+      </div>
+      <div class="dots" id="g-dots"></div>
+    </div>
+    <div class="sidecol">
+      <div id="g-ask">
+        <div class="q" id="g-q"></div>
+        <div class="ans" id="g-a"></div>
+        <form class="own" id="g-own"><input id="g-own-in" placeholder="Или напишете свое…" aria-label="Свой отговор"><button type="submit" aria-label="Напред">→</button></form>
+      </div>
+      <div class="story" id="g-story">
+        <div class="q">Това е Вашата история в осем сцени.</div>
+        <ol id="g-list"></ol>
+        <p style="margin-top:16px"><a class="cta" href="#form">Искам цялата игра</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="form"><div class="wrap formwrap">
+  <div>
+    <div class="kicker" data-reveal>Следващата сцена</div>
+    <h2 data-reveal>Продукцията <em>продължава с Вас</em></h2>
+    <p class="lead" data-reveal>Оставете име и имейл. Ще Ви пишем лично с датите на групата и с пълната игра от 24 карти.</p>
+  </div>
+  <div class="fcard" id="fcard">
+    <form id="lead" novalidate>
+      <h3>Запишете се</h3>
+      <label for="f-name">Име</label>
+      <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="Как да се обръщам към Вас">
+      <label for="f-email">Имейл</label>
+      <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="име@пример.бг">
+      <label for="f-tel">Телефон · Viber</label>
+      <input type="tel" id="f-tel" name="phone" autocomplete="tel" placeholder="+359 …">
+      <label>Кой пише</label>
+      <div class="choice">
+        <label><input type="radio" name="who" value="teen" checked><span>Аз съм<br>тийн</span></label>
+        <label><input type="radio" name="who" value="parent"><span>Аз съм<br>родител</span></label>
+        <label><input type="radio" name="who" value="unsure"><span>Още<br>не знам</span></label>
+      </div>
+      <button class="cta" type="submit">Изпратете ✦</button>
+      <div class="micro" id="f-micro">Отговаряме лично, обикновено до 24 часа.</div><!-- MET-3060 · fix: public name -->
+    </form>
+    <div class="sealed"><div class="seal">✦</div><h3 id="s-h">Получихме Ви.</h3><p id="s-p">Отговаряме лично, обикновено до 24 часа.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Металандия · MetaTeen</b> · Dimitar Karamanchev (Димитър Караманчев)</p>
+  <p style="margin-top:8px"><a href="https://maitapp.com/new-woman/" target="_top">Нова Жена — програмата за жени</a></p>
+  <p style="margin-top:8px">Картини (обществено достояние): John Everett Millais · The Boyhood of Raleigh · 1870 · Sandro Botticelli · Portrait of a Young Woman · 1480 · Edward Burne-Jones · The Prince Enters the Briar Wood · 1874 · Rembrandt · Aristotle with a Bust of Homer · 1653 · Arkhip Kuindzhi · Birch Grove · 1879 · Ivan Aivazovsky · The Black Sea · 1881 · Edward Burne-Jones · The Beguiling of Merlin · 1874 · Frederic Leighton · Flaming June · 1895 · Edward Burne-Jones · Love among the Ruins · 1894</p>
+</div></footer>
+
+<div id="fab"><div class="t"><b>MetaTeen · вт 8.12 · 19:00</b>Изиграйте 8 карти, после се запишете</div><a class="cta" href="#form">Запишете се</a></div>
+
+<script>
+'use strict';
+const CARDS=[{"t": "Кой пише", "i": "Историята започва с човек, който иска да каже нещо.", "q": "Какво искате най-силно да кажете с написаното?", "a": ["Знам го ясно", "Усещам го, но не го назовавам", "Още не го знам"], "art": "Sandro Botticelli · Portrait of a Young Woman · 1480", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/m06.jpg", "stage": "Герой"}, {"t": "Чудовището", "i": "Всеки герой среща пречка. Тя има лице и име.", "q": "Каква е най-голямата пречка пред Вашето писане?", "a": ["Знам я и я гледам в очите", "Понякога я усещам", "Бягам от нея"], "art": "Edward Burne-Jones · The Prince Enters the Briar Wood · 1874", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/m03.jpg", "stage": "Проблем"}, {"t": "Менторът", "i": "Героят не минава сам. Среща някого, който вече е стигнал.", "q": "Кой Ви е помагал да пишете или да мислите?", "a": ["Имам водач и му вярвам", "Имам по малко от много хора", "Справям се сам"], "art": "Rembrandt · Aristotle with a Bust of Homer · 1653", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/21.jpg", "stage": "Водач"}, {"t": "Първата крачка", "i": "Планът е малка крачка, не цяла книга.", "q": "Колко време можете да дадете на писането всеки ден?", "a": ["Малко, но всеки ден", "Когато остане време", "Чакам голям свободен ден"], "art": "Arkhip Kuindzhi · Birch Grove · 1879", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/10.jpg", "stage": "План"}, {"t": "Прагът", "i": "Преди началото има праг. Всеки герой стои пред него.", "q": "Какво Ви спира да започнете?", "a": ["Нищо, започвам", "Малко съмнение", "Страхът, че няма да е достатъчно добро"], "art": "Ivan Aivazovsky · The Black Sea · 1881", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/m01.jpg", "stage": "Праг"}, {"t": "Какво е заложено", "i": "Без залог читателят не се вълнува.", "q": "Какво губи героят Ви, ако се провали?", "a": ["Нещо много скъпо", "Нещо важно", "Нищо особено"], "art": "Edward Burne-Jones · The Beguiling of Merlin · 1874", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/23.jpg", "stage": "Залог"}, {"t": "Какво намира героят", "i": "Съкровището е спокойствие, радост или вдъхновение.", "q": "Какво получавате, когато пишете?", "a": ["Радост и покой", "Понякога облекчение", "Умора"], "art": "Frederic Leighton · Flaming June · 1895", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/16.jpg", "stage": "Съкровище"}, {"t": "Героят се връща променен", "i": "Който е минал пътя, не е същият. Писането го променя.", "q": "С какво Ви променя писането?", "a": ["Различавам се ясно", "Малко", "Не усещам промяна"], "art": "Edward Burne-Jones · Love among the Ruins · 1894", "pos": "50% 50%", "img": "https://maitapp.com/metateen/img/m02.jpg", "stage": "Преобразяване"}];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
+const $=id=>document.getElementById(id);
+let k=0; const picked=[];
+const dots=$('g-dots'); CARDS.forEach(()=>dots.appendChild(document.createElement('i')));
+function show(){
+  const c=CARDS[k];
+  $('g-img').src=c.img; $('g-img').alt=c.art; $('g-img').style.objectPosition=c.pos||'50% 50%';
+  $('g-n').textContent=String(k+1).padStart(2,'0');
+  $('g-stg').textContent=ROMAN[k]+' · '+c.stage; $('g-t').textContent=c.t; $('g-i').textContent=c.i; $('g-art').textContent=c.art;
+  $('g-q').textContent=c.q;
+  const a=$('g-a'); a.innerHTML='';
+  c.a.forEach((txt,j)=>{const b=document.createElement('button');b.type='button';
+    const i=document.createElement('i');i.textContent='ABC'[j];b.append(i,document.createTextNode(txt));
+    b.onclick=()=>next(txt);a.appendChild(b)});
+  [...dots.children].forEach((d,j)=>d.className=j<k?'done':j===k?'now':'');
+}
+function next(ans){
+  picked[k]=ans; k++;
+  if(k<CARDS.length){show();return}
+  [...dots.children].forEach(d=>d.className='done');
+  $('g-ask').style.display='none';
+  const ol=$('g-list'); ol.innerHTML='';
+  CARDS.forEach((c,j)=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=ROMAN[j]+' · '+c.stage+' · '+c.t;
+    const s=document.createElement('span');s.textContent=picked[j];li.append(b,s);ol.appendChild(li)});
+  $('g-story').classList.add('on');
+}
+$('g-own').onsubmit=e=>{e.preventDefault();const v=$('g-own-in').value.trim();if(!v)return;$('g-own-in').value='';next(v)};
+/* seam: his word 08.12 „B: use the Нова Жена form flow for the МетаТийн sign-ups tonight.“
+   n8n „New-Woman Form“ (/webhook/new-woman · Yespo group „Нова Жена форма“ · HubSpot · team mail · auto reply).
+   Payload = the NZ legacy shape (MET-3062 live/new-woman/index.html 958-972) + МетаТийн fields; the flow skips fields it does not know.
+   build.py opens send only in live/ (his push); the prototype and the artifact stay sealed, so a test click there sends no lead. */
+const WHO={teen:'Тийн',parent:'Родител',unsure:'Още не знам'};
+const SEAM=Object.assign({endpoint:'https://primary-production-110e3.up.railway.app/webhook/new-woman',
+  send:true,date:'2026-12-08',dateShort:'08.12',eventName:'МетаТийн · 19:00–21:00',source:'metateen · 08.12.2026',timeout:12000},window.MT_SEAM||{});
+function payload(f){const w=(f.querySelector('[name=who]:checked')||{}).value||'';
+  return {name:f.name.value.trim(),email:f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),
+    spheres:[SEAM.dateShort+' '+SEAM.eventName,WHO[w]||w].filter(Boolean).join(' · '),problem:'',
+    want_individual_attention:false,want_resources_email_only:false,
+    mode:'online',variant:'metateen',variant_label:SEAM.eventName,who:w,date:SEAM.date,
+    source:SEAM.source,page:location.href.split('#')[0],ts:new Date().toISOString(),consent:true}}
+let sending=false;
+$('lead').onsubmit=async e=>{e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){(f.name.value.trim()?f.email:f.name).focus();return}
+  if(!SEAM.send){$('s-h').textContent='Записването отваря скоро.';$('s-p').textContent='Пишете ни на start@metareading.com — отговаряме лично.';$('fcard').classList.add('done');return}
+  if(sending)return;sending=true;const btn=f.querySelector('button[type=submit]');btn.disabled=true;$('f-micro').textContent='Изпращаме…';
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),SEAM.timeout);
+  try{const r=await fetch(SEAM.endpoint,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(f)),signal:ac.signal});
+    if(!r.ok)throw new Error(r.status);$('fcard').classList.add('done')}
+  catch(err){$('f-micro').textContent='Не успяхме да изпратим. Опитайте пак или пишете на start@metareading.com.'}
+  finally{clearTimeout(t);btn.disabled=false;sending=false}};
+document.documentElement.classList.add('js');
+{const STATIC=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('[data-reveal]').forEach(el=>{if(STATIC)el.classList.add('in');else io.observe(el)});
+ const fab=$('fab'),hero=document.querySelector('.hero'),form=$('form');
+ const game=$('game'),on=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight-120&&r.bottom>0};
+ const fabTick=()=>fab.classList.toggle('show',scrollY>hero.offsetHeight*0.8&&!on(form)&&!on(game)); /* hidden over the form (as NZ) and over the game, so it never covers an answer */
+ addEventListener('scroll',fabTick,{passive:true});fabTick();}
+show();
+</script>
+</body>
+</html>

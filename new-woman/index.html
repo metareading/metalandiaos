@@ -528,6 +528,14 @@ html:where(.js) .note{opacity:0;transform:translateY(16px) scale(.98)}
 .chain span.first{color:var(--gold);font-weight:600;font-style:normal;white-space:nowrap}
 .chain i{font-style:normal;color:var(--gold3);margin:0 6px}
 
+/* MET-3062 · kit v2 · gap 1: the four productions of maitapp as painted gold-frame deck cards (rail) · gap 2: the painting credit sits on the painting (B7 figcaption.cr) */
+.prodrail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.prodrail .deck{scroll-snap-align:center}
+.prodrail .deck .body h3{font-size:1.55rem}
+.prodrail .deck .body .g{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a5a2a;margin:0 0 4px}
+.prodrail .deck.soon{opacity:.62}
+.deck .art .cr{position:absolute;left:6px;right:6px;bottom:4px;font:italic 10px/1.2 var(--serif);color:rgba(244,230,191,.85);text-shadow:0 1px 4px #000;text-align:right;pointer-events:none}
+@media (min-width:900px){.prodrail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible}}
 /* ── footer ── */
 footer{padding:36px 0 110px;text-align:center;color:var(--mute);font-size:.86rem;border-top:1px solid rgba(232,199,126,.15)}
 footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-style:italic}
@@ -1243,6 +1251,38 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   </div>
 </div>
 </section>
+
+<!-- ═══ MET-3062 · kit v2 · ИГРАТА · четирите етапа на продукцията (maitapp · колодата „Сега“) ═══ -->
+<div class="blk" id="games" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kicker" data-reveal>Играта · колодата „Сега“</div>
+    <h2 data-reveal>Четири етапа, <em>една продукция</em></h2>
+    <p class="lead" data-reveal>Нова Жена в maitapp: всяка карта е миг от Вас. Играта върви от Пред-продукция до Пост.</p>
+    <div class="prodrail" data-reveal>
+      <article class="deck"><div class="inner">
+        <div class="banner"><span>1 · Въведение · 8 минути</span></div>
+        <div class="art"><img title="John William Waterhouse · A Tale from the Decameron · 1916" src="/img/nz-classic/troupe.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"><span class="cr">Waterhouse · Decameron</span></div>
+        <div class="body"><p class="g">Етап 1 от 4</p><h3>Пред-продукция</h3><div class="rule"></div><p>Една карта · един миг от Вас. Отговорът е близо до A, B или C.</p></div>
+      </div></article>
+      <article class="deck"><div class="inner">
+        <div class="banner"><span>2 · Пред-кастинг · безплатният път</span><!-- MET-3060 · fix: one status truth (Нова Жена: Кастинг is open, only Пост-продукция is soon), one label set, card text from maitapp app.js --></div>
+        <div class="art"><img title="Leonardo da Vinci · La Belle Ferronnière · c. 1495 · scan CC BY-SA 4.0" src="/img/nz-classic/card-vapros.webp" alt="" width="597" height="800" loading="lazy" decoding="async"><span class="cr">Leonardo · La Belle Ferronnière</span></div>
+        <div class="body"><p class="g">Етап 2 от 4</p><h3>Кастинг</h3><div class="rule"></div><p>Кои въпроси са най-близо до Вас? Оценка „преди“ и „след“.</p></div>
+      </div></article>
+      <article class="deck"><div class="inner">
+        <div class="banner"><span>3 · Пълна игра · 8 минути</span></div>
+        <div class="art"><img title="Edward Burne-Jones · The Golden Stairs · 1880" src="/img/nz-classic/concert.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"><span class="cr">Burne-Jones · The Golden Stairs</span></div>
+        <div class="body"><p class="g">Етап 3 от 4</p><h3>Продукция</h3><div class="rule"></div><p>Нишка: свържете картите в една нишка. Маса: играйте картите и вижте как светват.</p></div>
+      </div></article>
+      <article class="deck soon"><div class="inner">
+        <div class="banner"><span>4 · скоро</span></div>
+        <div class="art"><img title="Edward Robert Hughes · The Valkyrie&#x27;s Vigil · c. 1906" src="/img/nz-classic/card-eliksir.webp" alt="" width="597" height="800" loading="lazy" decoding="async"><span class="cr">Hughes · The Valkyrie&#x27;s Vigil</span></div>
+        <div class="body"><p class="g">Етап 4 от 4</p><h3>Пост-продукция</h3><div class="rule"></div><p>Колодата идва скоро.</p></div>
+      </div></article>
+    </div>
+    <p class="muted" style="margin-top:6px">Играйте в maitapp: Пред-продукция, Кастинг и Продукция са отворени; Пост-продукция идва скоро.</p>
+  </div>
+</div>
 
 <!-- ═══ СТЪПКА 8 · ЕЛИКСИР ═══ -->
 <section class="stepwrap" id="step-8" data-стъпка="8">

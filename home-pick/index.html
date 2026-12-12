@@ -204,11 +204,12 @@ addEventListener('pointerup', e => {
 }, true);
 addEventListener('pageshow', e => { if (e.persisted) { clearTimeout(toHeart); body.classList.remove('to-heart'); } });   // назад от Сърцето през bfcache
 sync();
+let idle = 0; new MutationObserver(() => { clearTimeout(idle); idle = setTimeout(() => { if (P.state().mode === 'focus' && !body.dataset.hero) P.flow(); }, 3000); }).observe(body, { attributes: true, attributeFilter: ['class'] });
 /* Ep5: сцената се отваря върху избираемата площадка (config.selectable · Тийн ◆ · Майка ✧) · домакинът праща избора и обратно */
 const sel = config.sets.findIndex(s => s.id === config.selectable);
 addEventListener('message', e => { const d = e.data || {}; if (e.source !== parent) return;
   if (d.type === 'choose') { const set = config.sets[sel], h = set.heroes.find(x => x.id === d.hero); if (h) { if (P.state().mode !== 'open') P.focus(sel); choose(set, h); } } });
-let tries = 0; const iv = setInterval(() => { if (body.classList.contains('ready') || ++tries > 60) { clearInterval(iv); if (body.classList.contains('ready')) setTimeout(() => { if (P.state().mode === 'flow') P.focus(sel); }, 3000); } }, 100);   /* ★ дума 15.10: върти се ~3 s през четирите площадки, после спира на Тийн/Майка */
+let tries = 0; const iv = setInterval(() => { if (body.classList.contains('ready') || ++tries > 60) { clearInterval(iv); if (body.classList.contains('ready')) void 0; } }, 100);   /* ★ дума 15.10: върти се ~3 s през четирите площадки, после спира на Тийн/Майка */
 </script>
 </body>
 </html>

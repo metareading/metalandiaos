@@ -598,35 +598,63 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 }
 </style>
 <style>
-/* joins only: the hero switch, the control slots, the home form. Colours and type come from the New Woman tokens. */
-.shead{text-align:center;padding-top:56px;padding-bottom:8px}
-.hhead{padding-top:72px}
-.voice{max-width:34em;margin:10px auto 0}
-.voice .v-text{margin:0 auto 10px}
-.voice h1.v-text{font-size:clamp(1.9rem,6.4vw,3.2rem);line-height:1.12}
-.voice .v-line{opacity:.75;font-style:italic}
-.who{margin-top:14px;font-size:.9rem;opacity:.7}
-.extra{text-align:center;max-width:38em}
-.extra p{margin:10px auto}
-.three{display:grid;gap:12px;grid-template-columns:1fr;margin-top:18px}
-.three>div{border:1px solid rgba(232,199,126,.28);border-radius:12px;padding:14px 16px;text-align:center}
-.three b{display:block}
-.three span{font-size:.92rem;opacity:.8}
-@media(min-width:760px){.three{grid-template-columns:repeat(3,1fr)}}
-.ctl{position:relative;margin:18px auto 0;width:100%;max-width:960px}
-.ctl iframe{display:block;width:100%;height:100%;border:0;background:transparent}
-.s-pick{height:92svh;min-height:520px;max-width:none}
-.s-mm{height:900px;max-width:720px}
-.s-wheel{height:720px;max-width:720px}
-.s-att{height:1180px;max-width:560px}
-.s-cards{height:88svh;min-height:600px}
-.consent{display:flex;gap:8px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.84rem!important}
+/* joins only: one screen = one picture (390x844: bar 56 + screen 788). Colours and type come from the New Woman tokens. */
+:root{--barh:56px}
+.scr{height:calc(100svh - var(--barh));min-height:560px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.stxt{flex:none;text-align:center;padding:8px 18px 6px}
+.stxt .kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#E8C77E)}
+.stxt .say{font-family:var(--serif);font-size:1.12rem;line-height:1.25;color:#f4ecd8;max-width:26em;margin:4px auto 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.who{margin:4px 0 0;font-size:.78rem;opacity:.7}
+.ctl{flex:1;min-height:0;position:relative;width:100%;max-width:560px;margin:0 auto}
+.ctl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.s-pick{max-width:none}
+.mons,.arc{overflow:hidden}
+.mons .blk,.arc .blk{padding:0!important}
+.mons .blk>.wrap:first-child,.mons .quote,.mons #mcard,.mons .ft{display:none!important}
+.mons .mgrid{display:block}.mons .wrap{padding:0 18px}
+.mons>.blk{height:100%;display:flex;flex-direction:column}
+.mons #fig-monster{flex:1;height:auto;min-height:0}
+.mons .blk>.wrap:last-child{flex:none}
+.arc>.blk{height:100%;display:flex;flex-direction:column}
+.arc .blk>.wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}
+.arc .daygrid{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;margin:0}
+.arc .clockwrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.arc #fig-clock{flex:1;min-height:0;height:auto}
+.arc .moments{flex:none;margin:0;padding:0}
+.arc .mo{display:none;scroll-margin-top:0}
+.arc .mo.on{display:block}
+.arc .mo.on .inner{transform:none!important}
+.arc .mo .front{transform:none!important;min-height:0;padding:8px 16px 10px}
+.arc .mo .back{display:none}
+.arc .blk>.wrap>.kicker,.arc .blk>.wrap>h2,.arc .blk>.wrap>.lead{display:none!important}
+.tre{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tre img{width:100%;height:calc(100% - 22px);object-fit:cover;object-position:center 25%;border:1px solid rgba(232,199,126,.45)}
+.tre figcaption{font-size:.62rem;letter-spacing:.06em;opacity:.65;text-align:center}
+.evc{display:flex;flex-direction:column;padding:0 10px 8px}
+.evd{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid #6b5326;border-radius:14px;background:#120f0c;padding:4px;overflow:hidden}
+.evd .ban{position:absolute;top:10px;left:50%;transform:translateX(-50%);border:1px solid #c9a35a;background:rgba(13,10,8,.72);color:#e9cf8e;font:.74rem var(--sans,Arial);letter-spacing:.16em;padding:5px 12px;white-space:nowrap}
+.evd .art{flex:1;min-height:0;background:center/cover no-repeat;border:1px solid #8a6a2e;position:relative}
+.evd .art .cr{position:absolute;right:6px;bottom:4px;font-size:.58rem;color:#f4ecd8;text-shadow:0 1px 3px #000}
+.evd .body{flex:none;background:linear-gradient(#efe3c6,#e3d3ad);border-radius:0 0 10px 10px;padding:8px 12px 10px;color:#2a2018}
+.evd h3{margin:0;font:600 1.4rem/1.15 var(--serif,Georgia);color:#2a2018}
+.evd .body p{margin:0;color:#2a2018;font:.98rem var(--serif,Georgia)}
+.evd form{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.evd form input[type=email]{flex:1;min-width:0;border:1px solid #b99c63;border-radius:24px;padding:9px 14px;font-size:.95rem;background:#fbf5e6;color:#2a2018}
+.evd form .cta{width:auto;padding:0 14px;font-size:.9rem;white-space:nowrap}
+.evd .consent{flex-basis:100%;margin:0;display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.7rem;line-height:1.3;color:#6d5a3c}
+.evd .consent a{color:#6d5a3c}
+.consent{text-transform:none!important;letter-spacing:0!important}
 .hp-field{position:absolute!important;left:-9999px!important}
-.wl-msg{display:none;margin-top:10px}
+.wl-msg{display:none;margin-top:6px;font-size:.8rem}
 .wl-msg.on{display:block}
-.wl-msg.err{color:#ff9d8a}
-#wlForm .cta{width:100%}
-.benefit li{display:block}.benefit li::before{margin-right:10px}   /* the shell's flex list splits a bold word into a column */
+.wl-msg.err{color:#a8321e}
+.wl-msg.ok{color:#2a2018}
+@media(min-width:760px){.ctl{max-width:480px}.stxt .say{font-size:1.2rem}}
+
+.arc .clockwrap{position:static!important;padding:0!important;background:none!important;will-change:auto}
+.arc .clockwrap::after{display:none!important}
+.arc #fig-clock{margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important;transform:none!important}
+.arc .clabel{flex:none}
 </style>
 </head>
 <body>
@@ -639,20 +667,26 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     <a class="go" href="#form">Заяви покана</a>
   </div>
 </div>
-<section class="stepwrap" id="step-1" data-стъпка="1" data-h="hero">
-
-<div class="wrap shead hhead"><div class="kicker">My AI Tactic App</div><div class="voice" data-step="hero"><h1 class="v-text">Искате ли да се събудите и да си припомните как се учи на maitapp?</h1><p class="v-line">Не е нужно време, а внимание. 8 минути на ден.</p></div><p class="who" id="who">Изберете своя герой ↓</p></div>
+<section class="scr stepwrap" id="s1" data-n="1">
+<div class="stxt"><div class="kicker">Герой</div><p class="say" data-say="1">Не е нужно време, а внимание. 8 минути на ден.</p></div>
+<p class="who" id="who">Изберете своя герой ↓</p>
 <div class="ctl s-pick"><iframe data-src="/home-pick/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
 </section>
-<section class="stepwrap" id="h-mission" data-стъпка="1" data-h="mission">
-<div class="wrap shead"><div class="kicker">Мисия</div><div class="voice" data-step="mission"><p class="v-text">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p><p class="v-line" hidden></p></div></div>
-<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" title="Меттамер" data-grow="1"></iframe></div>
+<section class="scr stepwrap" id="s2" data-n="2">
+<div class="stxt"><div class="kicker">Герой · Преди → Сега</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
+<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Героят: преди и сега" data-show="#fig-hero"></iframe></div>
 </section>
-<section class="stepwrap" id="step-2" data-стъпка="2" data-h="monster">
-<div class="wrap shead"><div class="kicker">👹 Чудовището</div><h2>Семейство Илюзоркови</h2><div class="voice" data-step="monster"><p class="v-text">Учебната и работната невроза не са лична слабост — те са чудовище. Осем слуги на Времетрон от царството на цъкането — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.</p><p class="v-line">Антиагентите: назовете сянката — така започва да намалява.</p></div></div>
-<div class="wrap extra"><p>Силата на историята зависи от силата на антагониста.</p><p>Разцъкайте всяка сянка — вижте за какво отговаря. Времетрон командва (вместо сърце — часовник).</p><p>🕯️ Пещерата с най-голямото чудовище крие най-голямото съкровище.</p></div>
-<div class="ctl s-wheel"><iframe data-src="/i4/index.html" title="Колелото на осемте антиагенти" data-grow="1" data-show="#o8sec" data-free="1"></iframe></div>
-<div class="blk monster" id="monster">
+<section class="scr stepwrap" id="s3" data-n="3">
+<div class="stxt"><div class="kicker">Мисия</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
+<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" title="Метамер" data-css="#mettamap&gt;figcaption{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s4" data-n="4">
+<div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
+<div class="ctl s-wheel"><iframe data-src="/i4/index.html" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s5" data-n="5" data-default="C3">
+<div class="stxt"><div class="kicker">Чудовище · три лица</div><p class="say" data-say="5">Антиагентите: назовете сянката — така започва да намалява.</p></div>
+<div class="ctl mons"><div class="blk monster" id="monster">
   <div class="wrap">
     <div class="kicker" data-reveal>Чудовището · семейство Илюзоркови</div>
     <h2 data-reveal>Его Илюзорков</h2>
@@ -687,16 +721,19 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       </div>
     </div>
   </div>
-</div>
+</div></div>
 </section>
-<section class="stepwrap" id="step-3" data-стъпка="3" data-h="guide">
-<div class="wrap shead"><div class="kicker">🧭 Вашите водачи · екипът ви</div><h2>Не сте сам/а. <em>Екип от ИИ-герои ви води.</em></h2><div class="voice" data-step="guide"><p class="v-text">Не сте сам/а. Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.</p><p class="v-line">Агентите Ви са водачи. Анти-агентите — пазачи.</p></div></div>
-<div class="wrap three"><div><b>Снимате</b><span>каквото ви дразни, отлагате или ви побърква</span></div><div><b>Избирате герой</b><span>асистент, който да Ви води — на български</span></div><div><b>Асистент → агент</b><span>асистентът се развива до агент, който действа и върши реални задачи</span></div></div>
+<section class="scr stepwrap" id="s6" data-n="6" data-default="C5">
+<div class="stxt"><div class="kicker">Водач · сърцето</div><p class="say" data-say="6">Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.</p></div>
+<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Сърцето с петте печата" data-show="#fig-heart"></iframe></div>
 </section>
-<section class="stepwrap" id="step-4" data-стъпка="4" data-h="action-plan">
-<div class="wrap shead"><div class="kicker">🗺️ План за действие</div><h2>Агентите Ви са водачи. <em>Анти-агентите — пазачи.</em></h2><div class="voice" data-step="action-plan"><p class="v-text">Всяко ниво е една нишка. Картата се разбулва с реални действия: Учебник → Агент → Знание → История → Игри → Изпит.</p><p class="v-line">Осем стъпала по златна спирала — всяко със своя водач и сянка.</p></div></div>
-<div class="wrap extra"><p><b>Игри · Изкуство · ИИ</b></p><p>Реалните задачи, които ви тежат, чрез игри и изкуство за 8 минути на ден ги превръщаме в игри — и после ги правите с лекота.</p></div><div class="wrap three"><div><b>Учене без учене</b><span>разбирам по-дълбоко</span></div><div><b>Работа без работа</b><span>свършвам по-леко и приятно</span></div><div><b>Творчество</b><span>забавлявам се, играя и създавам</span></div></div>
-<div class="blk day" id="day">
+<section class="scr stepwrap" id="s7" data-n="7" data-default="C5">
+<div class="stxt"><div class="kicker">Водач · Димитър Караманчев</div><p class="say" data-say="7">Агентите Ви са водачи. Анти-агентите — пазачи.</p></div>
+<div class="ctl s-book"><iframe data-src="/new-woman/index.html" title="Димитър Караманчев · книгата на печатите" data-show="#vodach" data-seal="1" data-css="#vodach&gt;.wrap:first-child,#fig-heart{display:none!important}.vodgrid{margin:0!important;display:block!important}.portrait{display:block!important;padding:0!important;margin:0!important}.portrait .ph{width:100%!important;height:calc(100svh - 215px)!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}.portrait .ph img{object-position:center 20%!important}.portrait figcaption{text-align:center;padding:8px 18px 0}#vodach&gt;.wrap{padding:0 18px}.sealbook{margin-top:6px}"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s8" data-n="8">
+<div class="stxt"><div class="kicker">Прагът · приказната дъга</div><p class="say" data-say="8">Осем стъпала по златна спирала — всяко със своя водач и сянка.</p></div>
+<div class="ctl arc"><div class="blk day" id="day">
   <div class="wrap">
     <div class="kicker" data-reveal>Защо · Прагът · Изпитанието · Съкровището</div>
     <h2 data-reveal>Приказната <em>дъга</em></h2>
@@ -725,60 +762,44 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         <div class="clabel" aria-live="polite"><div class="tm" id="cl-tm">Защо</div></div>
       </div>
       <div class="moments" id="moments">
-        <div class="mo" data-i="0"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Защо</div><h3>Над 95% от децата в 4. клас</h3><p>имат симптоми на учебна невроза. 62% хронично тъжни · 32% с мисли да посегнат на живота си · 23% правили опит (тийнейджърки · САЩ · CDC, Youth Risk Behavior Survey · учебна невроза: конференция „Бъдеще за образованието", 2011).</p></div></div></div>
-        <div class="mo" data-i="1"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Прагът</div><h3>Преди нивата — три прага</h3><p>1 · Преминете Доверка. 2 · Направете Колелото. 3 · Подгответе учебника. Малка подготовка, и картата се отваря.</p></div></div></div>
-        <div class="mo" data-i="2"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Изпитанието</div><h3>Една задача → готов резултат</h3><p>За пет минути. Без код. На български. Жива карта с роли, Куражку пише чернова, Фибоначко намира три пропуска.</p></div></div></div>
-        <div class="mo" data-i="3"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Съкровището</div><h3>Пеем, докато говорим.</h3><p>Танцуваме, докато се движим. Рисуваме, докато пишем. Играем, докато учим и работим. От забавление до вдъхновение.</p></div></div></div>
+        <div class="mo" data-i="0"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Защо</div><h3>Над 95% от децата в 4. клас</h3><p>имат симптоми на учебна невроза. 62% са хронично тъжни.</p></div></div></div>
+        <div class="mo" data-i="1"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Прагът</div><h3>Преди нивата — три прага</h3><p>1 · Преминете Доверка. 2 · Направете Колелото. 3 · Подгответе учебника.</p></div></div></div>
+        <div class="mo" data-i="2"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Изпитанието</div><h3>Една задача → готов резултат</h3><p>За пет минути. Без код. На български.</p></div></div></div>
+        <div class="mo" data-i="3"><div class="inner"><div class="back" aria-hidden="true"><img src="/img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Съкровището</div><h3>Пеем, докато говорим.</h3><p>Танцуваме, докато се движим. Рисуваме, докато пишем.</p></div></div></div>
       </div>
     </div>
   </div>
-</div>
+</div></div>
 </section>
-<section class="stepwrap" id="h-challenges" data-стъпка="4" data-h="challenges">
-<div class="wrap shead"><div class="kicker">Предизвикателства</div><div class="voice" data-step="challenges"><p class="v-text">Дневен Maitapp: 8 минути на ден. Реалните задачи, които ви тежат, чрез игри и изкуство ги превръщаме в игри — и после ги правите с лекота.</p><p class="v-line">Не е нужно време, а внимание.</p></div></div>
-<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-grow="1" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(112vw,460px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}" data-start="#ladder li"></iframe></div>
+<section class="scr stepwrap" id="s9" data-n="9">
+<div class="stxt"><div class="kicker">Предизвикателства · Времетрон</div><p class="say" data-say="9">Дневен Maitapp: 8 минути на ден.</p></div>
+<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
 </section>
-<section class="stepwrap" id="h-ordeal" data-стъпка="6" data-h="ordeal">
-<div class="wrap shead"><div class="kicker">🜂 Изпитанието</div><h2>Една задача → <em>готов резултат</em></h2><div class="voice" data-step="ordeal"><p class="v-text">Една задача → готов резултат. За пет минути. Без код. На български.</p><p class="v-line" hidden></p></div></div>
-<div class="ctl s-cards"><iframe data-src="/home/cards.html" title="Игра с карти" data-css="a[href=&#x27;../index.html&#x27;]{display:none!important}"></iframe></div>
+<section class="scr stepwrap" id="s10" data-n="10" data-default="C4 C2">
+<div class="stxt"><div class="kicker">Изпитание</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
+<div class="ctl s-cards"><iframe data-src="/home/cards.html" title="Игра с карти" data-brand="1" data-start=".tile.center" data-css="a[href=&#x27;../index.html&#x27;],.slots,.bstrip,.seg{display:none!important}.rail{--cw:min(84vw,330px)!important;padding:8px 0 6px!important}"></iframe></div>
 </section>
-<section class="stepwrap" id="step-7" data-стъпка="7" data-h="treasure">
-<div class="wrap shead"><div class="kicker">💎 Съкровището</div><div class="voice" data-step="treasure"><p class="v-text">Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем. Играем, докато учим и работим.</p><p class="v-line" hidden></p></div></div>
-<div class="blk treasure" id="treasure">
-  <div class="wrap">
-    <div class="kicker" data-reveal>Съкровището</div>
-    <h2 data-reveal>Какво <em>получавате</em></h2>
-    <div class="benefit" data-reveal>
-      <div class="kicker" style="color:var(--em)">Истинската полза</div>
-      <div class="big">Идват „да станат по-умни“. Остават заради друго.</div>
-      <p style="margin-top:8px;font-size:.95rem">Измерените показатели наистина растат — средно около три пъти: четене, памет, концентрация. Повечето жени казват, че това е най-малката полза. Истинската:</p>
-      <ul>
-        <li>нов начин на комуникация <b>със себе си</b></li>
-        <li>автентично „аз“ — без роля за пред другите</li>
-        <li>спокойствие през цялото време · тиха радост през повечето</li>
-        <li>вдъхновение, което идва само</li>
-      </ul>
-      <!-- v4.1 · Т1: benefit.webp живее при трите белега (стъпка 1); тук образът е махнат — дубликат (ревю Standards HIGH-1 · Spec MED-2) · дуелът 2+2 и компасът-2 идват в Т6 -->
-      <p class="muted" style="margin-top:10px">Как го мерим? По осъзнаването на дишането — пет портала към настоящето.</p>
-    </div>
-  </div>
-</div>
+<section class="scr stepwrap" id="s11" data-n="11" data-default="C2">
+<div class="stxt"><div class="kicker">Съкровище</div><p class="say" data-say="11">Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.</p></div>
+<figure class="tre ctl"><img id="tr-img" src="/img/home-art/hero-doverka-leonardo-ermine.jpg" alt=""><figcaption id="tr-cr">Leonardo da Vinci · Lady with an Ermine · c. 1490</figcaption></figure>
 </section>
-<section class="stepwrap" id="form" data-стъпка="8" data-h="elixir">
-<div class="wrap shead"><div class="kicker">Еликсир · поканата</div><h2>Будечителите Ви чакат. <em>Как да Ви наричаме?</em></h2><div class="voice" data-step="elixir"><p class="v-text">Будечителите Ви чакат. Осем минути и една игра — и нещо, което днес ви тежи, утре ще правите с кеф.</p><p class="v-line" hidden></p></div></div>
-<div class="blk form"><div class="wrap"><div class="fcard" id="fcard">
-<p class="micro">Не курс. Не домашни. Осем минути и една игра — и нещо, което днес ви тежи, утре ще правите с кеф.</p>
+<section class="scr stepwrap" id="s12" data-n="12" data-default="C6">
+<div class="stxt"><div class="kicker">Вашата следваща среща</div></div>
+<div class="ctl evc"><div class="evd" id="form">
+<div class="art" id="ev-art" style="background-image:url(/img/nz-ep4/ep4-05.webp);background-position:50% 45%"><div class="ban" id="ev-ban">FRAIDAY · ПТ 18.12</div><span class="cr" id="ev-cr">Frederic Leighton · Perseus on Pegasus · 1895</span></div>
+<div class="body"><h3 id="ev-name">Клуб FrAIday</h3><p id="ev-when">Петък 18.12</p>
 <form id="wlForm" action="#" novalidate>
-<label for="wlName">Име</label><input id="wlName" type="text" placeholder="Как да Ви наричаме?" autocomplete="name">
-<label for="wlEmail">Имейл</label><input id="wlEmail" type="email" placeholder="вашият@имейл.bg" autocomplete="email" required>
+<input id="wlEmail" type="email" placeholder="вашият имейл" autocomplete="email" required aria-label="Имейл">
 <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk consent"><input type="checkbox" id="wlConsent" required> <span>Съгласен/на съм maitapp да съхранява имейла ми, за да получа поканата. <a href="https://metareading.com/terms" target="_blank" rel="noopener">Условия</a></span></label>
-<button type="submit" class="cta">Заяви поканата си</button>
+<button type="submit" class="cta">Запазете място ✦</button>
+<label class="chk consent"><input type="checkbox" id="wlConsent" required> <span>Съгласен съм да получа покана за срещата. <a href="https://metareading.com/terms" target="_blank" rel="noopener">Условия</a></span></label>
 <p class="wl-msg err" id="wlErr" role="alert">Нещо се обърка. Проверете имейла и опитайте отново.</p>
 </form>
-<p class="wl-msg ok" id="wlOk" role="status">✦ Благодарим! Поканите тръгват скоро — пазим мястото Ви.</p>
-<p class="micro">Каквото споделиш с maitapp, остава вътре. · Металандия · спокойствие · радост · вдъхновение</p>
-</div></div></div>
+<p class="wl-msg ok" id="wlOk" role="status">✦ Благодарим! Поканата тръгва скоро — пазим мястото Ви.</p></div></div></div>
+</section>
+<section class="scr stepwrap" id="s13" data-n="13">
+<div class="stxt"><div class="kicker">Още не сте сигурни? Вижте пътя досега.</div><p class="say" data-say="13">Будечителите Ви чакат.</p></div>
+<div class="ctl s-past"><iframe data-src="/home/past.html" title="Пътят досега" data-show="#path" data-past="1" data-css="#path&gt;.wrap:first-child,.mapcard{display:none!important}#fig-path{height:calc(100svh - 160px)!important;min-height:0!important}#st-ds{display:none!important}"></iframe></div>
 </section>
 <footer>
   <div class="wrap">
@@ -2464,40 +2485,54 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   });
 })();
 </script>
-<script>window.HOLA={"steps": [{"id": "hero", "neutral": {"text": "Искате ли да се събудите и да си припомните как се учи на maitapp?", "line": "Не е нужно време, а внимание. 8 минути на ден."}, "cases": {"woman": {"text": "Искате ли да се събудите за дълбоката си цел и да си припомните как се учи на maitapp с НоваЖена?", "line": "Пробуждането не е събитие, а процес. 8 минути на ден."}, "man": {"text": "Искате ли да се събудите и да си припомните как да постигате целите си на maitapp?", "line": "Нямате нужда от време, а от внимание. 8 минути на ден."}, "teen": {"text": "Искате ли да се събудите и да си припомните как да постигате целите си на maitapp с Метатийн?", "line": "Нямате нужда от време, а от внимание. 8 минути на ден."}, "mother": {"text": "Искате ли да се събудите и да си припомните как да постигате целите си на maitapp с Метародител — вие и децата?", "line": "ИИ да е разширение на ума, вместо евтин допамин. 8 минути на ден."}, "reader": {"text": "Искате ли да се събудите и да си припомните как се чете на maitapp с Метачетене?", "line": "Окото хваща повече, паметта държи повече, когато е игра. 8 минути на ден."}, "writer": {"text": "Искате ли да се събудите и да си припомните как се пише на maitapp — просто и приказно, с Метаписане?", "line": "Къде е вниманието ми в този миг? 8 минути на ден."}, "storyteller": {"text": "Искате ли да разказвате истории пред публика — и да ги разказвате тайно добре — с ТРИП?", "line": "Кой от петте типа разказвачи сте? 8 минути на ден."}, "director": {"text": "Искате ли да се събудите и да си припомните как се работи с ИИ на maitapp с И4?", "line": "Имате мисия, по-голяма от денонощието. Агентите ще вършат останалото, докато спите."}}}, {"id": "mission", "neutral": {"text": "Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята."}, "cases": {"woman": {"text": "Метата Ви е дълбоката Ви цел — конкретна като чаша с вода: ясна, жива, още неналята.", "line": "Каква е дарбата Ви — какво носите на света?"}, "man": {"text": "Метата Ви е чаша с внимание — и обещанието на МеттаМъж: спокойствие, радост и вдъхновение.", "line": "Тиха радост през повечето време и спокойствие през цялото."}, "teen": {"text": "Метата Ви е чаша с внимание — и обещанието на Метатийн: концентрация, внимание и фокус."}, "mother": {"text": "Метата Ви е чаша с внимание — и обещанието на Метародител, за вас и за децата: концентрация, внимание и фокус."}, "reader": {"text": "Метата Ви е спокойна концентрация: чаша с внимание, ясна, жива, още неналята.", "line": "Концентрация, с която бързо да възприемате голям обем."}, "writer": {"text": "Метата Ви е една, конкретна като чаша с вода. Само и единствено вървите към нея; когато стигнете, я взимате.", "line": "Коя е ЕДНАТА мета?"}, "storyteller": {"text": "Метата Ви е да разказвате истории пред публика — и да ги разказвате тайно добре.", "line": "Тайните за Разказване на Истории пред Публика."}, "director": {"text": "Метата Ви е мисия, по-голяма от денонощието — чаша с внимание, ясна, жива, още неналята.", "line": "Агентите вършат останалото, докато спите."}}}, {"id": "monster", "neutral": {"text": "Учебната и работната невроза не са лична слабост — те са чудовище. Осем слуги на Времетрон от царството на цъкането — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентите: назовете сянката — така започва да намалява."}, "cases": {"woman": {"text": "Егото и неговите илюзии не са лична слабост — те са чудовище. Осем слуги на Времетрон — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентът Его Илюзорков: капанът на обсъждането."}, "man": {"text": "Работната невроза не е лична слабост на мъжа — тя е чудовище. Осем слуги на Времетрон — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентите на мъжа: назовете сянката — така започва да намалява."}, "teen": {"text": "Учебната невроза не е слабост на тийна — тя е чудовище. Осем слуги на Времетрон — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентът Станка Ученеврозова: капанът на оценяването."}, "mother": {"text": "Учебната и работната невроза не са слабост на родителя — те са чудовище. Осем слуги на Времетрон крадат вниманието, а евтиният допамин го замества. Назовете ги — губят силата си.", "line": "Антиагентите на Метародителя: назовете сянката — така започва да намалява."}, "reader": {"text": "Проблемът е вниманието. Повечето ще хващат все по-малко. Осем слуги на Времетрон — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентът Ума Лисева: капанът на обмислянето."}, "writer": {"text": "Времетрон няма ментор, а вместо сърце има часовник. Осем слуги — Семейство Илюзоркови — крадат вниманието Ви. Назовете ги и губят силата си.", "line": "Антиагентът Бега Илюзоркова: капанът на отлагането."}, "storyteller": {"text": "Силата на историята зависи от силата на антагониста. Осем слуги на Времетрон — Семейство Илюзоркови и свитата му — крадат вниманието. Назовете ли ги, губят силата си.", "line": "Антиагентите са антагонистите на историята."}, "director": {"text": "Проблемът е вниманието. Осем Антиагента, по един във всяка област, идват един по един: Времетрон е царят, Антиагентите — свитата му.", "line": "Назовете сянката — така започва да намалява."}}}, {"id": "guide", "neutral": {"text": "Не сте сам/а. Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.", "line": "Агентите Ви са водачи. Анти-агентите — пазачи."}, "cases": {"woman": {"text": "Не сте сама. Водачът Ви разбира и не решава вместо Вас: посява информация, която после се разкрива. Осем будечители Ви водят на човешки език.", "line": "Доверка: доверието в себе си, връзката с Източника."}, "man": {"text": "Не сте сам. Димитър Караманчев е водещ. Осем агента са водачи — будни деца-учители, които общуват на човешки език.", "line": "Агентите са водачи. Анти-агентите — пазачи."}, "teen": {"text": "Не сте сам/а. Димитър Караманчев е водещ. Осем агента са водачи и говорят с вас на човешки език.", "line": "Агентите са водачи. Анти-агентите — пазачи."}, "mother": {"text": "Не сте сама/сам. Димитър Караманчев е водещ. Осем агента са водачи за родители и деца: ИИ да е разширение на ума.", "line": "Въображение и радост от творчеството, вместо евтин допамин."}, "reader": {"text": "Не сте сам/а. Скоростомерът чете заедно с Вас: четете, а стрелката следи колко бързо. Осем будечители Ви водят.", "line": "Започни да четеш."}, "writer": {"text": "Водачът е ментор с престиж, който разбира. Не решава вместо Вас: посява информация, която после се разкрива.", "line": "Когато актьорът не знае, пита будечителя. Когато будечителят не знае, пита Метатрон."}, "storyteller": {"text": "Не сте сам/а. Осем будечители са осем архетипа: герой, съюзник, ментор, пазач на прага, хамелеон, вестител, трикстър, сянка.", "line": "Всеки будечител е свой архетип в историята."}, "director": {"text": "Води ви Димитър Караманчев. Стотици часа на месец с ИИ агенти; Металандия върви с осем от тях.", "line": "Осем агента, всеки със своя област: вашите ментори."}}}, {"id": "action-plan", "neutral": {"text": "Всяко ниво е една нишка. Картата се разбулва с реални действия: Учебник → Агент → Знание → История → Игри → Изпит.", "line": "Осем стъпала по златна спирала — всяко със своя водач и сянка."}, "cases": {"woman": {"text": "Пробуждането не е събитие, а процес. Четири игри: цветето, думите, картата, историята — по 13–21 минути.", "line": "Нарисувайте карта: Героят Ви пътува към осъзнатостта."}, "man": {"text": "Всяко ниво е една нишка. Картата се разбулва с реални действия: Сфера → Цел → Проблем → Водач → План → Действие.", "line": "Осем стъпала по златна спирала — всяко със свой водач и сянка."}, "teen": {"text": "Практическа ролева игра: Сфера → Цел → Проблем → Водач → План → Действие. Три техники: скорост, възприемане, памет.", "line": "Тийнове в ролева игра — картата се разбулва с действия."}, "mother": {"text": "Практическа ролева игра за родители и деца: Сфера → Цел → Проблем → Водач → План → Действие. Три техники: скорост, възприемане, памет.", "line": "Родители и деца заедно в една игра."}, "reader": {"text": "Скоростомерът чете заедно с Вас: ред, абзац или страница, със скорост, която избирате. Учебник → Знание → Игри → Изпит.", "line": "Така виждате собствения си темп, преди да го променяте."}, "writer": {"text": "8 стъпки на Пътешествието: РазЛичност с мета → ЧудоВището → Среща с Водача → Планът и Зовът → Преминаване на Прага → Изпитанието → Съкровището → Еликсирът.", "line": "Стъпките вървят по ред. Целта е да се стигне до края."}, "storyteller": {"text": "Картата се разбулва с реални действия: 8 архетипа на героя → 8 стъпки на историята → 8 основни сюжета.", "line": "Кой от петте типа разказвачи сте и как историята Ви става по-силна."}, "director": {"text": "Пет дни по четири часа, от подножието до върха: От асистент към агент → Умения → Контекст → Сандвичи → Вашата ИИ фабрика.", "line": "В подножието имате асистент. На върха имате своя фабрИИка."}}}, {"id": "challenges", "neutral": {"text": "Дневен Maitapp: 8 минути на ден. Реалните задачи, които ви тежат, чрез игри и изкуство ги превръщаме в игри — и после ги правите с лекота.", "line": "Не е нужно време, а внимание."}, "cases": {"woman": {"text": "Дневен Maitapp: 8 минути на ден внимание към дълбоката Ви цел. Какво може да направите днес, за да се доближите до пробуждането?", "line": "Не е нужно време, а присъствие."}, "man": {"text": "Дневен Maitapp: 8 минути на ден. Реалните задачи, които тежат на мъжа, чрез игри и изкуство ги превръщаме в игри — и после ги правите с лекота.", "line": "Не е нужно време на мъжа, а внимание."}, "teen": {"text": "Дневен Maitapp: 8 минути на ден. Реалните задачи, които тежат на тийна, чрез игри и изкуство ги превръщаме в игри — и после ги правите с лекота.", "line": "Учене без учене: разбирам по-дълбоко."}, "mother": {"text": "Дневен Maitapp: 8 минути на ден. Реалните задачи, които тежат на родителя, чрез игри и изкуство ги превръщаме в игри — и после ги правите с лекота.", "line": "Не е нужно време, а внимание — за вас и за децата."}, "reader": {"text": "Дневен Maitapp: 8 минути на ден внимание към ключовата Ви цел — четете, а стрелката следи колко бързо.", "line": "Спокойна концентрация — визитната картичка на правилната личност за дейността."}, "writer": {"text": "Дневен Maitapp: 8 минути на ден внимание към едната мета. Къде е вниманието ми в този миг?", "line": "Изборът е между разсейване и внимание."}, "storyteller": {"text": "Дневен Maitapp: 8 минути на ден внимание към ключовата цел на историята Ви. Реалните задачи ги превръщаме в игри — и после ги правите с лекота.", "line": "Не е нужно време, а внимание — на разказвача."}, "director": {"text": "Дневен Maitapp: 8 минути на ден внимание към ключовата Ви цел. Нещата, които Ви изнервят, ги превръщаме в игри — агентите вършат останалото.", "line": "Повече свободно време за нещата, които обичате."}}}, {"id": "ordeal", "neutral": {"text": "Една задача → готов резултат. За пет минути. Без код. На български."}, "cases": {"woman": {"text": "Изпитанието и Катарзисът: една задача → готов резултат. За пет минути. Без код. На български.", "line": "Героят Ви се изгубва в Гората на забравата — и среща елфчето Ехо."}, "man": {"text": "Една задача на мъжа → готов резултат. За пет минути. Без код. На български."}, "teen": {"text": "Една задача на тийна → готов резултат. За пет минути. Без код. На български."}, "mother": {"text": "Една задача на родителя → готов резултат. За пет минути. Без код. На български."}, "reader": {"text": "Една страница → възприета в дълбочина и запомнена. За пет минути. Без код. На български."}, "writer": {"text": "Една задача → готов резултат: Зовът за приключение в историята Ви. За пет минути. Без код. На български.", "line": "Какво ще се промени, ако Зовът се премести в друга точка?"}, "storyteller": {"text": "Една задача → готов резултат: Вашата история, разказана. За пет минути. Без код. На български."}, "director": {"text": "Питате maitapp: „Имам досаден повтарящ се процес или задача. Кой агент и кое умение да развия?“ Жива карта с роли, Куражку пише чернова, Фибоначко намира три пропуска.", "line": "Една задача → готов резултат. Без код, на български."}}}, {"id": "treasure", "neutral": {"text": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем. Играем, докато учим и работим."}, "cases": {"woman": {"text": "Съкровището е дарбата Ви — това, което носите на света. Пеем, докато говорим. Танцуваме, докато се движим."}, "man": {"text": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем. Играем, докато работим — като мъже."}, "teen": {"text": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем. Играем, докато учим — като тийнове."}, "mother": {"text": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем. Играем с децата, докато учим и работим."}, "reader": {"text": "Окото хваща повече, паметта държи повече, когато е игра. Играем, докато учим и работим."}, "writer": {"text": "Рисуваме, докато пишем. Играем, докато учим и работим. Всичко е точно каквото е.", "line": "Сърцето, леко колкото перо."}, "storyteller": {"text": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато разказваме. Играем, докато учим и работим."}, "director": {"text": "Повече свободно време за нещата, които обичате. Рисуваме, докато пишем. Играем, докато учим и работим.", "line": "На върха ви чака вашето изречение."}}}, {"id": "elixir", "neutral": {"text": "Будечителите Ви чакат. Осем минути и една игра — и нещо, което днес ви тежи, утре ще правите с кеф."}, "cases": {"woman": {"text": "Завръщане, възкресване, дар. Будечителите Ви чакат. Осем минути и една игра — и нещо, което днес Ви тежи, утре ще правите с кеф.", "line": "Отхвърлили всяко „проблемие“, Светът е наше отражение."}, "man": {"text": "Будечителите чакат. Осем минути и една игра — и нещо, което днес ви тежи, утре ще правите с кеф."}, "teen": {"text": "Будечителите чакат. Осем минути и една игра — и вниманието остава там, където го сложите."}, "mother": {"text": "Будечителите чакат вас и децата. Осем минути и една игра — и нещо, което днес ви тежи, утре ще правите с кеф.", "line": "Сърцето на семейството, върнато у дома: без часовника."}, "reader": {"text": "Будечителите Ви чакат. Осем минути и една игра — и четенето, което днес Ви тежи, утре ще правите с кеф."}, "writer": {"text": "Завръщане, дар. Будечителите Ви чакат. Осем минути и една игра — и писането, което днес Ви тежи, утре ще правите с кеф."}, "storyteller": {"text": "Будечителите чакат. Осем минути и една игра — и историята, която днес ви тежи, утре ще разказвате с кеф."}, "director": {"text": "Връщате се у дома с дар. Агентите Ви чакат. Осем минути и една игра — и нещо, което днес Ви тежи, утре ще правите с кеф."}}}], "roles": {"woman": {"id": "woman", "name": "Жена", "production": "НоваЖена"}, "man": {"id": "man", "name": "Мъж", "production": "МеттаМъж"}, "teen": {"id": "teen", "name": "Тийн", "production": "Метатийн"}, "mother": {"id": "mother", "name": "Майка", "production": "Метародител"}, "reader": {"id": "reader", "name": "Читател", "production": "Метачетене"}, "writer": {"id": "writer", "name": "Писател", "production": "Метаписане", "spine": {"top": {"line": "Изпратете формуляра и прочетете цялата програма на Метаписане.", "button": "Изпратете формуляра"}, "dates": {"line": "9–13.12 · 16–20 ч · Банско и онлайн · заедно с Нова Жена (общ ритрийт)", "link_text": "Нова Жена", "href": "https://maitapp.com/new-woman/"}, "steps_title": "Три лесни стъпки", "steps": [{"title": "Изпратете формуляра", "text": "Името и тайната дума Ви отварят вратата."}, {"title": "Прочетете цялата програма", "text": "Осем стъпки, дати, цени.", "link": "Към програмата"}, {"title": "Включете се в продукцията", "text": "В Банско и онлайн (изберете едно).", "dates": true}], "answers_title": "Четири отговора, които ще получите", "answers": [{"title": "Герой с мета", "text": "Кой сте като герой и какво искате — една мета, ясна като чаша с вода."}, {"title": "Назован проблем", "text": "Недоброжелателят във Вашата история: външен, вътрешен и философски проблем."}, {"title": "План за действие", "text": "Осемте стъпки на Пътешествието, една по една, до края."}, {"title": "Готов резултат", "text": "Една история, написана просто и приказно, на български."}], "end_title": "Следващата стъпка е формулярът", "end_button": "Изпратете формуляра", "gloss": "Метаписане е курсът за писане от Димитър Караманчев; будечителите са осемте водачи по пътя."}}, "storyteller": {"id": "storyteller", "name": "Разказвач", "production": "ТРИП"}, "director": {"id": "director", "name": "Режисьор", "production": "И4"}}};</script>
+<script>window.HOLA={"say": {"1": {"": "Не е нужно време, а внимание. 8 минути на ден.", "woman": "Пробуждането не е събитие, а процес. 8 минути на ден.", "man": "Нямате нужда от време, а от внимание. 8 минути на ден.", "teen": "Нямате нужда от време, а от внимание. 8 минути на ден.", "mother": "ИИ да е разширение на ума, вместо евтин допамин. 8 минути на ден.", "reader": "Окото хваща повече, паметта държи повече, когато е игра. 8 минути на ден.", "writer": "Къде е вниманието ми в този миг? 8 минути на ден.", "storyteller": "Кой от петте типа разказвачи сте? 8 минути на ден.", "director": "Имате мисия, по-голяма от денонощието. Агентите ще вършат останалото, докато спите."}, "2": {"": "Искате ли да се събудите и да си припомните как се учи на maitapp?", "woman": "Искате ли да се събудите за дълбоката си цел и да си припомните как се учи на maitapp с НоваЖена?", "man": "Искате ли да се събудите и да си припомните как да постигате целите си на maitapp?", "teen": "Искате ли да се събудите и да си припомните как да постигате целите си на maitapp с Метатийн?", "mother": "ИИ да е разширение на ума, вместо евтин допамин. 8 минути на ден.", "reader": "Искате ли да се събудите и да си припомните как се чете на maitapp с Метачетене?", "writer": "Къде е вниманието ми в този миг? 8 минути на ден.", "storyteller": "Искате ли да разказвате истории пред публика — и да ги разказвате тайно добре — с ТРИП?", "director": "Искате ли да се събудите и да си припомните как се работи с ИИ на maitapp с И4?"}, "3": {"": "Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.", "woman": "Каква е дарбата Ви — какво носите на света?", "man": "Тиха радост през повечето време и спокойствие през цялото.", "teen": "Метата Ви е чаша с внимание — и обещанието на Метатийн: концентрация, внимание и фокус.", "mother": "Метата Ви е чаша с внимание — и обещанието на Метародител, за вас и за децата: концентрация, внимание и фокус.", "reader": "Концентрация, с която бързо да възприемате голям обем.", "writer": "Коя е ЕДНАТА мета?", "storyteller": "Тайните за Разказване на Истории пред Публика.", "director": "Агентите вършат останалото, докато спите."}, "4": {"": "Учебната и работната невроза не са лична слабост — те са чудовище.", "woman": "Егото и неговите илюзии не са лична слабост — те са чудовище.", "man": "Работната невроза не е лична слабост на мъжа — тя е чудовище.", "teen": "Учебната невроза не е слабост на тийна — тя е чудовище.", "mother": "Учебната и работната невроза не са слабост на родителя — те са чудовище.", "reader": "Проблемът е вниманието. Повечето ще хващат все по-малко.", "writer": "Времетрон няма ментор, а вместо сърце има часовник.", "storyteller": "Силата на историята зависи от силата на антагониста.", "director": "Проблемът е вниманието."}, "5": {"": "Антиагентите: назовете сянката — така започва да намалява.", "woman": "Антиагентът Его Илюзорков: капанът на обсъждането.", "man": "Антиагентите на мъжа: назовете сянката — така започва да намалява.", "teen": "Антиагентът Станка Ученеврозова: капанът на оценяването.", "mother": "Антиагентите на Метародителя: назовете сянката — така започва да намалява.", "reader": "Антиагентът Ума Лисева: капанът на обмислянето.", "writer": "Антиагентът Бега Илюзоркова: капанът на отлагането.", "storyteller": "Антиагентите са антагонистите на историята.", "director": "Назовете сянката — така започва да намалява."}, "6": {"": "Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.", "woman": "Водачът Ви разбира и не решава вместо Вас: посява информация, която после се разкрива.", "man": "Димитър Караманчев е водещ.", "teen": "Димитър Караманчев е водещ. Осем агента са водачи и говорят с вас на човешки език.", "mother": "Не сте сама/сам. Димитър Караманчев е водещ.", "reader": "Скоростомерът чете заедно с Вас: четете, а стрелката следи колко бързо. Осем будечители Ви водят.", "writer": "Водачът е ментор с престиж, който разбира.", "storyteller": "Всеки будечител е свой архетип в историята.", "director": "Води ви Димитър Караманчев. Стотици часа на месец с ИИ агенти; Металандия върви с осем от тях."}, "7": {"": "Агентите Ви са водачи. Анти-агентите — пазачи.", "woman": "Доверка: доверието в себе си, връзката с Източника.", "man": "Агентите са водачи. Анти-агентите — пазачи.", "teen": "Агентите са водачи. Анти-агентите — пазачи.", "mother": "Въображение и радост от творчеството, вместо евтин допамин.", "reader": "Започни да четеш.", "writer": "Когато актьорът не знае, пита будечителя. Когато будечителят не знае, пита Метатрон.", "storyteller": "Всеки будечител е свой архетип в историята.", "director": "Осем агента, всеки със своя област: вашите ментори."}, "8": {"": "Осем стъпала по златна спирала — всяко със своя водач и сянка.", "woman": "Нарисувайте карта: Героят Ви пътува към осъзнатостта.", "man": "Осем стъпала по златна спирала — всяко със свой водач и сянка.", "teen": "Тийнове в ролева игра — картата се разбулва с действия.", "mother": "Родители и деца заедно в една игра.", "reader": "Така виждате собствения си темп, преди да го променяте.", "writer": "Стъпките вървят по ред. Целта е да се стигне до края.", "storyteller": "Кой от петте типа разказвачи сте и как историята Ви става по-силна.", "director": "В подножието имате асистент. На върха имате своя фабрИИка."}, "9": {"": "Дневен Maitapp: 8 минути на ден.", "woman": "Дневен Maitapp: 8 минути на ден внимание към дълбоката Ви цел.", "man": "Дневен Maitapp: 8 минути на ден.", "teen": "Дневен Maitapp: 8 минути на ден.", "mother": "Дневен Maitapp: 8 минути на ден.", "reader": "Спокойна концентрация — визитната картичка на правилната личност за дейността.", "writer": "Дневен Maitapp: 8 минути на ден внимание към едната мета. Къде е вниманието ми в този миг?", "storyteller": "Дневен Maitapp: 8 минути на ден внимание към ключовата цел на историята Ви.", "director": "Дневен Maitapp: 8 минути на ден внимание към ключовата Ви цел."}, "10": {"": "Една задача → готов резултат. За пет минути. Без код. На български.", "woman": "Изпитанието и Катарзисът: една задача → готов резултат. За пет минути. Без код. На български.", "man": "Една задача на мъжа → готов резултат. За пет минути. Без код. На български.", "teen": "Една задача на тийна → готов резултат. За пет минути. Без код. На български.", "mother": "Една задача на родителя → готов резултат. За пет минути. Без код. На български.", "reader": "Една страница → възприета в дълбочина и запомнена. За пет минути. Без код. На български.", "writer": "Една задача → готов резултат: Зовът за приключение в историята Ви. За пет минути. Без код.", "storyteller": "Една задача → готов резултат: Вашата история, разказана. За пет минути. Без код. На български.", "director": "Питате maitapp: „Имам досаден повтарящ се процес или задача."}, "11": {"": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.", "woman": "Съкровището е дарбата Ви — това, което носите на света. Пеем, докато говорим.", "man": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.", "teen": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.", "mother": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.", "reader": "Окото хваща повече, паметта държи повече, когато е игра. Играем, докато учим и работим.", "writer": "Рисуваме, докато пишем. Играем, докато учим и работим. Всичко е точно каквото е.", "storyteller": "Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато разказваме.", "director": "Повече свободно време за нещата, които обичате. Рисуваме, докато пишем."}, "13": {"": "Будечителите Ви чакат.", "woman": "Завръщане, възкресване, дар. Будечителите Ви чакат.", "man": "Будечителите чакат.", "teen": "Будечителите чакат.", "mother": "Будечителите чакат вас и децата.", "reader": "Будечителите Ви чакат.", "writer": "Завръщане, дар. Будечителите Ви чакат.", "storyteller": "Будечителите чакат.", "director": "Връщате се у дома с дар. Агентите Ви чакат."}}, "roles": {"woman": {"name": "Жена", "production": "НоваЖена"}, "man": {"name": "Мъж", "production": "МеттаМъж"}, "teen": {"name": "Тийн", "production": "Метатийн"}, "mother": {"name": "Майка", "production": "Метародител"}, "reader": {"name": "Читател", "production": "Метачетене"}, "writer": {"name": "Писател", "production": "Метаписане"}, "storyteller": {"name": "Разказвач", "production": "ТРИП"}, "director": {"name": "Режисьор", "production": "И4"}}, "clubs": {"friday": {"name": "FrAIday", "ban": "FRAIDAY · ПТ 18.12", "when": "Петък 18.12", "art": "/img/nz-ep4/ep4-05.webp", "credit": "Frederic Leighton · Perseus on Pegasus · 1895", "pos": "50% 45%"}, "woman": {"name": "Нова Жена", "ban": "НОВА ЖЕНА · ПН 21.12", "when": "Понеделник 21.12", "art": "/img/nz-classic/presence.webp", "credit": "Leonardo da Vinci · Mona Lisa · c. 1503", "pos": "50% 30%"}, "writer": {"name": "Метаписане", "ban": "МЕТАПИСАНЕ · ПН 21.12", "when": "Понеделник 21.12", "art": "/img/nz-ep4/ep4-03.webp", "credit": "John William Waterhouse · The Magic Circle · 1886", "pos": "50% 50%"}, "teen": {"name": "МетаТийн", "ban": "МЕТАТИЙН · ВТ 22.12", "when": "Вторник 22.12 · 19:00", "art": "/img/metateen-ep5/teen-millais-autumn-leaves.webp", "credit": "John Everett Millais · Autumn Leaves · 1856", "pos": "50% 40%"}, "reader": {"name": "Метачетене", "ban": "МЕТАЧЕТЕНЕ · ВТ 29.12", "when": "Вторник 29.12", "art": "/img/art-areas/03.jpg", "credit": "Leonardo da Vinci · Lady with an Ermine · c. 1490", "pos": "50% 22%"}}, "heroClub": {"": "friday", "woman": "woman", "man": "friday", "teen": "teen", "mother": "teen", "reader": "reader", "writer": "writer", "storyteller": "writer", "director": "friday"}, "art": {"": {"src": "/img/home-art/hero-doverka-leonardo-ermine.jpg", "credit": "Leonardo da Vinci · Lady with an Ermine · c. 1490"}, "woman": {"src": "/img/home-art/hero-lyubka-waterhouse-soul-of-the-rose.jpg", "credit": "John William Waterhouse · The Soul of the Rose · 1908"}, "man": {"src": "/img/home-art/hero-obemko-holbein-gisze.jpg", "credit": "Hans Holbein the Younger · The Merchant Georg Gisze · 1532"}, "teen": {"src": "/img/home-art/hero-kurajku-raphael-young-man.jpg", "credit": "Raphael · Portrait of a Young Man · c. 1514"}, "mother": {"src": "/img/home-art/hero-doverka-leonardo-ermine.jpg", "credit": "Leonardo da Vinci · Lady with an Ermine · c. 1490"}, "reader": {"src": "/img/home-art/hero-hola-vermeer-astronomer.jpg", "credit": "Johannes Vermeer · The Astronomer · 1668"}, "writer": {"src": "/img/home-art/hero-tvoreya-vermeer-art-of-painting.jpg", "credit": "Johannes Vermeer · The Art of Painting · c. 1668"}, "storyteller": {"src": "/img/home-art/hero-mitrandir-friedrich-wanderer.jpg", "credit": "Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818"}, "director": {"src": "/img/home-art/hero-eko-rembrandt-aristotle.jpg", "credit": "Rembrandt · Aristotle with a Bust of Homer · 1653"}}};</script>
 <script>
-/* joins only: (1) the picked hero rewrites the words of all 9 steps, (2) the control frames load near the screen.
-   The frame show/grow/free moves come from course-v1/main_page.py (MET-2425/2517); donor files are not edited. */
+/* joins only: (1) the picked hero rewrites the host line of every screen, the event card and the painting, (2) control frames load near the screen,
+   (3) donor files are shown by one selector (show) and styled from the host (css); they are never edited. */
 (function () {
-  var H = window.HOLA, pick = document.querySelector('.s-pick iframe');
-  function say(role) {
-    H.steps.forEach(function (s) {
-      var w = role ? s.cases[role] : s.neutral;
-      document.querySelectorAll('.voice[data-step="' + s.id + '"]').forEach(function (v) {
-        v.querySelector('.v-text').textContent = w.text;
-        var l = v.querySelector('.v-line'); l.textContent = w.line || ''; l.hidden = !w.line;
-      });
-    });
-    var r = role && H.roles[role];
-    document.getElementById('who').textContent = r ? 'Вашият герой: ' + r.name + ' · ' + r.production + ' — текстът надолу е за Вас ↓' : 'Изберете своя герой ↓';
-    document.body.dataset.role = role || '';
+  var H = window.HOLA, pick = document.querySelector('.s-pick iframe'), role = '', hooks = [];
+  var $ = function (id) { return document.getElementById(id); };
+  function evCard(r) {   // the next event of the picked hero (his words 13.12: dates; unknown hour = only the date)
+    var c = H.clubs[H.heroClub[r || '']];
+    $('ev-ban').textContent = c.ban; $('ev-name').textContent = 'Клуб ' + c.name; $('ev-when').textContent = c.when;
+    var a = $('ev-art'); a.style.backgroundImage = 'url(' + c.art + ')'; a.style.backgroundPosition = c.pos; $('ev-cr').textContent = c.credit;
+  }
+  function say(r) {
+    role = r || '';
+    Object.keys(H.say).forEach(function (n) { var e = document.querySelector('[data-say="' + n + '"]'); if (e) e.textContent = H.say[n][role] || H.say[n]['']; });
+    var rr = role && H.roles[role];
+    $('who').textContent = rr ? 'Вашият герой: ' + rr.name + (rr.production ? ' · ' + rr.production : '') + ' ↓' : 'Изберете своя герой ↓';
+    var art = H.art[role] || H.art['']; $('tr-img').src = art.src; $('tr-cr').textContent = art.credit;
+    evCard(role); document.body.dataset.role = role;
+    hooks.forEach(function (h) { h(); });
   }
   addEventListener('message', function (e) {   // the stage posts {type:'ep5-role', hero} on a pick
     if (e.origin !== location.origin || !pick || e.source !== pick.contentWindow) return;
     var d = e.data || {}; if (d.type === 'ep5-role' && H.roles[d.hero]) say(d.hero);
   });
 
+  /* scroll turns the carousel (his word 13.12: movement must be seen while he scrolls; donor idea: i4/index.html ~4895-4945) */
+  var last = 0;
+  addEventListener('scroll', function () {
+    if (role || !pick) return;
+    var r = pick.getBoundingClientRect(), now = Date.now();
+    if (r.bottom < 120 || r.top > innerHeight || now - last < 650) return;
+    try { var P = pick.contentWindow.__proto; if (P) { last = now; P.focus((P.state().idx + 1) % 4); } } catch (x) {}
+  }, { passive: true });
+
   function onLoad(f) {
     var d; try { d = f.contentDocument; } catch (x) { return; }
     if (!d || !d.body || f.contentWindow.location.href === 'about:blank') return;
     var css = d.createElement('style'), rules = '';
-    if (f.dataset.show) {
+    if (f.dataset.show) {   // one selector of a donor page; its siblings along the chain are hidden, the figure fills the slot
       var keep = d.querySelector(f.dataset.show);
       for (var n = keep; n && n !== d.body; n = n.parentNode) {
         [].forEach.call(n.parentNode.children, function (s) {
           if (s !== n && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(s.tagName)) s.style.display = 'none';
         });
       }
+      rules += 'html,body{overflow:hidden!important}section,.blk,.stepwrap{padding:0!important;margin:0!important}.blk{min-height:0!important}';
+      if (/^#fig-/.test(f.dataset.show)) rules += f.dataset.show + '{height:96svh!important;min-height:0!important;margin:0!important}';
       rules += '#o8 .o8sec{min-height:0!important}';
     }
     if (f.dataset.free) {   // the wheel must never hold the page
@@ -2507,17 +2542,21 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       var c = d.getElementById('o8ctl'); if (c) c.dataset.hold = 'off';
     }
     if (f.dataset.storm) { var img = d.querySelector('img.storm'); if (img) img.src = f.dataset.storm; }   // Времетрон is the gauge
-    rules += f.dataset.css || '';   // host-side style, the donor file is not edited
+    rules += f.dataset.css || '';
     if (rules) { css.textContent = rules; d.head.appendChild(css); }
     if (f.dataset.start) { var first = d.querySelector(f.dataset.start); if (first) setTimeout(function () { first.click(); }, 900); }
-    if (f.dataset.grow) grow(f, d);
-  }
-  function grow(f, d) {
-    var w = f.contentWindow, box = f.parentNode;
-    function fit() { var h = Math.ceil(d.body.getBoundingClientRect().height); if (h > 200) box.style.height = h + 'px'; }
-    d.documentElement.style.overflow = 'hidden'; d.body.style.overflowX = 'clip'; d.body.style.overflowY = 'visible';
-    d.body.style.minHeight = '0';
-    fit(); if (w.ResizeObserver) new w.ResizeObserver(fit).observe(d.body); setTimeout(fit, 700); setTimeout(fit, 2000);
+    if (f.dataset.seal) {   // the seal book: a tap on the portrait turns to the next seal (the donor's own seal buttons are clicked)
+      var k = 0, seals = d.querySelectorAll('.seal');
+      setTimeout(function () { if (seals[0]) seals[0].click(); }, 900);
+      d.querySelector('.portrait, #sealbook').addEventListener('click', function () { k = (k + 1) % seals.length; seals[k].click(); });
+    }
+    if (f.dataset.brand) hooks.push(function () {   // no „Нова Жена“ in the game for the other heroes
+      var b = d.querySelector('.brand'); if (b) b.innerHTML = role === 'woman' ? 'Нова <span>Жена</span>' : 'ma<span>itapp</span>';
+    });
+    if (f.dataset.past) hooks.push(function () {   // star 8 = the next event of the picked hero
+      var c = H.clubs[H.heroClub[role]]; f.contentWindow.__nextWhen = c.name + ' · ' + c.when; f.contentWindow.__nextHow = 'Запазете място в картата по-горе.';
+    });
+    hooks.forEach(function (h) { h(); });
   }
   var frames = [].slice.call(document.querySelectorAll('iframe[data-src]'));
   function mount(f) { if (!f.src) f.src = f.dataset.src; }

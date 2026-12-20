@@ -1,0 +1,120 @@
+/* Keep the donor's full-width stage centred inside the host gutters. */
+#flow { overflow-x: clip }
+#fig-scale {
+  margin-left: 0 !important;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, #301f0d 0%, #171008 70%, transparent);
+}
+#bar .row { max-width: 520px }
+#bar #hud-gold { grid-column: 3 }
+#bar .hud { background: #100d09; border-color: #7a5b2b }
+#bar .hud.pop { border-color: #ffd98a }
+#bar #hud-gold :is(b,.ico) { color: #ffd98a }
+
+/* The donor's static poster mode has no projection to size the dial. */
+#fig-scale :is(#dial,#dialsvg) { width: min(96vw, 490px) }
+#fig-scale .poster { opacity: .09 }
+#dial .port {
+  background: #090704;
+  box-shadow: 0 0 0 1px #cc9848, 0 0 0 4px #0c0804,
+              0 0 0 5px #7a5b2b, 0 0 28px #cc984830;
+}
+#dial .port img.storm { opacity: .19 }
+#dial #sc-dawn { filter: sepia(.8) brightness(.23) }
+#dial .port::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #080503d9 12%, #09060348 72%, #090603b3);
+}
+#dial .att-dust { pointer-events: none }
+#compass .rim {
+  stroke: #ffd98a;
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 3px #ffbe5a99);
+}
+#compass .rim2 { stroke: #cc9848; stroke-dasharray: 1 3 }
+#ticks .tick, #compass .rhumb { stroke: #ffd98a; stroke-width: 1 }
+#compass .rhumb { fill: #cc9848 }
+#compass .n { fill: #ffd98a }
+#secs .sec {
+  stroke: #cc9848;
+  stroke-width: .8;
+  fill: #25170777;
+  transition: fill .45s, stroke .45s;
+}
+#secs .sec.on {
+  fill: #ffbe5a1f;
+  stroke: #ffd98a;
+  stroke-width: 1.25;
+}
+#secs .sn {
+  font-size: 19px;
+  paint-order: stroke;
+  stroke: #170e05;
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+}
+#secs .on + .sn {
+  font-size: 21px;
+  fill: #ffd98a;
+  stroke-width: 4px;
+  filter: drop-shadow(0 1px 3px #0d0702);
+}
+@media (max-width: 430px) {
+  #fig-scale .tap { top: 10px; bottom: auto }
+}
+
+/* Show a single reading once the mirror has a complete level. */
+.att-ready > :is(#sc-qw,#sc-step,#sc-w,#sc-d) { display: none }
+.att-reading {
+  position: relative;
+  pointer-events: none;
+  margin: clamp(-40px, 50vw - 235px, -6px) auto 16px;
+  max-width: 460px;
+  padding: 13px 15px 16px;
+  text-align: center;
+  text-wrap: balance;
+  border: 1px solid #7a5b2b80;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 0%, #39250e80, transparent 80%), #100d09f5;
+  box-shadow: inset 0 0 0 3px #100c08, inset 0 0 0 4px #cc98481a;
+}
+.att-reading::before, .att-reading::after {
+  content: "";
+  position: absolute;
+  inset: -1px 5% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cc9848, #ffd98a, #cc9848, transparent);
+}
+.att-reading::after { top: auto; bottom: -1px; opacity: .55 }
+.att-reading span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffd98a;
+  font: 700 14px/1.3 var(--sans);
+  letter-spacing: .14em;
+}
+.att-reading span::before, .att-reading span::after {
+  content: "";
+  width: 58px;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, #cc9848) left center / 100% 1px no-repeat,
+              linear-gradient(45deg, transparent 25%, #ffd98a 25% 75%, transparent 75%) right center / 5px 5px no-repeat;
+}
+.att-reading span::after { transform: scaleX(-1) }
+.att-reading strong {
+  display: block;
+  margin: 3px auto 5px;
+  color: #ffd98a;
+  font: 700 clamp(32px, 9vw, 40px)/1.08 var(--serif);
+  text-shadow: 0 0 18px #ffbe5a40;
+}
+.att-reading p {
+  font: 400 clamp(18px, 4.8vw, 20px)/1.38 var(--sans);
+  color: var(--ink);
+}

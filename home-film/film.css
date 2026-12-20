@@ -1,0 +1,115 @@
+:root{--honey:#ffdb95;--ink:#fff1d2;--foot:clamp(64px,12.4svh,148px);--rim:max(env(safe-area-inset-bottom),1.6svh)}
+#stage::after{background:radial-gradient(ellipse at 50% 40%,transparent 42%,#06060933 82%,#05030555)}
+.bulbs{top:max(1.3svh,env(safe-area-inset-top));bottom:auto;left:64px;right:64px;gap:0;flex-direction:row}
+.bulbs button{width:clamp(26px,9vw,44px);height:44px;padding:0;display:grid;grid-template:auto/auto;position:relative}
+.bulbs button::before,.bulbs button.cur::before{content:"";display:block;width:6px;height:6px;transform:rotate(45deg);background:#c9aa72;border-radius:0;opacity:.72}
+.bulbs button.cur::before{width:10px;height:10px;opacity:1;background:#ffdd9b;box-shadow:0 0 11px #ffae38}
+.bulbs button.cur::after{content:"";display:block;position:absolute;inset:auto;top:50%;left:50%;width:18px;height:18px;border:1px solid #ffdc945c;transform:translate(-50%,-50%) rotate(45deg);background:none;box-shadow:none}
+.score{position:fixed;top:max(1.3svh,env(safe-area-inset-top));height:44px;display:flex;align-items:center;gap:7px;z-index:11;color:#ffe9bb;text-shadow:0 1px 5px #000;font:600 21px var(--serif)}
+.score i{font:normal 22px Georgia;color:#ffdd9a;filter:drop-shadow(0 0 5px #ffa72b90)}
+#thought{left:5vw}#deed{right:5vw}#deed i{font-size:14px}
+.score.plus i{animation:reward .54s .4s ease both}
+@keyframes reward{50%{transform:scale(1.7);filter:drop-shadow(0 0 12px #fff3ac)}}
+#equipment{position:fixed;z-index:6;left:50%;bottom:var(--rim);height:var(--foot);width:min(97vw,740px);display:flex;align-items:center;justify-content:space-around;transform:translateX(-50%)}
+#equipment button{position:relative;width:min(24vw,17svh);height:100%;padding:0;touch-action:manipulation;transition:opacity .4s}
+#equipment button:after{content:"";position:absolute;bottom:-1px;left:50%;width:5px;height:5px;border:1px solid #ecc77d88;transform:translateX(-50%) rotate(45deg)}
+#equipment .earned:after,#equipment button:hover:after{background:#ffde9a;box-shadow:0 0 10px 1px #ffb34e}
+#equipment button[aria-pressed=true]:after{background:#fff;box-shadow:0 0 14px 3px #ffd992}
+#equipment span{display:none}
+#discovery{display:none;position:fixed;top:calc(var(--frameB,62svh) + 10px);left:50%;transform:translateX(-50%);width:min(96vw,590px);z-index:7;color:var(--ink);text-align:center;text-shadow:0 2px 6px black;font:600 clamp(17px,2.4svh,25px)/1.13 var(--serif)}
+#discovery:before{content:"";position:absolute;inset:-15% -10% -30%;z-index:-1;background:radial-gradient(ellipse,#0c0806 30%,transparent 75%)}
+#discovery small,#word,#chapter{font:600 clamp(10px,1.35svh,14px)/1.4 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--honey)}
+#discovery p{margin:6px auto 0;max-width:34ch;text-wrap:balance}
+body[data-explore] #discovery{display:block;animation:openText .35s ease}
+@keyframes openText{from{opacity:0;translate:0 6px}}
+body[data-explore] #caption,body[data-explore] #line,body[data-explore] #still b,body[data-explore] #still small{visibility:hidden}
+body[data-hero] #equipment button:after{display:none}
+body[data-shot=cross] #hero,body[data-shot=mission] #hero,body[data-shot=return] #hero,body[data-shot] #bloom{opacity:0;transition:opacity .65s}
+#mission{position:fixed;inset:0;z-index:9;opacity:0;pointer-events:none;color:var(--ink);text-align:center;visibility:hidden}
+[data-shot=cross] #mission,[data-shot=return] #mission{opacity:var(--reveal,0);visibility:visible}
+[data-shot=mission] #mission{opacity:1;pointer-events:auto;visibility:visible}
+#heading{position:absolute;left:0;right:0;top:8%;padding:0 14px}
+#heading h2{font:600 clamp(23px,min(7.5vw,3.8svh),44px)/1.04 var(--serif);text-wrap:balance;margin:6px auto 0;max-width:26ch}
+#dial{position:absolute;width:min(98vw,54svh,700px);aspect-ratio:1;top:46%;left:50%;transform:translate(-50%,-50%)}
+#dial>svg{width:100%;display:block}
+#dial button{position:absolute;transform:translate(-50%,-50%);height:15.5%;width:19%;min-height:42px;padding:0;color:#e3c88e;font:600 clamp(10px,min(3.2vw,1.75svh),18px)/1.15 var(--serif);text-align:center}
+#dial button svg{display:block;margin:auto;height:56%;width:auto;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+#dial button[aria-pressed=true],#dial button:hover{color:#fff3ca;text-shadow:0 0 6px #f7a523}
+#dial button[aria-pressed=true] svg{filter:drop-shadow(0 0 4px #ffbc49);transform:scale(1.12)}
+#dial button.found:before{content:"";position:absolute;right:16%;top:10%;width:4px;height:4px;background:#ffe8b2;transform:rotate(45deg)}
+.needle{transition:transform .64s cubic-bezier(.17,.8,.25,1)}
+.rose{animation:rotateStar 16s linear infinite}
+@keyframes rotateStar{to{transform:rotate(360deg)}}
+#reading{position:absolute;top:75%;width:100%;padding:0 14px}
+#prompt{font:600 clamp(17px,2.6svh,27px)/1.13 var(--serif);margin:6px auto 4px;max-width:34ch;text-wrap:balance}
+#next,#return{color:var(--honey);min-height:44px;padding:6px 12px;font:500 clamp(13px,1.75svh,18px) var(--sans)}
+#next:after{content:"  ›";font-size:1.25em}
+#return{position:absolute;top:max(1.3svh,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap}
+#next:hover,#return:hover{color:white;text-shadow:0 0 14px #fad589}
+.poster #equipment span{display:block;font:600 16px var(--serif);color:var(--gold)}
+.poster #still{padding:10svh 12px 25svh}
+.poster #still img{max-height:51svh}
+.poster #line{bottom:17svh}
+.poster #mission{background:#0d0a08}
+.poster *{animation:none!important;transition:none!important}
+.poster[data-shot] .bulbs{display:none}
+@media(min-width:900px){
+ #discovery{top:69svh;font-size:clamp(18px,2.5svh,27px)}
+ #line{bottom:calc(var(--foot) + var(--rim) + 1svh)}
+ #equipment{width:min(96vw,1280px);justify-content:space-between}
+ #equipment button{width:min(14vw,19svh)}
+ #equipment button:nth-child(2){margin-right:28%}
+ #equipment button:nth-child(1),#equipment button:nth-child(4){translate:0 -4svh}
+ #dial{width:min(57svh,55vw)}
+ #reading{top:76%}
+}
+@media(max-width:899px){
+ body:not(.poster) #line{top:calc(var(--frameB,60vh) + clamp(63px,11.8svh,111px));font-size:clamp(15px,2.15svh,19px)}
+ #caption strong{font-size:clamp(27px,4.6svh,40px)}
+ #caption span{margin-top:5px}
+}
+@media(max-height:700px){
+ #heading{top:9%}#heading h2{font-size:21px}
+ #dial{width:min(96vw,52svh);top:47%}
+ #prompt{font-size:16px;margin:2px auto}
+ #reading{top:74%}
+ #discovery p{margin-top:2px;font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #equipment{width:98vw;justify-content:space-between}
+ #equipment button:nth-child(2){margin-right:45%}
+ #dial{width:min(78svh,46vw);top:54%;left:26%}
+ #heading,#reading{width:48%;left:51%}#heading{top:22%}#reading{top:48%}
+ #discovery{font-size:15px;top:68%;width:48%}#line{display:none}
+ #dial button{font-size:10px}
+}
+
+/* The touch targets travel with the equipment. Keep vertical gestures native. */
+body:not(.poster) #equipment{inset:0;width:100%;height:100%;transform:none;pointer-events:none}
+body:not(.poster) #equipment button{position:absolute;pointer-events:auto;left:var(--x);top:var(--y);margin:0;translate:none;transform:translate(-50%,-50%);width:var(--size);height:var(--size);touch-action:pan-y}
+body:not(.poster) #equipment button:after{display:none}
+body:not(.poster) #equipment button:focus-visible{outline:2px solid #fff3c9;border-radius:50%}
+#mission{background:radial-gradient(ellipse at 50% 46%,transparent 34%,#060b1e33 64%,#08081526)}
+#heading,#reading{text-shadow:0 2px 6px black,0 1px 14px #000}
+#reading{top:73%;isolation:isolate}
+#reading:before,#heading:before{content:'';position:absolute;inset:-15% 0 -12%;background:radial-gradient(ellipse,#060a18ef 12%,#080c19bd 48%,transparent 74%);z-index:-1}
+#heading{isolation:isolate}
+#dial button{color:var(--tone);text-shadow:0 1px 3px #000}
+#dial button span{color:#fff3dc}
+#dial button[aria-pressed=true] svg{filter:drop-shadow(0 0 6px var(--tone))}
+#dial button.found:before{background:var(--tone);box-shadow:0 0 8px var(--tone)}
+#next{border-bottom:1px solid #ffd68796}
+#deed i{color:#77f1cf}
+@media(max-width:899px) and (orientation:portrait){
+ body:not(.poster) #line{font-size:clamp(14px,4vw,18px);top:calc(var(--frameB,60vh) + clamp(63px,10svh,97px))}
+ /* The caption includes a 17px ornament and a date line. Leave the undated title alone. */
+ body:not(.poster):has(#caption span:not(:empty)) #line{
+   --ornament:17px;
+   top:calc(var(--frameB,60vh) + 10px + var(--ornament) + clamp(27px,4.6svh,40px) + 5px + clamp(15.4px,2.17svh,21px) + 10px);
+ }
+ #heading h2{max-width:76vw}
+ #reading{top:72%}
+}
+@media(orientation:landscape) and (max-height:510px){#reading{top:48%}}
+
+@media(max-width:899px) and (orientation:portrait) and (max-height:690px){body:not(.poster):has(#caption span:not(:empty)) #line{--ornament:0px}}

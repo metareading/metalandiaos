@@ -1,0 +1,124 @@
+/* Keep the original dust bitmap on the SVG's xMidYMid meet projection. */
+#mm-stage .mm-dust {
+  object-fit: contain;
+  opacity: .43;
+}
+#mm-stage .lift-grains {
+  pointer-events: none;
+  z-index: 2;
+}
+#mm-stage {
+  isolation: isolate;
+  background: radial-gradient(ellipse closest-side at 50% 47%, #28190680, transparent);
+}
+
+/* Black enamel, a narrow turned bezel and two separate brass scales. */
+#mm-face stop:first-child { stop-color: #241608 }
+#mm-face stop:nth-child(2) { stop-color: #110d09 }
+#mm-face stop:last-child { stop-color: #070604 }
+#mm-stage .bez {
+  stroke: #ce9c50;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 0 4px rgba(255,190,90,.5));
+}
+#mm-stage .rim { stroke: #926935 }
+#mm-stage .tick { stroke: #eab969; stroke-width: 1 }
+#mm-stage .orb { stroke: #7a5b2b }
+#mm-stage .oct { fill: #cc984809; stroke: #d29d53; stroke-width: 1 }
+#mm-stage .sep { stroke: #956f38; stroke-opacity: .64 }
+#mm-stage .inr { stroke: #f0bf74; stroke-width: .85 }
+#mm-stage .gut { stroke: #cc9848 }
+#mm-stage .tg { fill: #cf9e55; opacity: .74 }
+#mm-stage .rbg { stroke: #755029 }
+#mm-stage .ring { stroke: #e4a947 }
+#mm-stage [data-валута="светлина"] .ring { stroke: #ffd98a }
+#mm-stage .mm-n:is(.lit,.visit,.home) .ring {
+  stroke: #ffd98a;
+  filter: drop-shadow(0 0 4px #ffbe5a);
+}
+#mm-stage .mm-n.dim { opacity: .81 }
+#mm-stage .mm-n.dim .tg { opacity: .45 }
+
+/* Leave the curved baselines and the animated ring groups in place. */
+#mm-stage .mm-ring text {
+  paint-order: stroke fill;
+  stroke: #070502;
+  stroke-linejoin: round;
+  stroke-width: 3.4px;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+}
+#mm-stage .mm-n .nm {
+  font-size: 16px;
+  letter-spacing: .025em;
+  fill: #f7c979;
+}
+#mm-stage .mm-n[data-n="10"] .nm {
+  font-size: 14.8px;
+  letter-spacing: 0;
+}
+#mm-stage .mm-n .num {
+  font-size: 13px;
+  fill: #e9b869;
+  stroke-width: 2.4px;
+}
+#mm-stage .mm-n:is(.lit,.visit,.home) .nm {
+  fill: #ffd98a;
+  text-shadow: 0 0 3px #000, 0 0 7px #ffbe5aa6;
+}
+#mm-stage .mm-hit .mm-a.lit path { fill: #ffbe5a; fill-opacity: .055 }
+#mm-stage .mm-hit .mm-a.visit path { fill: #ffbe5a; fill-opacity: .025 }
+#mm-stage .lift-sector {
+  pointer-events: none;
+  stroke: #efb85f;
+  stroke-width: 1.15;
+  transition: opacity .32s, fill-opacity .32s;
+}
+
+#mm-stage .yy[data-сърце="цяло"] > circle:first-child {
+  fill: #34200d;
+  stroke: #e5ae58;
+  stroke-width: 1.25;
+}
+#mm-stage .yy[data-сърце="цяло"] path,
+#mm-stage .yy[data-сърце="цяло"] circle:last-child { fill: #eab359 }
+#mm-stage .yy[data-сърце="цяло"] circle:nth-child(3) { fill: #34200d }
+#mm-spear stop:first-child { stop-color: #ffd98a }
+#mm-spear stop:nth-child(2) { stop-color: #edb355 }
+#mm-stage .mm-needle .spear {
+  stroke: #ffd98a;
+  filter: drop-shadow(0 1px 1.5px #160d04) drop-shadow(0 0 3px #ffbe5a88);
+}
+#mm-stage .pivot { fill: #251404; stroke: #ffd98a }
+
+/* The current name also reads horizontally, clear of the needle. */
+#mm-stage .lift-name {
+  position: absolute;
+  inset-inline: 0;
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #ffd98a;
+  font: 700 clamp(19px,5.6vw,24px)/1.2 var(--serif);
+  letter-spacing: .075em;
+  text-shadow: 0 0 15px #ffbe5a66;
+}
+#mm-stage .lift-name[hidden] { display: none }
+#mm-stage .lift-name::before,
+#mm-stage .lift-name::after {
+  content: "";
+  width: 14%;
+  height: 7px;
+  background: linear-gradient(90deg, transparent, #cc9848 88%, #ffd98a);
+  clip-path: polygon(0 42%,87% 42%,93% 0,100% 50%,93% 100%,87% 58%,0 58%);
+}
+#mm-stage .lift-name::after { transform: scaleX(-1) }
+#mm-stage .mm-tap { color: #ffd98a; border-color: #966a33; background: #100c06 }
+@media (prefers-reduced-motion: reduce) {
+  #mm-stage .yy, #mm-stage .mm-tap i::before, #mm-stage .mm-tap i::after {
+    animation: none;
+  }
+}

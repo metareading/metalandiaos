@@ -670,7 +670,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <section class="scr stepwrap" id="s1" data-n="1">
 <div class="stxt"><div class="kicker">Герой</div><p class="say" data-say="1">Не е нужно време, а внимание. 8 минути на ден.</p></div>
 <p class="who" id="who">Изберете своя герой ↓</p>
-<div class="ctl s-pick"><iframe data-src="/home-pick/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
+<div class="ctl s-pick"><iframe data-src="/home-film/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s2" data-n="2">
 <div class="stxt"><div class="kicker">Герой · Преди → Сега</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
@@ -678,11 +678,11 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s3" data-n="3">
 <div class="stxt"><div class="kicker">Мисия</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
-<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" title="Метамер" data-css="#mettamap&gt;figcaption{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
+<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" data-lift="/home/lift/mettamer" title="Метамер" data-css="#mettamap&gt;figcaption{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s4" data-n="4">
 <div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
-<div class="ctl s-wheel"><iframe data-src="/i4/index.html" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
+<div class="ctl s-wheel"><iframe data-src="/i4/index.html" data-lift="/home/lift/wheel" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s5" data-n="5" data-default="C3">
 <div class="stxt"><div class="kicker">Чудовище · три лица</div><p class="say" data-say="5">Антиагентите: назовете сянката — така започва да намалява.</p></div>
@@ -773,7 +773,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s9" data-n="9">
 <div class="stxt"><div class="kicker">Предизвикателства · Времетрон</div><p class="say" data-say="9">Дневен Maitapp: 8 минути на ден.</p></div>
-<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
+<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" data-lift="/home/lift/atten" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s10" data-n="10" data-default="C4 C2">
 <div class="stxt"><div class="kicker">Изпитание</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
@@ -2517,7 +2517,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     if (role || !pick) return;
     var r = pick.getBoundingClientRect(), now = Date.now();
     if (r.bottom < 120 || r.top > innerHeight || now - last < 650) return;
-    try { var P = pick.contentWindow.__proto; if (P) { last = now; P.focus((P.state().idx + 1) % 4); } } catch (x) {}
+    try { var P = pick.contentWindow.__proto; if (P) { last = now; P.focus((P.state().idx + 1) % ((P.frames && P.frames().length) || 4)); } } catch (x) {}
   }, { passive: true });
 
   function onLoad(f) {
@@ -2544,6 +2544,10 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     if (f.dataset.storm) { var img = d.querySelector('img.storm'); if (img) img.src = f.dataset.storm; }   // Времетрон is the gauge
     rules += f.dataset.css || '';
     if (rules) { css.textContent = rules; d.head.appendChild(css); }
+    if (f.dataset.lift) {   // home v3 (20.12): Astra's visual layer over the unchanged donor, added into its own document
+      var lc = d.createElement('link'); lc.rel = 'stylesheet'; lc.href = f.dataset.lift + '.css'; d.head.appendChild(lc);
+      var ls = d.createElement('script'); ls.src = f.dataset.lift + '.js'; d.head.appendChild(ls);
+    }
     if (f.dataset.start) { var first = d.querySelector(f.dataset.start); if (first) setTimeout(function () { first.click(); }, 900); }
     if (f.dataset.seal) {   // the seal book: a tap on the portrait turns to the next seal (the donor's own seal buttons are clicked)
       var k = 0, seals = d.querySelectorAll('.seal');

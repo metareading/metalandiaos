@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Коледа 2026 · Метачетене и Метатийн · пълната програма</title>
+<meta name="description" content="Пълната програма: пет дни в Банско, 29 януари – 2 февруари 2027. Сравнете четирите пътя, отключете артефактите, вижте цените в злато.">
+<!-- ЧЕРНОВА · MET-3512 · дума 18.12 „I didn't want four different pages, but one page“ · заменя четирите страници /christmas/<retreat-12-months|retreat|course-in-person|online>/ (не са пипани).
+     Преизползвано: :root токени, HUD светлина/злато, тост, #cardpop, албумът и монетата + pcard от new-woman/retreat/nov2026 (metalandiaos master); текстовете на пакетите от четирите коледни страници; етапите от Notion „Програма (версия 1.0)“.
+     Формата НЕ праща нищо (ЧЕРНОВА_БЕЗ_ИЗПРАЩАНЕ). При go-live: шевът от go-live-dry-run (→ …/webhook/christmas-2026, n8n Qe1CfWjiLOFgHyiV), не тук.
+     Без отворени въпроси (r5, 20.12). -->
+<style>
+:root{
+  --bg:#0d0a08; --bg2:#15100c; --bg3:#1d1611;
+  --ink:#F0EBE0; --ink2:#d9d0bd; --mute:#a99e8a;
+  --gold:#E8C77E; --gold2:#c9a25a; --gold3:#8a6a2e;
+  --light:#fff5d6; --light2:#ffe9b8;
+  --em:#6FB59A; --fire:#D4895E;
+  --parch:#efe4c9; --parch2:#e2d3b0; --parchink:#2a1f16;
+  --serif:'Cormorant Garamond Local','Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:18px; --bar:50px;
+}
+@font-face{font-family:'Cormorant Garamond Local';src:url(fonts/CormorantGaramond-VF.ttf) format('truetype');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond Local';src:url(fonts/CormorantGaramond-Italic-VF.ttf) format('truetype');font-weight:300 700;font-style:italic;font-display:swap}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 8px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--gold)}
+b,strong{color:#fff;font-weight:600}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:0 18px}
+.wide{max-width:1080px;margin:0 auto;padding:0 14px}
+section{position:relative;padding:56px 0;overflow-x:clip}
+.kicker{letter-spacing:.22em;font-size:10.5px;text-transform:uppercase;color:var(--fire);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:#f7f1e3}
+h2{font-size:2.05rem;margin:8px 0 12px}
+h2 em{font-style:italic;color:var(--gold);font-weight:500}
+h3{font-size:1.35rem}
+p.lead{font-size:1.06rem;color:var(--ink2);font-weight:300;line-height:1.55}
+p{color:var(--ink2)}
+.muted{color:var(--mute);font-size:.9rem}
+.center{text-align:center}
+/* бележка */
+.ask{display:inline-block;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.02em;color:#ffd9a8;border:1px dashed rgba(212,137,94,.9);background:rgba(212,137,94,.12);border-radius:6px;padding:1px 6px;margin:2px 0 0 4px;white-space:nowrap;vertical-align:middle;font-style:normal;text-transform:none}
+
+/* ── HUD · светлина вляво · злато вдясно (от nov2026) ── */
+#bar{position:sticky;top:0;z-index:60;background:rgba(13,10,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,199,126,.22);height:var(--bar)}
+#bar .row{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 12px;height:100%}
+#bar .brand{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:1.02rem;white-space:nowrap;text-align:center;text-decoration:none;line-height:1.1}
+#bar .brand small{display:block;font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+.hud{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:20px;border:1px solid rgba(232,199,126,.3);background:rgba(255,255,255,.03);font-size:.72rem;color:var(--mute);white-space:nowrap;transition:box-shadow .5s,border-color .5s}
+.hud b{font-family:var(--serif);font-size:1.15rem;line-height:1;font-variant-numeric:tabular-nums}
+.hud .ico{font-style:normal;font-size:.95rem;line-height:1}
+.hud.l{justify-self:start}.hud.g{justify-self:end}
+.hud.l .ico,.hud.l b{color:var(--light);text-shadow:0 0 10px rgba(255,245,214,.7)}
+.hud.g .ico,.hud.g b{color:var(--gold);text-shadow:0 0 10px rgba(232,199,126,.7)}
+.hud.pop{box-shadow:0 0 0 2px rgba(232,199,126,.6),0 0 22px rgba(232,199,126,.5);border-color:var(--gold)}
+.hud.l.pop{box-shadow:0 0 0 2px rgba(255,245,214,.7),0 0 22px rgba(255,245,214,.6);border-color:var(--light)}
+@media (max-width:420px){.hud span{display:none}.hud{padding:5px 8px}}
+#cards{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:8px;background:rgba(21,16,12,.92);border:1px solid rgba(232,199,126,.4);border-radius:30px;padding:7px 12px 7px 8px;font-size:.74rem;color:var(--ink2);box-shadow:0 12px 30px -12px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s;transform:translateY(120%);opacity:0}
+#cards.show{transform:none;opacity:1}
+#cards .stack{position:relative;width:26px;height:34px}
+#cards .stack i{position:absolute;inset:0;border-radius:4px;border:1px solid var(--gold);background:linear-gradient(160deg,#241a10,#130d07)}
+#cards .stack i:nth-child(2){transform:rotate(-8deg) translate(-3px,0)}#cards .stack i:nth-child(3){transform:rotate(8deg) translate(3px,0)}
+#cards b{font-family:var(--serif);font-size:1.1rem;color:var(--gold)}
+#cardpop{position:fixed;left:50%;top:42%;z-index:95;pointer-events:none;width:min(72vw,300px);aspect-ratio:597/800;border-radius:14px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 1px #000,0 30px 70px -12px #000,0 0 50px rgba(232,199,126,.65);opacity:0;transform:translate(-50%,-50%) scale(.32);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+#cardpop img{width:100%;height:100%;object-fit:cover}
+#cardpop b{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 12px;font-family:var(--serif);font-size:1.2rem;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.86),transparent);text-align:center;line-height:1.15}
+#cardpop b small{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px}
+#cardpop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast{position:fixed;left:50%;bottom:64px;z-index:80;transform:translate(-50%,20px);opacity:0;transition:all .5s cubic-bezier(.2,.7,.2,1);background:rgba(21,16,12,.95);border:1px solid rgba(232,199,126,.5);border-radius:14px;padding:8px 14px;font-size:.82rem;color:var(--ink);white-space:nowrap;box-shadow:0 14px 30px -12px #000;pointer-events:none;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast b{color:var(--gold)} #toast i{font-style:normal;color:var(--light)}
+
+/* ── 1 · HERO + изборът ── */
+.hero{padding:26px 0 40px;background:radial-gradient(120% 70% at 70% 0%,#2a1c10 0%,var(--bg) 62%)}
+.hero .grid{display:grid;gap:22px;max-width:1080px;margin:0 auto;padding:0 18px}
+.hero .art{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(232,199,126,.3);aspect-ratio:16/10}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(13,10,8,.75))}
+.hero .art figcaption{position:absolute;left:12px;bottom:9px;z-index:2;font-size:.68rem;color:rgba(255,245,214,.75)}
+.hero .troupe{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold);margin:0 0 4px}
+.hero h1{font-size:2.5rem;letter-spacing:-.01em}
+.hero .frame{margin-top:12px;font-size:1.02rem;color:var(--ink2)}
+.hero .when{margin-top:10px;font-size:.86rem;color:var(--mute)}
+.hero .when b{color:var(--gold);font-weight:600}
+.pick{margin-top:22px}
+.pick h2{font-size:1.6rem;margin:0 0 10px}
+.pick .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pick button{position:relative;text-align:left;background:linear-gradient(180deg,rgba(25,19,14,.92),rgba(20,15,11,.94));border:1px solid rgba(232,199,126,.3);border-radius:14px;padding:12px 12px 11px;transition:border-color .35s,box-shadow .35s,background .35s}
+.pick button b{display:block;font-family:var(--serif);font-size:1.18rem;line-height:1.1;color:#fff;font-weight:600}
+.pick button span{display:block;font-size:.74rem;color:var(--mute);margin-top:4px;line-height:1.35}
+.pick button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,199,126,.17),rgba(20,15,11,.94));box-shadow:0 0 0 1px rgba(232,199,126,.35),0 18px 36px -22px rgba(232,199,126,.7)}
+.pick button.on b::after{content:" ✦";color:var(--gold)}
+.pick .hint{margin-top:9px;font-size:.8rem;color:var(--mute)}
+@media (min-width:900px){
+  .hero{padding:46px 0 56px}
+  .hero .grid{grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero .art{aspect-ratio:4/5;order:2}
+  .hero h1{font-size:3.3rem}
+  .pick .opts{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ── 2 · ТАБЛИЦАТА С ОТМЕТКИ · единственият „смел“ елемент ── */
+.cmp{background:linear-gradient(180deg,var(--bg) 0%,#120d09 100%)}
+.cmp .head{max-width:740px;margin:0 auto;padding:0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:.76rem;color:var(--mute)}
+.legend i{display:inline-grid;place-items:center;vertical-align:-5px;margin-right:6px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:18px;table-layout:fixed}
+.tbl col.c-l{width:auto}.tbl col.c-p{width:52px}
+.tbl thead th{position:sticky;top:var(--bar);z-index:5;background:rgba(13,10,8,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 2px 9px;font-weight:600;font-size:.68rem;line-height:1.15;color:var(--ink2);text-align:center;border-bottom:1px solid rgba(232,199,126,.3);vertical-align:bottom;transition:color .35s}
+.tbl thead th:first-child{text-align:left;font-family:var(--serif);font-size:.95rem;font-weight:500;color:var(--mute);font-style:italic;padding-left:4px}
+.tbl thead th small{display:block;font-weight:400;color:var(--mute);font-size:.62rem;margin-top:2px}
+.tbl tbody.stage th[scope=rowgroup]{padding:24px 4px 8px;text-align:left;border-bottom:1px solid rgba(232,199,126,.16)}
+.stg{display:flex;align-items:center;gap:12px}
+.stg .slot{flex:none;width:40px;aspect-ratio:597/800;border-radius:5px;overflow:hidden;border:1px solid rgba(232,199,126,.4);position:relative;background:#171210}
+.stg .slot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.28) blur(1.5px);transition:filter 1s}
+.stg .slot::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);color:var(--gold);font-size:1.1rem;transition:opacity .6s}
+.stage.done .stg .slot img{filter:none}
+.stage.done .stg .slot::after{opacity:0}
+.stage.done .stg .slot{border-color:var(--gold);box-shadow:0 0 18px rgba(232,199,126,.45)}
+.stg h3{font-size:1.32rem}
+.stg p{font-size:.74rem;color:var(--mute);line-height:1.35;margin-top:2px}
+.stg p b{color:var(--gold);font-weight:600}
+.tbl tbody tr.row td,.tbl tbody tr.row th{border-bottom:1px solid rgba(232,199,126,.1);vertical-align:middle}
+.tbl tr.row th{text-align:left;font-weight:400;padding:0}
+.tbl tr.row th button{width:100%;text-align:left;background:none;border:0;padding:11px 6px 11px 4px;font-size:.88rem;line-height:1.3;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.tbl tr.row th button::before{content:"＋";flex:none;font-size:.8rem;color:var(--gold);margin-top:1px;transition:transform .35s}
+.tbl tr.row.open th button::before{transform:rotate(45deg)}
+.tbl tr.row.seen th button::before{content:"✧";color:var(--light)}
+.tbl tr.row.seen.open th button::before{transform:none}
+.tbl tr.row td{text-align:center;padding:6px 0;transition:background .35s}
+.tk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:.78rem;font-weight:700;line-height:1}
+.tk.y{background:radial-gradient(circle at 38% 32%,#fff1c2 0%,#e8c77e 34%,#a8813a 78%,#6b4e1e 100%);color:#2a1908;box-shadow:0 0 0 1px rgba(232,199,126,.55),0 4px 10px -4px rgba(232,199,126,.6)}
+.tk.n{width:10px;height:2px;border-radius:2px;background:rgba(169,158,138,.35)}
+.tk.q{border:1px dashed rgba(212,137,94,.9);color:#ffd9a8;font-size:.74rem}
+/* избраната колона светва (отляво надясно: 2..5) */
+.tbl[data-pick="1"] tr>*:nth-child(2),.tbl[data-pick="2"] tr>*:nth-child(3),.tbl[data-pick="3"] tr>*:nth-child(4),.tbl[data-pick="4"] tr>*:nth-child(5){background:rgba(232,199,126,.075)}
+.tbl[data-pick="1"] thead th:nth-child(2),.tbl[data-pick="2"] thead th:nth-child(3),.tbl[data-pick="3"] thead th:nth-child(4),.tbl[data-pick="4"] thead th:nth-child(5){color:var(--gold);background:linear-gradient(180deg,rgba(43,32,18,.97),rgba(13,10,8,.96));box-shadow:inset 0 -2px 0 var(--gold)}
+.tbl tr.det td{padding:0;border:0;background:none!important}
+.tbl tr.det .in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.tbl tr.det .in>div{overflow:hidden}
+.tbl tr.det.open .in{grid-template-rows:1fr}
+.tbl tr.det p{margin:2px 4px 14px 26px;padding:10px 14px;border-left:2px solid var(--gold3);font-family:var(--serif);font-size:1.08rem;line-height:1.4;color:var(--ink);background:linear-gradient(90deg,rgba(232,199,126,.07),transparent)}
+.tbl tr.det p small{display:block;font-family:var(--sans);font-size:.7rem;color:var(--mute);margin-top:6px}
+.srcnote{margin-top:16px;font-size:.74rem;color:var(--mute);line-height:1.5}
+@media (min-width:720px){
+  .tbl col.c-p{width:118px}
+  .tbl thead th{font-size:.82rem;padding:12px 6px 10px}
+  .tbl thead th small{font-size:.7rem}
+  .tbl tr.row th button{font-size:.98rem;padding:13px 10px 13px 6px}
+  .tk{width:28px;height:28px;font-size:.88rem}
+  .stg .slot{width:52px}
+  .stg h3{font-size:1.55rem}
+  .tbl tr.det p{margin-left:30px;max-width:640px}
+}
+
+/* ── 3 · ПРОФИЛЪТ · артефактите ── */
+.prof{background:radial-gradient(90% 60% at 50% 20%,#1b1510 0%,var(--bg) 70%)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.art-c{border:1px solid rgba(232,199,126,.3);border-radius:10px;overflow:hidden;background:#171210;text-align:center;font-size:.7rem;color:var(--mute);padding-bottom:7px}
+.art-c .im{aspect-ratio:597/800;background:url(img/deck-back.webp) center/cover}
+.art-c img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.art-c span{display:block;padding:6px 3px 0;line-height:1.2}
+.art-c.on{border-color:var(--gold);color:var(--ink)}
+.art-c.on img{opacity:1}
+.big{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:14px;padding:14px;border:1px solid rgba(255,245,214,.22);border-radius:var(--r);background:linear-gradient(120deg,rgba(255,245,214,.05),rgba(232,199,126,.04))}
+.big .im{aspect-ratio:597/800;border-radius:9px;overflow:hidden;background:url(img/deck-back.webp) center/cover;border:1px solid rgba(232,199,126,.35)}
+.big img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.big.on .im{border-color:var(--light);box-shadow:0 0 30px rgba(255,245,214,.4)}
+.big.on img{opacity:1}
+.big h3{font-size:1.35rem}
+.big p{font-size:.86rem;margin-top:4px}
+.prog{height:4px;border-radius:3px;background:rgba(232,199,126,.15);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--light));transition:width .8s}
+.carry{margin-top:12px;font-size:.8rem;color:var(--mute)}
+.carry i{font-style:normal;color:var(--light)} .carry b{color:var(--gold)}
+@media (min-width:720px){.shelf{gap:14px}.big{grid-template-columns:140px 1fr}}
+
+/* ── 4 · ДОКАЗАТЕЛСТВО ── */
+.proof dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.proof dl div{text-align:center;border:1px solid rgba(232,199,126,.22);border-radius:12px;padding:10px 4px}
+.proof dt{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold);line-height:1}
+.proof dd{font-size:.68rem;color:var(--mute);margin-top:4px;line-height:1.25}
+.rv{margin-top:16px;border-left:2px solid var(--gold3);padding:4px 0 4px 14px}
+.rv blockquote{font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--ink);line-height:1.35}
+.rv .by{font-size:.76rem;color:var(--mute);margin-top:4px}
+
+/* ── 5 · ПРЕДЛОЖЕНИЯТА · злато primary · евро secondary (блокът от nov2026) ── */
+.price{background:var(--bg);overflow:hidden}
+.price .bgw{position:absolute;inset:0;pointer-events:none}
+.price .bgw img{width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.24}
+.price .bgw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,10,8,.6) 40%,rgba(13,10,8,.9) 100%)}
+.price .wrap,.price .wide{position:relative}
+.coin{position:relative;z-index:2;width:min(64%,230px);aspect-ratio:1;margin:16px auto 0;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 38% 32%,#fff1c2 0%,#e8c77e 28%,#a8813a 62%,#5b4218 100%);box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(232,199,126,.7),0 30px 60px -20px rgba(232,199,126,.55),inset 0 -12px 30px rgba(60,40,10,.55),inset 0 10px 24px rgba(255,255,255,.35);color:#2a1908;cursor:pointer;border:0}
+.coin .g{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.coin .g small{font-size:1.2rem;font-weight:600}
+.coin .e{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#4a3410;margin-top:2px;font-weight:600}
+.coin .k{font-size:.62rem;color:#5b4218;margin-top:6px;max-width:80%}
+.coin.spin{animation:coinspin .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes coinspin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.plist{display:grid;gap:10px;margin-top:16px;position:relative;z-index:3}
+.pcard{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;text-align:left;background:linear-gradient(180deg,rgba(25,19,14,.9),rgba(20,15,11,.92));border:1px solid rgba(232,199,126,.3);border-radius:var(--r);padding:14px 16px;color:#fff;font-family:var(--serif);transition:all .35s;cursor:pointer;width:100%}
+.pcard .nm{font-size:1.25rem;font-weight:600;line-height:1.1}
+.pcard .nm small{display:block;font-family:var(--sans);font-size:.72rem;font-weight:400;color:var(--mute);letter-spacing:.02em;margin-top:3px}
+.pcard .au{font-size:1.75rem;font-weight:700;color:var(--gold);line-height:1;white-space:nowrap;text-align:right}
+.pcard .au small{font-size:.95rem;font-weight:500}
+.pcard .eu{grid-column:2;font-family:var(--sans);font-size:.8rem;color:var(--mute);text-align:right;white-space:nowrap;margin-top:-4px}
+.pcard.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,199,126,.16),rgba(20,15,11,.92));box-shadow:0 0 0 1px rgba(232,199,126,.35),0 20px 40px -24px rgba(232,199,126,.6)}
+.pcard.on .t::after{content:" ✦";color:var(--gold)}
+.pcard .eu s{opacity:.5;text-decoration-thickness:1.5px;margin-right:5px}
+.promo-tag{display:inline-block;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0e120c;background:linear-gradient(180deg,#7cc0a4,#6FB59A);border-radius:20px;padding:2px 9px;margin-top:4px}
+.pcard .ask{margin-left:0}
+@media (min-width:720px){.plist{grid-template-columns:1fr 1fr}.price .pgrid{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}.price .pgrid .coin{margin-top:6px}.plist{margin-top:0}}
+.ways{margin-top:18px;position:relative;z-index:3}
+.ways h3{font-size:1.3rem;margin-bottom:8px}
+.ways .seg{display:grid;gap:8px}
+.ways button{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;background:rgba(20,15,11,.9);border:1px solid rgba(232,199,126,.25);border-radius:14px;padding:10px 14px;transition:all .35s}
+.ways button .pct{grid-row:span 2;font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--gold);line-height:1;min-width:2.6em}
+.ways button b{font-family:var(--serif);font-size:1.1rem;font-weight:600}
+.ways button span{font-size:.74rem;color:var(--mute)}
+.ways button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,199,126,.14),rgba(20,15,11,.92))}
+.two{margin-top:12px;font-size:.88rem;color:var(--ink2)}
+.two b{color:var(--gold)}
+.star{margin-top:16px;padding:14px 16px;border-radius:var(--r);border:1px solid rgba(255,245,214,.28);background:linear-gradient(120deg,rgba(255,245,214,.06),rgba(232,199,126,.05));position:relative;z-index:3}
+.star p{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--light);line-height:1.35}
+.star p b{color:var(--gold);font-style:normal}
+.star small{display:block;font-size:.74rem;color:var(--mute);margin-top:8px;line-height:1.5}
+@media (min-width:900px){
+  .ways .seg{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ── 6 · ФОРМАТА + капарото ── */
+.form{background:radial-gradient(90% 60% at 50% 30%,#1b1510 0%,var(--bg) 70%);padding-bottom:110px}
+.fcard{background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--parchink);border-radius:var(--r);padding:22px 18px;border:1px solid rgba(232,199,126,.6);box-shadow:0 30px 70px -30px #000,inset 0 0 0 1px rgba(138,106,46,.25);max-width:520px;margin:16px auto 0}
+.fcard h3{color:var(--parchink);font-size:1.7rem}
+.fcard p{color:#4a3b2c;font-size:.93rem}
+.fcard label{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#7a5a2c;margin:14px 0 5px}
+.fcard input,.fcard textarea{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border-radius:10px;border:1px solid rgba(138,106,46,.45);background:#fbf6ea;color:var(--parchink)}
+.fcard textarea{min-height:70px;resize:vertical}
+.fcard .chosen{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(138,106,46,.12);font-size:.86rem;color:#4a3b2c}
+.fcard .chosen b{color:var(--parchink)}
+.fcard .err{color:#9a2f1c;font-size:.8rem;margin-top:4px;min-height:1em}
+.cta{display:inline-block;margin-top:16px;background:linear-gradient(180deg,#f0d28e,#c9a25a);color:#2a1908;border:0;border-radius:30px;padding:13px 24px;font-weight:600;font-size:1rem;text-decoration:none;box-shadow:0 12px 30px -12px rgba(232,199,126,.7)}
+.fcard .done{display:none}
+.fcard.sent form{display:none}
+.fcard.sent .done{display:block}
+.fcard .done .cta{margin-top:10px}
+.fcard .micro{font-size:.76rem;color:#6b5a44;margin-top:8px}
+.draftnote{max-width:520px;margin:18px auto 0;font-size:.74rem;color:var(--mute);line-height:1.5;border:1px dashed rgba(212,137,94,.6);border-radius:12px;padding:10px 12px}
+.draftnote b{color:#ffd9a8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.thanks{display:inline-block;margin:0 0 12px;padding:9px 14px;border-radius:12px;border:1px solid rgba(232,199,126,.5);background:rgba(232,199,126,.1);color:var(--light);font-size:.95rem;line-height:1.45}
+.thanks b{color:var(--gold)}
+.thanks[hidden]{display:none}
+
+html.pair #compare,html.pair #profile,html.pair #price,html.pair #cards,html.pair .hero .pick{display:none!important}
+#pair .ask{white-space:normal}
+#pair .tiers{margin:10px 0 0;font-family:var(--serif);font-size:1.3rem;color:var(--gold)}
+#pair .tiers small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--mute);margin-top:2px}
+html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
+#pair{background:radial-gradient(90% 60% at 50% 20%,#1b1510 0%,var(--bg) 70%)}
+#pair .cc{margin-top:14px;padding:14px 16px;border:1px solid rgba(232,199,126,.3);border-radius:var(--r);background:linear-gradient(180deg,rgba(25,19,14,.9),rgba(20,15,11,.92))}
+#pair .cc h3{font-size:1.5rem}
+#pair .cc .w{margin-top:4px;font-size:.88rem;color:var(--ink2)}
+#pair .cc ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+#pair .cc li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid rgba(232,199,126,.16);padding-top:6px;font-size:.92rem}
+#pair .cc li b{font-family:var(--serif);font-size:1.3rem;color:var(--gold);white-space:nowrap}
+#pair .cc .pr{margin-top:8px;font-size:.78rem;color:var(--mute)}
+#pair .cc li.on{color:var(--gold);font-weight:600}
+#pair .cc ul.bl{display:block;padding-left:18px;list-style:disc}#pair .cc ul.bl li{display:list-item;border:0;padding-top:3px}
+#pair .pt{width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed}#pair .pt th:first-child{width:42%;text-align:left}
+#pair .pt th,#pair .pt td{padding:10px 2px;border-top:1px solid rgba(232,199,126,.16);text-align:center;vertical-align:middle;font-size:.8rem}
+#pair .pt tbody th{font-size:.95rem;font-weight:600}#pair .pt tr.d td{border:0;padding:0 0 12px;text-align:left;font-size:.86rem;line-height:1.45;color:var(--ink2)}
+#deposit .fcard b{color:#3a2410}#deposit .fcard .micro a{color:#6b4214}
+#pair .pt .on{background:rgba(232,199,126,.16);color:var(--gold)}
+#pair .or{margin:12px 0 0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--mute);font-size:1.1rem}
+</style>
+</head>
+<body>
+<script>if(/[?&]hero=(reader|writer|woman|director)(?:&|$)/.test(location.search))document.documentElement.classList.add("pair")</script>
+
+<div id="bar">
+  <div class="row">
+    <div class="hud l" id="hud-light" title="Метта · светлина"><i class="ico">✧</i><b id="hud-l">0</b><span>светлина</span></div>
+    <a class="brand" href="#top">Коледа 2026<small>Метачетене · Метатийн</small></a>
+    <div class="hud g" id="hud-gold" title="Мета · злато"><i class="ico">◆</i><b id="hud-g">0</b><span>злато</span></div>
+  </div>
+</div>
+<button id="cards" type="button" aria-label="Вашите артефакти"><span class="stack" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="hud-c">0</b> / 5 артефакта</span></button>
+<div id="toast" aria-live="polite"></div>
+<div id="cardpop" aria-hidden="true"><img alt=""><b></b></div>
+
+<!-- ═══ 1 · КОЙ ПЪТ · изборът първо, цена никъде тук ═══ -->
+<section class="hero" id="top">
+  <div class="grid">
+    <figure class="art">
+      <img src="img/hero-wide.webp" alt="Конници в светлина над планината" title="John Duncan · The Riders of the Sidhe · 1911" width="1600" height="893" decoding="async">
+      <figcaption>John Duncan · The Riders of the Sidhe · 1911</figcaption>
+    </figure>
+    <div>
+      <p class="thanks" id="thanks" hidden><b>Заявката е приета.</b> Ще се свържем с Вас. Ето пълната програма.</p><script>try{if(sessionStorage.getItem('нж-шев'))document.getElementById('thanks').hidden=false}catch(e){}</script>
+      <p class="troupe">Пет дни в Банско. Един път за двамата.</p>
+      <h1>Метачетене за Вас, Метатийн за детето</h1>
+      <p class="frame">Сутрин сте заедно, следобед детето е в своята група, вечер Вие сте в своята. Постигайте целите си с ускеф (успех с кеф). Води Димитър Караманчев.</p>
+      <p class="when"><b>29 януари – 2 февруари 2027</b> · Банско, ул. Пирин 125 · 12 места · заявка до 23 декември 2026</p>
+      <div class="pick" id="pick">
+        <h2>Какво Ви интересува първо?</h2>
+        <div class="opts" role="group" aria-label="Четирите пътя">
+          <button type="button" data-k="online" data-col="1"><b>Онлайн</b><span>курсът Метачетене от вкъщи</span></button>
+          <button type="button" data-k="course" data-col="2"><b>Курсът</b><span>пет дни присъствено в Банско</span></button>
+          <button type="button" data-k="retreat" data-col="3"><b>Ритрийтът</b><span>курсът и планината, сутрин и вечер</span></button>
+          <button type="button" data-k="full" data-col="4"><b>Ритрийт + 12 месеца</b><span>и цяла година клуб след това</span></button>
+        </div>
+        <p class="hint" id="pick-hint">Изборът осветява своята колона в таблицата. Другите три остават до нея за сравнение.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2 · ТАБЛИЦАТА · отметки · тап на ред = цялата информация + точки · всички редове на етапа = артефакт ═══ -->
+<section class="cmp" id="compare">
+  <div class="head">
+    <h2>Какво получавате <em>по пътища</em></h2>
+    <p class="lead">Четири етапа, един под друг. Докоснете ред и той се отваря. Отворите ли целия етап, отключвате неговия артефакт.</p>
+    <div class="legend"><span><i class="tk y">✓</i>включено</span><span><i class="tk n"></i>не е в този път</span></div>
+  </div>
+  <div class="wide">
+    <table class="tbl" id="tbl">
+      <colgroup><col class="c-l"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-p"></colgroup>
+      <thead><tr>
+        <th scope="col">етап и полза</th>
+        <th scope="col">Онлайн<small>от вкъщи</small></th>
+        <th scope="col">Курс<small>Банско</small></th>
+        <th scope="col">Ритрийт<small>Банско</small></th>
+        <th scope="col">+12 мес.<small>ритрийт и клуб</small></th>
+      </tr></thead>
+      <!-- редовете се строят от ДАННИ в скрипта (един източник за таблица, артефакти и тестове) -->
+    </table>
+    
+  </div>
+</section>
+
+<!-- ═══ 3 · ПРОФИЛЪТ · четирите артефакта + големият ═══ -->
+<section class="prof" id="profile">
+  <div class="wrap">
+    <h2>Вашият <em>профил</em></h2>
+    <p class="lead">Всеки етап дава артефакт. Четирите заедно отключват големия артефакт за Вашия герой.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="big" id="big">
+      <div class="im"><img src="img/aristotle-card.webp" alt="" title="Rembrandt · Aristotle with a Bust of Homer · 1653" width="597" height="800" loading="lazy" decoding="async"></div>
+      <div>
+        <h3 id="big-h">Ключът на Времетрон</h3>
+        <p id="big-p">Отключва се, когато видите цялата картина: и четирите етапа.</p>
+        <div class="prog" aria-hidden="true"><i id="big-pg"></i></div>
+        <p class="carry" id="carry" hidden></p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">Точките остават само в този браузър.</p>
+  </div>
+</section>
+
+<!-- ═══ 4 · ДОКАЗАТЕЛСТВО (от коледните страници, без имена) ═══ -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <h2>Какво казват <em>курсистите</em></h2>
+    <dl>
+      <div><dt>13</dt><dd>години преподаване</dd></div>
+      <div><dt>200+</dt><dd>курса</dd></div>
+      <div><dt>2000+</dt><dd>курсисти</dd></div>
+      <div><dt>400%</dt><dd>средно подобрение</dd></div>
+    </dl>
+    <p class="muted" style="margin-top:6px">Числата са на преподавателя.</p>
+    <div class="rv"><blockquote>„Този курс е много специален за мен и съм сигурен, че ще промени позитивно живота ми!“</blockquote><p class="by">програмист · след курса: 1124 думи в минута, 95% възприемане, 87% памет</p></div>
+    <div class="rv"><blockquote>„Пътуване в нова земя, на която ми харесва и целя да поостана.“</blockquote><p class="by">специалист експорт · след курса: 6 пъти по-бързо, със 7% по-ниско възприемане</p></div>
+    <p class="muted" style="margin-top:10px">Отзиви от страницата на онлайн курса.</p>
+  </div>
+</section>
+
+<!-- ═══ 5 · ПРЕДЛОЖЕНИЯТА · ПОСЛЕДНИ · злато primary · евро secondary · без изчислена крайна сума ═══ -->
+<section class="price" id="price">
+  <div class="bgw" aria-hidden="true"><img src="img/dawn-wide.webp" alt="" width="1600" height="893" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <h2>Колко <em>злато</em></h2>
+    <p class="lead">Четири предложения. Първо в грамове злато по днешния курс, после обичайното число в евро. Всяка цена е за един човек, едно място. Докоснете предложение и монетата го показва.</p>
+    <div class="pgrid" style="margin-top:14px">
+      <div class="coin part" id="coin" role="button" tabindex="0" aria-label="Следващото предложение"><div><div class="g" id="coin-g">–</div><div class="e" id="coin-e">злато</div><div class="k" id="coin-k"></div></div></div>
+      <div class="plist" id="plist" role="group" aria-label="Четирите предложения"></div>
+    </div>
+    <p class="muted" style="margin-top:10px;position:relative;z-index:3">Всяка цена е за едно място: Вашето и това на детето са две.</p>
+    <div class="ways" id="ways">
+      <h3>Как плащате</h3>
+      <div class="seg" role="group" aria-label="Начин на плащане">
+        <button type="button" data-w="now" class="on"><span class="pct">34%</span><b>Наведнъж</b><span>най-голямата отстъпка, до 34%</span></button>
+        <button type="button" data-w="three"><span class="pct">21%</span><b>Капаро и 3 вноски</b><span>отстъпка 21%</span></button>
+        <button type="button" data-w="year"><span class="pct">13%</span><b>Годишен абонамент</b><span>месечни вноски, отстъпка 13%</span></button>
+      </div>
+      <p class="two">Отстъпката е за <b>двама</b>: родител и дете заедно. Точната сума Ви казваме лично.</p>
+    </div>
+    <div class="star">
+      <p><b>*</b> Не превръщаме желязото в злато, а страданието в съзнание. Затова всичко Мета при нас е в злато, а всичко Метта е в светлина.</p>
+      <small id="kurs"></small>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6 · КАПАРОТО · края на страницата · без собствена форма ═══ -->
+<section class="form" id="deposit">
+  <div class="wrap">
+    <div class="fcard sent" id="fcard">
+      <div class="done">
+        <h3>Капаро за Вашето място</h3>
+        <p class="keep2027"><b>Капарото пази мястото Ви; курсовете използвате до края на 2027 г.</b></p>   <!-- his word 18.12 „YEs, they can use the courses till end of 2027“ -->
+        <p>Платете капарото до 23 декември 2026. Участието се потвърждава след срещата „Индивидуално внимание“ и капарото. Срещата е включена в капарото.</p>
+        <a class="cta" href="https://metareading.com/product/metalpolagane30/?utm_source=maitapp&amp;utm_medium=page&amp;utm_campaign=christmas-2026&amp;utm_content=programme" rel="noopener">Капаро 143,90 € ✦</a>
+        <p class="micro">Плащането се отваря на metareading.com. Там капарото е записано като „Индивидуална консултация Метаполагане – 30 минути“.</p>
+        <p class="micro">Или се обадете: <a href="tel:+359886788857">+359 886 788 857</a> · <a href="mailto:start@metareading.com">start@metareading.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]reduced=1/.test(location.search);
+
+/* ══ ДАННИ · пътищата и цените (една цена = един човек · дума 18.12 „One seat“ · копие на сегашните цени) ══ */
+const ПЪТИЩА={
+  full:   {име:'Ритрийт + 12 месеца', под:'за един човек · ритрийтът и клубът цяла година', eur:1597},
+  retreat:{име:'Ритрийтът',           под:'за един човек · курсът и планината, пет дни', eur:1321},
+  course: {име:'Курсът, присъствено', под:'за един човек · пет дни в Банско', eur:789},
+  online: {име:'Онлайн курсът',       под:'за един човек · Метачетене от вкъщи', eur:610}
+};
+const РЕД_ЦЕНИ=['full','retreat','course','online'];
+const КОЛОНИ=['online','course','retreat','full'];
+const ПЛАЩАНЕ={now:'наведнъж · до 34%',three:'капаро и 3 вноски · 21%',year:'годишен абонамент · 13%'};
+
+/* y = включено · n = не · q = чака потвърждение · ред: онлайн, курс, ритрийт, +12 */
+const ЕТАПИ=[
+  {id:'vnimanie', заглавие:'Внимание', кратко:'срещата „Индивидуално внимание“, в капарото за всички', точки:'l',
+   арт:{име:'Компасът', img:'img/astronomer-card.webp', t:'Johannes Vermeer · The Astronomer · 1668'},
+   редове:[
+    ['Личната цел на детето и Вашата', 'yyyy', 'Ученето е резултат, когато нещо ни е интересно. Затова първо намираме това, което детето обича и го вълнува.'],
+    ['Какво пречи по пътя', 'yyyy', 'Откриваме вътрешните, външните и философските пречки пред целта.'],
+    ['Персонален план с водач', 'yyyy', 'Водачът изслушва внимателно и прави план за развитие: серия от предизвикателства и карта към целта.']
+   ]},
+  {id:'kurs', заглавие:'Курсът', кратко:'Метачетене за Вас, Метатийн за детето', точки:'g',
+   арт:{име:'Сцената', img:'img/musician-card.webp', t:'Leonardo da Vinci · Portrait of a Musician · 1485'},
+   редове:[
+    ['Скоростно четене, памет и концентрация', 'yyyy', 'Фоточетене, 12 техники за скоростно четене, техники за памет на световните шампиони, мисловни карти и концентрация.'],
+    ['Метатийн: ролева филмова игра за детето', 'nyyy', 'Детето си създава герой и име, избира мисия и сцена, репетира, а в последния ден заснема филм с 8 сцени. Без натиск, без сравнение и без оценки.'],
+    ['Пет дни заедно в Банско', 'nyyy', 'Сутринта всички заедно, следобед детето (ден 1 от 14:00, дни 2–5 от 13:00), вечер Вие (ден 1 от 19:00, дни 2–4 от 18:00, ден 5 от 08:00).'],
+    ['Учебник, запис на курса и удостоверение', 'nyyy', 'Към присъствените пътища: дигитален учебник, неограничен достъп до онлайн курса (над 17 часа) и удостоверение.']
+   ]},
+  {id:'ritriyt', заглавие:'Ритрийтът', кратко:'курсът, приложен сред планината', точки:'lg',
+   арт:{име:'Планината', img:'img/wanderer-card.webp', t:'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818'},
+   редове:[
+    ['Изпитания сред природата', 'nnyy', 'Изправяме се пред ЧудоВището по време на преход, спорт, четене, писане, презентиране, хранене, сън и тишина.'],
+    ['Хранене, сън, общи пътешествия', 'nnyy', 'Програми за хранене и сън, сутрешни общи пътешествия, задружни игри и време за усамотяване.'],
+    ['Два филма и Гала вечеря', 'nnyy', 'Създаваме 2 кино продукции чрез снимки, репетиции и групово метаслушане. Накрая: финално заснемане, Гала вечеря с гледане на филмите и празненство.']
+   ]},
+  {id:'12m', заглавие:'12 месеца след това', кратко:'пълната програма, клубът цяла година', точки:'g',
+   арт:{име:'Пещерата', img:'img/philosopher-card.webp', t:'Rembrandt · Philosopher in Meditation · 1632'},
+   редове:[
+    ['24 клубни срещи със записи', 'nnny', '24 клубни срещи по 2 часа, със записи, в рамките на 12 месеца.'],
+    ['Практика по 8 минути на ден', 'nnny', 'Всеки ден по малко, и заедно на 2 седмици. 80% от ползите идват от продължителната практика.'],
+    ['12 сфери, 24 книги и гост-лектори', 'nnny', 'Развиваме се в 12 сфери по Компаса на Металандия, от здраве и ум до творчество, визия и призвание.'],
+    ['Общност и приятелства', 'nnny', 'Общност от развиващи се хора, ценни контакти, приятелства и общи проекти.']
+   ]}
+];
+const ГОЛЯМ={име:'Ключът на Времетрон', img:'img/aristotle-card.webp'};
+
+/* ══ ИГРАТА · светлина ✧ и злато ◆ · отделен ключ, продължава Нова Жена (чете нж-ретрийт-игра само за четене) ══ */
+const КЛЮЧ='коледа-2026-игра';
+let ИГРА={светлина:0,злато:0,видени:{},етапи:{},голям:false,път:'',предложение:'full',плащане:'now'};
+try{ if(/[?&]reset=1/.test(location.search)) localStorage.removeItem(КЛЮЧ); const s=JSON.parse(localStorage.getItem(КЛЮЧ)||'null'); if(s&&typeof s==='object') ИГРА=Object.assign(ИГРА,s) }catch(e){}
+let НЖ={светлина:0,злато:0};
+try{ const n=JSON.parse(localStorage.getItem('нж-ретрийт-игра')||'null'); if(n&&typeof n==='object') НЖ={светлина:n.светлина|0,злато:n.злато|0} }catch(e){}
+const запази=()=>{ try{ localStorage.setItem(КЛЮЧ,JSON.stringify(ИГРА)) }catch(e){} };
+
+const hudL=$('#hud-l'), hudG=$('#hud-g'), hudC=$('#hud-c'), cardsBox=$('#cards'), toast=$('#toast'), cardpop=$('#cardpop');
+const pop=(el,c)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(()=>el.classList.remove(c),700) };
+function числоКъм(el,to){ const from=+el.textContent||0; if(reduce||to===from){el.textContent=to;return} const t0=performance.now(); const st=now=>{const k=Math.min(1,(now-t0)/600), e=1-Math.pow(1-k,3); el.textContent=Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(st)}; requestAnimationFrame(st) }
+const броиАрт=()=>Object.keys(ИГРА.етапи).length+(ИГРА.голям?1:0);
+function hud(){
+  числоКъм(hudL,ИГРА.светлина+НЖ.светлина); числоКъм(hudG,ИГРА.злато+НЖ.злато); hudC.textContent=броиАрт();
+  if(броиАрт()>0||Object.keys(ИГРА.видени).length) cardsBox.classList.add('show');
+  профил();
+}
+let toastT=0;
+function кажи(html){ toast.innerHTML=html; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toast.classList.remove('show'),2600) }
+function точки(l,g,защо){
+  if(l){ИГРА.светлина+=l; pop($('#hud-light'),'pop')} if(g){ИГРА.злато+=g; pop($('#hud-gold'),'pop')}
+  запази(); hud();
+  if(защо) кажи(`${защо} · ${l?`<i>+${l} ✧</i>`:''}${l&&g?' · ':''}${g?`<b>+${g} ◆</b>`:''}`);
+}
+function покажиАртефакт(име,img,над){
+  if(reduce) return;
+  cardpop.querySelector('img').src=img; cardpop.querySelector('b').innerHTML=`<small>${над}</small>${име}`;
+  cardpop.classList.add('show'); setTimeout(()=>cardpop.classList.remove('show'),1800);
+}
+
+/* ══ ТАБЛИЦАТА ══ */
+const tbl=$('#tbl');
+const знак={y:'<i class="tk y" aria-label="включено">✓</i>', n:'<i class="tk n" aria-label="не е в този път"></i>', q:'<i class="tk q" aria-label="чака потвърждение">?</i>'};
+ЕТАПИ.forEach((ет,ei)=>{
+  const tb=document.createElement('tbody'); tb.className='stage'; tb.dataset.id=ет.id;
+  tb.innerHTML=`<tr><th scope="rowgroup" colspan="5"><div class="stg"><span class="slot"><img src="${ет.арт.img}" alt="" title="${ет.арт.t}" width="597" height="800" loading="lazy" decoding="async"></span><div><h3>${ei+1}. ${ет.заглавие}</h3><p>${ет.кратко} · <span class="cnt">0 / ${ет.редове.length}</span> · артефакт: <b>${ет.арт.име}</b></p></div></div></th></tr>`;
+  ет.редове.forEach((r,ri)=>{
+    const id=ет.id+'-'+ri, tr=document.createElement('tr'); tr.className='row'; tr.dataset.id=id;
+    tr.innerHTML=`<th scope="row"><button type="button" aria-expanded="false" aria-controls="d-${id}">${r[0]}</button></th>`+[...r[1]].map(c=>`<td>${знак[c]}</td>`).join('');
+    const det=document.createElement('tr'); det.className='det'; det.id='d-'+id;
+    det.innerHTML=`<td colspan="5"><div class="in"><div><p>${r[2]}</p></div></div></td>`;
+    tb.appendChild(tr); tb.appendChild(det);
+    tr.querySelector('button').addEventListener('click',()=>отвори(ет,id,tr,det));
+  });
+  tbl.appendChild(tb);
+});
+function отвори(ет,id,tr,det){
+  const open=!tr.classList.contains('open');
+  tr.classList.toggle('open',open); det.classList.toggle('open',open); tr.querySelector('button').setAttribute('aria-expanded',open);
+  if(!open||ИГРА.видени[id]) return;
+  ИГРА.видени[id]=Date.now(); tr.classList.add('seen');
+  const l=ет.точки.includes('l')?1:0, g=ет.точки.includes('g')?1:0;
+  точки(l,g,ет.заглавие);
+  провериЕтап(ет);
+}
+function провериЕтап(ет,тихо){
+  const tb=tbl.querySelector(`tbody[data-id="${ет.id}"]`), n=ет.редове.filter((_,i)=>ИГРА.видени[ет.id+'-'+i]).length;
+  tb.querySelector('.cnt').textContent=n+' / '+ет.редове.length;
+  if(n<ет.редове.length) return;
+  tb.classList.add('done');
+  if(ИГРА.етапи[ет.id]) return;
+  ИГРА.етапи[ет.id]=Date.now();
+  if(!тихо){ покажиАртефакт(ет.арт.име,ет.арт.img,'артефакт'); setTimeout(()=>точки(3,3,`Артефакт: <b>${ет.арт.име}</b>`),400) } else запази();
+  провериГолям(тихо);
+}
+function провериГолям(тихо){
+  if(ИГРА.голям||!ЕТАПИ.every(e=>ИГРА.етапи[e.id])) return;
+  ИГРА.голям=true;
+  if(!тихо) setTimeout(()=>{ покажиАртефакт(ГОЛЯМ.име,ГОЛЯМ.img,'голям артефакт · цялата картина'); точки(8,8,`Голям артефакт: <b>${ГОЛЯМ.име}</b>`) },2200); else запази();
+}
+
+/* ══ ПРОФИЛЪТ ══ */
+const shelf=$('#shelf');
+ЕТАПИ.forEach(е=>{ const c=document.createElement('div'); c.className='art-c'; c.dataset.id=е.id;
+  c.innerHTML=`<div class="im"><img src="${е.арт.img}" alt="" title="${е.арт.t}" width="597" height="800" loading="lazy" decoding="async"></div><span>${е.арт.име}</span>`; shelf.appendChild(c) });
+function профил(){
+  $$('.art-c',shelf).forEach(c=>c.classList.toggle('on',!!ИГРА.етапи[c.dataset.id]));
+  const всичкиРедове=ЕТАПИ.reduce((s,е)=>s+е.редове.length,0), видени=Object.keys(ИГРА.видени).length;
+  $('#big-pg').style.width=(100*Math.min(видени,всичкиРедове)/всичкиРедове).toFixed(1)+'%';
+  $('#big').classList.toggle('on',!!ИГРА.голям);
+  $('#big-p').textContent=ИГРА.голям?'Отключен. Цялата картина е Ваша: четирите етапа, един път.':`Отключва се, когато видите цялата картина: ${видени} от ${всичкиРедове} реда.`;
+  const c=$('#carry'); if(НЖ.светлина||НЖ.злато){ c.hidden=false; c.innerHTML=`Продължавате от Нова Жена: <i>${НЖ.светлина} ✧</i> и <b>${НЖ.злато} ◆</b> вече са в брояча горе.` }
+}
+cardsBox.addEventListener('click',()=>$('#profile').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+
+/* ══ ИЗБОРЪТ · осветява колоната, избира предложението · никога не скрива другите ══ */
+const picks=$$('#pick button');
+function избери(k,ръчно){
+  const p=picks.find(b=>b.dataset.k===k); if(!p) return;
+  picks.forEach(b=>b.classList.toggle('on',b===p)); tbl.dataset.pick=p.dataset.col;
+  $('#pick-hint').textContent=`Колоната „${ПЪТИЩА[k].име}“ свети в таблицата. Другите три са до нея за сравнение.`;
+  if(ръчно){
+    const първи=!ИГРА.път; ИГРА.път=k; предложение(k,false); запази();
+    if(първи) точки(1,0,'Вашият избор');
+  }
+}
+picks.forEach(b=>b.addEventListener('click',()=>{ избери(b.dataset.k,true); setTimeout(()=>$('#compare').scrollIntoView({behavior:reduce?'auto':'smooth'}),250) }));
+
+/* ══ ЗЛАТОТО · курс от 18.12.2026 · api.gold-api.com XAU 3692,87 $/oz (17.12 23:52 UTC) · frankfurter USD→EUR 0,93362 (17.12) ══ */
+const КУРС={дата:'18.12.2026',usdOz:3692.87,usdEur:0.93362,гр:31.1034768};
+const eurGram=КУРС.usdOz*КУРС.usdEur/КУРС.гр;
+const bg=n=>n.toFixed(2).replace('.',',');
+$('#kurs').textContent=`Курс: ${bg(eurGram)} € за грам злато · ${КУРС.дата} (${bg(КУРС.usdOz)} $/oz · 1 $ = ${КУРС.usdEur.toFixed(5).replace('.',',')} €). Грамовете се преизчисляват при промяна на курса; еврото е обичайното число.`;
+const plist=$('#plist');
+РЕД_ЦЕНИ.forEach(k=>{ const п=ПЪТИЩА[k], b=document.createElement('button'); b.type='button'; b.className='pcard part'; b.dataset.k=k; b.setAttribute('data-нж-вариант',k); b.dataset.eur=п.eur;
+  b.innerHTML=`<span class="nm"><span class="t">${п.име}</span><small>${п.под}${п.пил?` · <b class="promo-tag">${п.пил}</b>`:''}</small></span><span class="au" data-au>${bg(п.eur/eurGram)}<small> g</small></span><span class="eu">${п.eur} €</span>`;
+  b.addEventListener('click',()=>предложение(k,true)); plist.appendChild(b) });
+const coin=$('#coin');
+function предложение(k,ръчно){
+  const п=ПЪТИЩА[k]; if(!п) return; ИГРА.предложение=k;
+  $$('.pcard',plist).forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#coin-g').innerHTML=`${bg(п.eur/eurGram)}<small> g</small>`; $('#coin-e').textContent=`злато · ${п.eur} €`;
+  $('#coin-k').textContent=п.име.toLowerCase();
+  if(ръчно){ запази(); if(!reduce){ coin.classList.remove('spin'); void coin.offsetWidth; coin.classList.add('spin') } }
+}
+const следващо=()=>{ const i=РЕД_ЦЕНИ.indexOf(ИГРА.предложение); предложение(РЕД_ЦЕНИ[(i+1)%РЕД_ЦЕНИ.length],true) };
+coin.addEventListener('click',следващо); coin.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); следващо() } });
+$$('#ways button').forEach(b=>b.addEventListener('click',()=>{ ИГРА.плащане=b.dataset.w; $$('#ways button').forEach(x=>x.classList.toggle('on',x===b)); предложение(ИГРА.предложение,true) }));
+
+/* ══ начално състояние ══ */
+ЕТАПИ.forEach(е=>{ е.редове.forEach((_,i)=>{ const id=е.id+'-'+i; if(ИГРА.видени[id]) tbl.querySelector(`tr.row[data-id="${id}"]`).classList.add('seen') }); провериЕтап(е,true) });
+if(ИГРА.път) избери(ИГРА.път,false);
+{ const m=/[?&]k=(online|course|retreat|full)(?:&|$)/.exec(location.search); if(m) избери(m[1],true) }
+$$('#ways button').forEach(x=>x.classList.toggle('on',x.dataset.w===ИГРА.плащане));
+предложение(ИГРА.предложение,false);
+hud();
+})();
+</script>
+
+<script>
+/* MET-3512 r2 · the programme of the picked hero: words, image and courses come from the carousel config (the same file as the landing).
+   r4: the config is inlined by build_programme.py (classic script, no module import), so the page also works opened as file:// (his word 18.12 „I don't see the image on this one“) */
+(function () {
+const config = (function () {
+/* Christmas 2026 · the cinematic hero pick · MET-3512 r2 · the ONLY place with words and images of the pick (same rule as the control's own config).
+   Subset of ~/metalandiaos-deploy-events-dec/metateen-ep5-stage/config.js (same ids, names, images, credits; the image files are copied to ./img by build.py):
+   sets (mother, teen) · (reader, writer) · (woman, director). The film frame reads ui + sets (id, name, production, accent). The pages read the rest:
+   `land` = what the landing shows after the pick, `prog` = what /christmas/programme/?hero=<id> shows. Prices and dates: only facts the brief allows; a fact without a source is left out (r5, 20.12: no open marks in this file).
+   Differences from the ep5 config: `woman` has no image there (ep4 hero Waterhouse, from ~/metalandiaos-deploy-events-dec/img/nz-ep4/manifest.json) and an empty production (here: Нова Жена). */
+const MR = 'Метачетене', MT = 'Метатийн', MW = 'Метаписане', NW = 'Нова Жена', I4 = 'И4';
+const DEPOSIT_TWO = 'Едно капаро до 23 декември пази мястото и в двата избрани курса; използвате ги до края на 2027 г.';   /* his word 18.12 „YEs, they can use the courses till end of 2027“ */
+const JAN = '29 януари – 2 февруари 2027', FEB = '10–14 февруари 2027';
+/* r5 (20.12, his word „one page with different versions, different packages that the user is selecting“): the four packages. `k` = the key the programme page already reads.
+   Names: maitapp.com/new-woman/retreat/nov2026/ and maitapp.com/i4/programa/. */
+const PACKAGES = [
+  { id: 'retreat-12-months', k: 'full', col: 3, name: 'Ритрийт + 12 месеца', short: '+12 мес.', text: 'Петте дни и клубните срещи цяла година' },
+  { id: 'retreat', k: 'retreat', col: 2, name: 'Ритрийт', short: 'Ритрийт', text: 'Петте дни на ритрийта' },
+  { id: 'course-in-person', k: 'course', col: 1, name: 'Курс, присъствено', short: 'Курс', text: 'Само курсът, присъствено' },
+  { id: 'online', k: 'online', col: 0, name: 'Онлайн курс', short: 'Онлайн', text: 'Само курсът, от вкъщи' },
+];
+/* price of one seat per package. GRID_A: Метачетене, Метатийн, Нова Жена (his words 13.12 and 18.12 MET-3520; nov2026 page). GRID_B: И4 (live page maitapp.com/i4/programa/, named packages) and Метаписане (the same four sums, staging /metapisane/programa; MET-3520 „price same as given at program“). */
+const GRID_A = { 'retreat-12-months': 1597, retreat: 1321, 'course-in-person': 789, online: 610 };
+const GRID_B = { 'retreat-12-months': 1514, retreat: 1281, 'course-in-person': 990, online: 611 };
+/* tag, bullets: his own pages metareading.com/koledna2026/ (Метачетене, Метаписане, Нова Жена, Метатийн) and maitapp.com/i4/ (И4). pain: live pages of the same course. */
+const PRODUCTIONS = {
+  mr: { id: 'mr', name: MR, when: JAN, where: 'Банско или онлайн', seats: '12 места', price: GRID_A, tag: 'фокус, свобода и скоростно четене без напрежение.', pain: 'Четете много. <em>Помните малко.</em>',
+    bullets: ['Фоточетене и скоростно четене', 'Упражнения за очите, паметта и концентрацията', 'Мисловни карти, целеполагане и планиране'] },
+  mw: { id: 'mw', name: MW, when: FEB, where: 'Банско или онлайн', price: GRID_B, tag: 'яснота, структура и пречистващо писане.', pain: 'Идеята има. <em>Думите не идват.</em>',
+    bullets: ['Отпушвате писането и преодолявате блокажите', 'Структура за текст: от идея до готово послание', 'Лични истории и вътрешен диалог, с повече лекота'] },
+  nw: { id: 'nw', name: NW, when: FEB, where: 'Банско или онлайн', price: GRID_A, tag: 'спокойствие, присъствие и вътрешна опора.', pain: 'Не спя. Не спирам. <em>Не съм си на мястото.</em>',
+    bullets: ['Истории, музика и работа с въображението', 'Практики за тялото и вниманието срещу стреса', 'Граници, грижа за себе си, партньорство и роли'] },
+  i4: { id: 'i4', name: I4, when: 'датата Ви казваме лично', where: '', price: GRID_B, tag: 'изкуствен интелект с игри и изкуство.', pain: 'Имате мисия, <em>по-голяма от денонощието.</em>',
+    bullets: ['Виждате коя задача е за асистент и коя за агент', 'Асистентите ги вършат, Вие само проверявате', 'Повече време за творчество и за това, което обичате'] },
+};
+const C_MR = PRODUCTIONS.mr;
+const C_MT = { name: MT, when: JAN, where: 'Банско', seats: '12 места', price: GRID_A, bullets: ['Концентрация, възприемане и мотивация за учене', 'Подкрепа при бавно четене и трудно запомняне', 'Повече увереност и радост в училище'] };
+/* his words 18.12 „he can also pick two productions and have the biggest discount“: every pair of two different productions */
+const TWO_OK = (a, b) => a !== b;
+/* the side-by-side table. in = online, course, retreat, retreat + 12 months (1 = included). Sources: the four live pages (v2, 20.12), his Notion programme 1.0, koledna2026 (club: 2 practices a month, 2 hours each). {course} = the picked course(s). only: 'teen' = parent and teen. */
+const ROWS = [
+  { in: '1111', t: 'Среща „Индивидуално внимание“', d: 'Личната Ви цел, какво пречи по пътя и персонален план с водач. Включена е в капарото.' },
+  { in: '1111', t: 'Курсът {course}', d: '{bullets}' },
+  { in: '0111', t: 'Метатийн за детето', only: 'teen', d: 'Ролева филмова игра: детето създава герой, избира мисия и в последния ден заснема филм с 8 сцени. Без сравнение и без оценки.' },
+  { in: '0111', t: 'Пет дни на живо, заедно', d: 'Присъствено, в група, с ролеви игри. Води Димитър Караманчев.' },
+  { in: '0011', t: 'Ритрийтът: и извън залата', d: 'Изпитания сред природата, хранене и сън, общи пътешествия и време за тишина.' },
+  { in: '0001', t: '24 клубни срещи със записи', d: 'Две срещи на месец по 2 часа, цяла година.' },
+  { in: '0001', t: 'Практика и общност, 12 месеца', d: 'По 8 минути на ден и хора, с които вървите заедно.' },
+];
+/* r3 (his word 18.12): the nav brand follows the hero; the proof block shows only REAL published quotes of that course's students. Searched 18.12: ~/metalandiaos-deploy-nz-dec/new-woman/(index.html, retreat/*), ~/metalandiaos-deploy-events-dec/i4/index.html, ~/metalandiaos-deploy-maitapp-home/metapisane, projects/maitapp-site, drafts/2026-12-10-offer-packs/metapisane:
+   no published student quote of Нова Жена, И4 or Метаписане exists (new-woman/index.html:820 says the recording "още не е тук"; offer-pack landing-result.md:101 and call-script.md:48 list the Метаписане reviews as [ЛИПСВА]). So the proof stays the Метачетене one and says so. */
+const PROOF_MR = { marksLead: 'Средно за курсистите на Метачетене, преди → след:', proofLead: 'Думи на курсисти от Метачетене.' };
+const PARENT = {
+  tag: 'mr+mt',                                   /* r4: the productions of a parent and a child in the sign-up tag (Метачетене + Метатийн) */
+  land: {
+    h1b: null,                                   /* the headline stays the base one */
+    frame: '<b>Метачетене за Вас, Метатийн за детето:</b> пет дни заедно, всеки със своята група. Води Димитър Караманчев.',
+    brand: MR,
+    nav: '· 29 януари – 2 февруари · <span data-място></span> · родител и дете',
+    lead: 'Заявка → среща „Индивидуално внимание“ за родител и дете → капаро до 23 декември 2026. Заявката не Ви задължава да купувате.',
+    invite: 'Пет дни, дванайсет места, един път за двамата.',
+    ph: 'Вашата цел, името и възрастта на детето или въпрос',
+    courses: [C_MR, C_MT],
+  },
+  prog: { kind: 'parent' },                      /* the programme page for a parent and a child stays as it is */
+};
+/* r4: the two first choices of the page and the one-or-two-production texts. The page (build.py inlines this file as a classic script, so the still path also works from file://) composes the text of a „Курс за мен“ hero from the picked productions. */
+const INTERESTS = [
+  { id: 'teen', label: 'Метатийн · родител и тийн', set: 0, heroes: ['mother', 'teen'] },
+  { id: 'me', label: 'Курс за мен · един или два', set: 1, heroes: ['reader', 'writer', 'woman', 'director'] },
+];
+const ME = {
+  ask: 'Какво Ви интересува?', askHero: 'Изберете героя си', askProd: 'Изберете една или две програми', max: 'Можете да добавите и втора.',
+  one: 'Две програми заедно получават най-голямата отстъпка.',
+  two: 'Две програми: най-голямата отстъпка. Точната сума Ви казваме лично.',
+  frameOne: p => '<b>' + p.name + ':</b> ' + p.tag + ' Води Димитър Караманчев.',
+  frameTwo: (a, b) => '<b>' + a.name + '</b> и <b>' + b.name + '</b>: два курса, един път към целта Ви. Води Димитър Караманчев.',
+  ph: 'Вашата цел или въпрос',
+};
+/* the words of the offer, under the four packages. % only for parent and child (his word 13.12); for two programmes his word 18.12 names „the biggest discount“ and no number */
+const OFFER = {
+  none: 'Всяка цена е за един човек, едно място. Две програми или двама души заедно получават най-голямата отстъпка.',
+  one: 'Цената е за един човек, едно място. Добавите ли втора програма, получавате най-голямата отстъпка.',
+  two: 'Всяка цена е за един човек, едно място. <b>Две програми = най-голямата отстъпка.</b> Точната сума Ви казваме лично.',
+  teen: 'Всяка цена е за едно място, родителят и детето са две. Коледна отстъпка, когато сте заедно: <b>до 34%</b> наведнъж · <b>21%</b> на 3 вноски · <b>13%</b> с годишен абонамент. Точната сума Ви казваме лично.',
+  teenOnline: 'само за родителя: Метатийн е на живо',
+};
+return {
+  interests: INTERESTS, productions: PRODUCTIONS, packages: PACKAGES, rows: ROWS, offer: OFFER, twoOk: TWO_OK, depositTwo: DEPOSIT_TWO, me: ME,
+  ui: { stage: 'Филмова въртележка · 6 героя', sets: 'Снимачна площадка', heroes: 'Героите', back: 'Назад', title: '', titleEm: '', subtitle: '', invite: '', role: 'Метагерой', production: 'Курс', next: '', nextHref: '#' },
+  sets: [
+    { id: 'set-1', accent: '#D4895E', heroes: [
+      { id: 'mother', name: 'Майка', production: 'Метачетене', accent: '#D4895E',
+        img: '/christmas/carousel/img/mother-klimt-three-ages.webp', pos: '44% 50%', credit: 'Gustav Klimt · The Three Ages of Woman · 1905', ...PARENT },
+      { id: 'teen', name: 'Тийн', production: 'Метатийн', accent: '#D4895E',
+        img: '/christmas/carousel/img/teen-millais-autumn-leaves.webp', pos: '50% 40%', credit: 'John Everett Millais · Autumn Leaves · 1856', ...PARENT } ] },
+    { id: 'set-2', accent: '#6FB59A', heroes: [
+      { id: 'reader', name: 'Читател', production: 'Метачетене', accent: '#6FB59A',
+        img: '/christmas/carousel/img/reader-lady-with-an-ermine.jpg', pos: '50% 50%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490',
+        own: 'mr', land: { brand: MR, ...PROOF_MR },
+        prog: { kind: 'pair' } },
+      { id: 'writer', name: 'Писателка', production: 'Метаписане', accent: '#6FB59A',
+        img: '/christmas/carousel/img/writer-magic-circle.webp', pos: '50% 50%', credit: 'John William Waterhouse · The Magic Circle · 1886',
+        own: 'mw', land: { brand: MW, ...PROOF_MR },
+        prog: { kind: 'pair' } } ] },
+    { id: 'set-3', accent: '#E8C77E', heroes: [
+      { id: 'woman', name: 'Жена', production: 'Нова Жена', accent: '#E8C77E',
+        img: '/christmas/carousel/img/woman-soul-of-the-rose.webp', pos: '50% 40%', credit: 'John William Waterhouse · The Soul of the Rose · 1908',
+        own: 'nw', land: { brand: NW, ...PROOF_MR },
+        prog: { kind: 'pair' } },
+      { id: 'director', name: 'Режисьор', production: 'И4', accent: '#EFE4C9',
+        img: '/christmas/carousel/img/director-perseus-on-pegasus.webp', pos: '50% 45%', credit: 'Frederic Leighton · Perseus on Pegasus · 1895',
+        own: 'i4', land: { brand: I4, ...PROOF_MR },
+        prog: { kind: 'pair' } } ] },
+  ],
+};
+
+})();
+const U = p => (location.protocol === 'file:' && typeof p === 'string' && p.indexOf('/christmas/') === 0) ? '../' + p.slice(11) : p;
+const $ = (s, r = document) => r.querySelector(s);
+const id = (/[?&]hero=([a-z]+)(?:&|$)/.exec(location.search) || [])[1];
+const h = config.sets.flatMap(s => s.heroes).find(x => x.id === id);
+if (h) {
+  document.documentElement.dataset.hero = h.id; window.__hero = h.id;
+  let P = h.prog || {};
+  /* r4: ?p=mr,mw = the one or two productions the visitor picked on the landing (only for the course heroes); ?hero= alone keeps the default pair */
+  const ids = ((/[?&]p=([a-z0-9,]+)(?:&|$)/.exec(location.search) || [])[1] || '').split(',').filter((x, i, a) => config.productions[x] && a.indexOf(x) === i).slice(0, 2);
+  if (P.kind === 'pair' && !ids.length) ids.push(h.own);
+  if (P.kind === 'pair') {
+    P = { kind: 'pair', courses: ids.map(i => config.productions[i]) };
+    document.documentElement.dataset.prods = ids.join(',');
+  }
+  if (P.kind === 'pair') {
+    document.documentElement.dataset.kind = 'pair';
+    const cs = P.courses, two = cs.length === 2, k = (/[?&]k=(online|course|retreat|full)(?:&|$)/.exec(location.search) || [])[1] || '', when = c => [c.when, c.where, c.seats].filter(Boolean).join(' · ');
+    P.title = cs.map(c => c.name).join(' и '); P.lead = two ? config.me.frameTwo(cs[0], cs[1]) : config.me.frameOne(cs[0]);
+    const hero = $('.hero');
+    $('.hero .troupe').textContent = config.ui.role + ': ' + h.name;
+    $('.hero h1').textContent = P.title;
+    $('.hero .frame').innerHTML = P.lead;
+    $('.hero .when').innerHTML = cs.map(c => '<b>' + c.name + '</b> · ' + when(c)).join('<br>');
+    const im = $('.hero .art img'); im.src = U(h.img); im.alt = h.name + ' · ' + h.credit; im.title = h.credit; im.style.objectPosition = h.pos; $('.hero .art figcaption').innerHTML = h.credit;
+    $('#bar .brand small').textContent = P.title; document.title = 'Коледа 2026 · ' + P.title + ' · пълната програма';
+    const card = c => '<article class="cc" data-course="' + c.name + '"><h3>' + c.name + '</h3><p class="w">' + when(c) + '</p><ul class="bl">' + c.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul><ul>'
+      + config.packages.map(p => '<li' + (p.k === k ? ' class="on"' : '') + '><span>' + p.name + (p.k === k ? ' · Вашият избор' : '') + '</span><b>' + c.price[p.id] + ' €</b></li>').join('') + '</ul><p class="pr">Цена за един човек, едно място.</p></article>';
+    const cols = config.packages.slice().sort((a, b) => a.col - b.col), row = r => '<tr><th scope="row">' + r.t.replace('{course}', P.title) + '</th>'
+      + cols.map(p => '<td' + (p.k === k ? ' class="on"' : '') + '>' + (r.in[p.col] === '1' ? '<i class="tk y" role="img" aria-label="включено">✓</i>' : '<i class="tk n" role="img" aria-label="не е включено"></i>') + '</td>').join('') + '</tr><tr class="d"><td colspan="5">' + (r.d === '{bullets}' ? 'Подробностите са по-долу, при курса.' : r.d) + '</td></tr>';
+    const sec = document.createElement('section'); sec.className = 'prof'; sec.id = 'pair';
+    sec.innerHTML = '<div class="wrap"><h2>Какво <em>получавате</em></h2><table class="pt"><thead><tr><th></th>' + cols.map(p => '<th' + (p.k === k ? ' class="on"' : '') + '>' + p.short + '</th>').join('') + '</tr></thead><tbody>' + config.rows.filter(r => r.only !== 'teen').map(row).join('') + '</tbody></table>'
+      + '<h2 style="margin-top:34px">' + (two ? 'Курсовете' : 'Курсът') + ' <em>и цената</em></h2>' + cs.map(card).join('') + '<p class="two" style="margin-top:14px">' + (two ? config.offer.two : config.offer.one) + '</p></div>';
+    $('#compare').before(sec);
+    document.documentElement.classList.add('pair-ready');
+  }
+}
+})();
+</script>
+</body>
+</html>

@@ -12,17 +12,17 @@
     #070608 17%,#593c19 18%,#16110b 23%,#302313 34%,#181510 37%,
     #06070b 39%,#151317 50%,#201a10 57%,#09090b 59%,
     #0b0a09 68%,#895c22 70%,#090809 72%,#cc984829 73%,transparent 90%);
-  transition-duration:.32s;
+  
 }
 #o8sec #o8dust {filter:grayscale(1) sepia(1) saturate(2.4);opacity:.68}
 #o8sec .lift-dust {
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1
 }
-#o8sec #o8svg :is(.o8s,.o8disc,.o8heart) {transition-duration:.32s}
+#o8sec #o8svg :is(.o8s,.o8disc,.o8heart) {}
 #o8sec .o8halo {stroke:#ffbe5a35;stroke-width:6}
 #o8sec #o8svg .wedge {
   fill:#09090d52;stroke:#976e36;stroke-width:.9;
-  transition-duration:.24s;filter:none
+  filter:none
 }
 #o8sec #o8svg .hot .wedge {fill:#ac771b20;stroke:#bb8a44}
 #o8sec #o8svg .met .wedge {fill:#ca994416;stroke:#987337}
@@ -33,7 +33,7 @@
 #o8sec #o8svg .gl {
   stroke:url(#lift-brass) #cc9848;stroke-width:1.65;
   filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 3px #ffbe5a52);
-  transition-duration:.2s
+  
 }
 #o8sec #o8svg .cur .gl {
   stroke:#ffd98a;stroke-width:1.9;
@@ -70,14 +70,14 @@
   margin-bottom:6px;border-color:#cc9848b3;border-radius:12px;
   background:radial-gradient(85% 130% at 17% 30%,#3b2a14,transparent 77%),#09090b;
   box-shadow:inset 0 0 0 3px #0b0908,inset 0 0 0 4px #cc98482b,0 6px 21px #0008;
-  transition-duration:.22s
+  
 }
 #o8sec #o8panel::after {
   inset:0 10% auto;height:1px;
   background:linear-gradient(90deg,transparent,#ffd98a,transparent);
   filter:drop-shadow(0 0 4px var(--shine))
 }
-#o8sec #o8panel .o8in {row-gap:0;transition-duration:.22s}
+#o8sec #o8panel .o8in {row-gap:0;}
 #o8sec #o8panel #o8face {
   border-radius:7px;animation:none;
   box-shadow:0 0 0 1px var(--gold),0 4px 16px #0009

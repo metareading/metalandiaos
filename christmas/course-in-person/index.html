@@ -595,6 +595,16 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .proof .vf{margin-top:16px}
 .proof .nums{margin-top:18px}
 </style>
+<style>/* v2 · цените и капарото */
+.tiers{display:grid;gap:10px;margin-top:18px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(232,199,126,.28);border-radius:var(--r);background:rgba(20,15,11,.82);color:var(--ink2);text-decoration:none}
+.tier b{display:block;color:#fff;font-size:1.02rem}.tier small{font-size:.84rem;line-height:1.35}
+.tier .eur{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:#fff;white-space:nowrap}
+.tier.on{border:2px solid var(--gold)}.tier.on small::before{content:"Тази страница · ";color:var(--gold)}
+.payrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.payrow .cta{text-align:center}
+.ceni .pbox{margin-top:14px}.ceni .pbox p{font-size:.95rem;line-height:1.55;margin-top:8px;color:var(--ink2)}
+@media(min-width:900px){.tiers{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 
@@ -628,7 +638,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         <a class="cta" href="#form">Кандидатствайте ✦</a>
         <a class="cta ghost" href="#both">Какво получавате двамата ↓</a>
       </div>
-      <p class="when">29 януари – 2 февруари 2027 · 12 места · <span data-място></span>, <span data-адрес></span><br><b class="gold">Пълна цена 789 €</b> · капаро 144 € до <span style="white-space:nowrap">23 декември 2026</span></p>
+      <p class="when">29 януари – 2 февруари 2027 · 12 места · <span data-място></span>, <span data-адрес></span><br>Капаро 144 € до <span style="white-space:nowrap">23 декември 2026</span></p>
     </div>
   </div>
 </div>
@@ -663,20 +673,6 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       </article>
     </div>
     <p class="together" data-reveal>Сутринта сте заедно. Банско, ул. Пирин 125, Артамент Банско · 29 януари – 2 февруари 2027 · 12 места.</p>
-    <div class="costgrid">
-      <div class="cbox" data-reveal>
-        <div class="tag">Цена</div>
-        <div class="amt">789 €<small>пълна цена</small></div>
-        <p>Само курсът, присъствено.</p>
-        <p><b>Коледна отстъпка, само когато идвате двамата, родител и дете:</b> до 34% при плащане наведнъж · 21% на 3 вноски · 13% при годишен абонамент.</p>
-      </div>
-      <div class="cbox" data-reveal>
-        <div class="tag">Една стъпка</div>
-        <div class="amt">144 €<small>до 23 декември 2026</small></div>
-        <p>Първо заявка, после среща „Индивидуално внимание“ за Вас и детето, после капаро. Срещата е включена в капарото. Мястото се потвърждава след срещата и капарото.</p>
-        <a class="cta" href="#form">Кандидатствайте ✦</a>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -941,6 +937,32 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         <div class="mo" data-i="2"><div class="inner"><div class="back" aria-hidden="true"><img src="img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Третият миг · Книгата</div><h3>Преходът</h3><p>От упражнението към книгата. Работите с 4–5 книги, някои по Ваш избор.</p></div></div></div>
         <div class="mo" data-i="3"><div class="inner"><div class="back" aria-hidden="true"><img src="img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Четвъртият миг · Фокусът</div><h3>Присъствие</h3><p>Концентрация и един малък навик, който носите у дома.</p></div></div></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ v2 · ЦЕНИТЕ И КАПАРОТО · преди формата ═══ -->
+<div class="blk ceni" id="ceni">
+  <div class="wrap">
+    <div class="kicker" data-reveal>Цени · четири пакета</div>
+    <h2 data-reveal>Изберете <em>Вашия пакет</em></h2>
+    <p class="lead" data-reveal>Всяка цена е за един човек, едно място.</p>
+    <div class="tiers" data-reveal>
+      <a class="tier" href="../retreat-12-months/"><span><b>Ритрийт + 12 месеца</b><small>петте дни и клубните срещи цяла година</small></span><span class="eur">1597 €</span></a>
+      <a class="tier" href="../retreat/"><span><b>Ритрийт</b><small>петте дни в Банско</small></span><span class="eur">1321 €</span></a>
+      <div class="tier on"><span><b>Курс, присъствено</b><small>само курсът, в Банско</small></span><span class="eur">789 €</span></div>
+      <a class="tier" href="../online/"><span><b>Онлайн курс</b><small>само онлайн курсът</small></span><span class="eur">610 €</span></a>
+    </div>
+    <div class="pbox" data-reveal>
+      <div class="tag">Коледна отстъпка · родител и дете заедно</div>
+      <p><b>До 34%</b> при плащане наведнъж · <b>21%</b> на 3 вноски · <b>13%</b> при годишен абонамент. Точната сума Ви казваме лично.</p>
+    </div>
+    <div class="pbox" id="kaparo" data-reveal>
+      <div class="tag">Капаро · до 23 декември 2026</div>
+      <div class="amt">144<span class="cur"> €</span></div>
+      <p>Включва срещата „Индивидуално внимание“ за родител и дете. Димитър Караманчев потвърждава мястото след срещата и капарото. Курса можете да използвате до края на 2027 г.</p>
+      <div class="payrow"><a class="cta" href="#form">Кандидатствайте ✦</a><a class="cta ghost" data-deposit-offer href="https://metareading.com/product/metalpolagane30/?utm_source=maitapp&amp;utm_medium=page&amp;utm_campaign=christmas-2026&amp;utm_content=course-in-person-offer" rel="noopener">Платете капарото · 143,90 €</a></div>
+      <p><small>Плащането се отваря на metareading.com. Там сумата е 143,90 €, а капарото е записано като „Индивидуална консултация Метаполагане – 30 минути“.</small></p>
     </div>
   </div>
 </div>
@@ -1233,7 +1255,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <div class="blk tasting" id="deck">
   <div class="wrap">
     <div class="kicker" data-reveal>Играта на пътя</div>
-    <h2 data-reveal>Част от картите — <em>за да поискате всички</em></h2>
+    <h2 data-reveal>Картите, <em>които отключвате</em></h2>
     <p class="lead" data-reveal>Всяко стъпало от метода има карта. Четири са отключени тук. Останалите отключвате на курса, ден след ден.</p>
   </div>
   <div class="wrap">

@@ -605,6 +605,16 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{font-size:.92rem;color:var(--ink2);padding-bottom:14px}
 </style>
+<style>/* v2 · цените и капарото */
+.tiers{display:grid;gap:10px;margin-top:18px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(232,199,126,.28);border-radius:var(--r);background:rgba(20,15,11,.82);color:var(--ink2);text-decoration:none}
+.tier b{display:block;color:#fff;font-size:1.02rem}.tier small{font-size:.84rem;line-height:1.35}
+.tier .eur{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:#fff;white-space:nowrap}
+.tier.on{border:2px solid var(--gold)}.tier.on small::before{content:"Тази страница · ";color:var(--gold)}
+.payrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.payrow .cta{text-align:center}
+.ceni .pbox{margin-top:14px}.ceni .pbox p{font-size:.95rem;line-height:1.55;margin-top:8px;color:var(--ink2)}
+@media(min-width:900px){.tiers{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 
@@ -638,7 +648,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         <a class="cta" href="#form">Кандидатствайте до 23.12 ✦</a>
         <a class="cta ghost" href="#package">Какво получавате ↓</a>
       </div>
-      <p class="when">29 януари – 2 февруари 2027 · <span data-място></span> · 12 места<br><b class="gold">Пълна цена 1321 €</b> · капаро 144 € до <span style="white-space:nowrap">23 декември 2026</span></p>
+      <p class="when">29 януари – 2 февруари 2027 · <span data-място></span> · 12 места<br>Капаро 144 € до <span style="white-space:nowrap">23 декември 2026</span></p>
     </div>
   </div>
 </div>
@@ -674,26 +684,6 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       </div>
     </div>
     <p class="muted center" data-reveal><span data-място></span>, <span data-адрес></span> · 29 януари – 2 февруари 2027 · 12 места.</p>
-    <div class="pbuy" data-reveal>
-      <div class="cost">
-        <div class="tag">Цена</div>
-        <div class="amt">1321 <span>€</span></div>
-        <div class="sub">пълна цена на пакета Ритрийт</div>
-        <p class="disc"><b>Коледна отстъпка само когато идвате двамата, родител и дете:</b> до 34% при плащане наведнъж · 21% на 3 вноски · 13% при годишен абонамент.</p>
-        <p class="small">Въпроси за цената: <a href="tel:+359886788857">+359 886 788 857</a>.</p>
-      </div>
-      <div class="step1">
-        <div class="tag">Единствената стъпка</div>
-        <div class="big">Капаро 144 € до 23 декември 2026</div>
-        <ol>
-          <li>Заявка през формата</li>
-          <li>Среща „Индивидуално внимание“ за родител и дете</li>
-          <li>Капаро 144 €. Срещата е включена в него.</li>
-        </ol>
-        <p class="small">Дванайсет места. Димитър Караманчев потвърждава мястото след срещата и капарото.</p>
-        <a class="cta" href="#form">Кандидатствайте до 23.12 ✦</a>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -959,6 +949,32 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         <div class="mo" data-i="2"><div class="inner"><div class="back" aria-hidden="true"><img src="img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Третият миг · Книгата</div><h3>Преходът</h3><p>От упражнението към книгата. Работите с 4–5 книги, някои по Ваш избор.</p></div></div></div>
         <div class="mo" data-i="3"><div class="inner"><div class="back" aria-hidden="true"><img src="img/nz/deck-back.webp" alt="" width="720" height="894" loading="lazy" decoding="async"><span class="cue">докоснете — обърнете</span></div><div class="front"><div class="tm">Четвъртият миг · Фокусът</div><h3>Присъствие</h3><p>Концентрация и един малък навик, който носите у дома.</p></div></div></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ v2 · ЦЕНИТЕ И КАПАРОТО · преди формата ═══ -->
+<div class="blk ceni" id="ceni">
+  <div class="wrap">
+    <div class="kicker" data-reveal>Цени · четири пакета</div>
+    <h2 data-reveal>Изберете <em>Вашия пакет</em></h2>
+    <p class="lead" data-reveal>Всяка цена е за един човек, едно място.</p>
+    <div class="tiers" data-reveal>
+      <a class="tier" href="../retreat-12-months/"><span><b>Ритрийт + 12 месеца</b><small>петте дни и клубните срещи цяла година</small></span><span class="eur">1597 €</span></a>
+      <div class="tier on"><span><b>Ритрийт</b><small>петте дни в Банско</small></span><span class="eur">1321 €</span></div>
+      <a class="tier" href="../course-in-person/"><span><b>Курс, присъствено</b><small>само курсът, в Банско</small></span><span class="eur">789 €</span></a>
+      <a class="tier" href="../online/"><span><b>Онлайн курс</b><small>само онлайн курсът</small></span><span class="eur">610 €</span></a>
+    </div>
+    <div class="pbox" data-reveal>
+      <div class="tag">Коледна отстъпка · родител и дете заедно</div>
+      <p><b>До 34%</b> при плащане наведнъж · <b>21%</b> на 3 вноски · <b>13%</b> при годишен абонамент. Точната сума Ви казваме лично.</p>
+    </div>
+    <div class="pbox" id="kaparo" data-reveal>
+      <div class="tag">Капаро · до 23 декември 2026</div>
+      <div class="amt">144<span class="cur"> €</span></div>
+      <p>Включва срещата „Индивидуално внимание“ за родител и дете. Димитър Караманчев потвърждава мястото след срещата и капарото. Курса можете да използвате до края на 2027 г.</p>
+      <div class="payrow"><a class="cta" href="#form">Кандидатствайте ✦</a><a class="cta ghost" data-deposit-offer href="https://metareading.com/product/metalpolagane30/?utm_source=maitapp&amp;utm_medium=page&amp;utm_campaign=christmas-2026&amp;utm_content=retreat-offer" rel="noopener">Платете капарото · 143,90 €</a></div>
+      <p><small>Плащането се отваря на metareading.com. Там сумата е 143,90 €, а капарото е записано като „Индивидуална консултация Метаполагане – 30 минути“.</small></p>
     </div>
   </div>
 </div>
@@ -1258,7 +1274,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <div class="blk tasting" id="deck">
   <div class="wrap">
     <div class="kicker" data-reveal>Играта на пътя</div>
-    <h2 data-reveal>Част от картите — <em>за да поискате всички</em></h2>
+    <h2 data-reveal>Картите, <em>които отключвате</em></h2>
     <p class="lead" data-reveal>Всяко стъпало от метода има карта. Четири са отключени тук. Останалите отключвате на курса, ден след ден.</p>
   </div>
   <div class="wrap">
@@ -1389,7 +1405,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   <div class="wrap">
     <div class="kicker" data-reveal>Еликсирът · кандидатстване</div>
     <h2 data-reveal>Вашата <em>стъпка</em></h2>
-    <p class="lead" data-reveal>Целта Ви няма да чака друг януари.</p>
+    <p class="lead" data-reveal>Пет дни за Вашата цел и за детето Ви.</p>
     <!-- v2.4 · петата дума 13.09: нула текст-стена · „попълнете формата“ веднъж · ≤3 реда · без звездичка · цените остават скрити (v2.3) · шевът чете data-нж-вариант -->
     <div class="price">
       <div class="why" data-reveal>

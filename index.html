@@ -50,7 +50,7 @@
   #path без текст-блок (3-думно заглавие) · #monster без inline CTA („тук е рано за Call to Action“) · Пътят: златната ОПАШКА от осмата
   звезда СЛИЗА до героинята в картата (cls 5 · котвата през uNodes[0..1] · телефон = сърцето ѝ в cover-fit картата · десктоп = долният ръб над картата) ·
   десктоп ≥720px: часовникът на деня остава в колоната си и не закрива картите (bleed-ът е за телефона) · циферблатът = МЕТАКОМПАС
-  (обод #E8C77E · 4 румба · 5 деления) + златна нишка от върха на стрелката до отворената карта (.dialword · пренасочва се при смяна) ·
+  (обод #ffd98a · 4 румба · 5 деления) + златна нишка от върха на стрелката до отворената карта (.dialword · пренасочва се при смяна) ·
   „Пълната програма“ на диета (≤3 реда · „попълнете формата“ веднъж · без звездичка · вариантите без цена остават) ·
   речник във видимия текст: продукция/трупа/кандидатстване (ключовете data-нж-вариант и картата ВАРИАНТ на шева НЕ са пипани · „курсисти“ остава).
   предишен ред: v2.3 · 00:54 · МО3-ризолвър (Opus 4.8) по ЧЕТВЪРТАТА дума на Митрандир (13.09) + шев на доер Б
@@ -88,7 +88,7 @@
 :root{
   --bg:#0d0a08; --bg2:#15100c; --bg3:#1d1611;
   --ink:#F0EBE0; --ink2:#d9d0bd; --mute:#a99e8a;
-  --gold:#E8C77E; --gold2:#c9a25a; --gold3:#8a6a2e;
+  --gold:#ffd98a; --gold2:#c9a25a; --gold3:#8a6a2e;
   --em:#6FB59A; --fire:#D4895E; --shadow:#5A4A6B; --pink:#E91E63;
   --parch:#efe4c9; --parch2:#e2d3b0; --parchink:#2a1f16;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
@@ -282,14 +282,14 @@ html:where(.js) .note{opacity:0;transform:translateY(16px) scale(.98)}
 .dialsvg .sec.on{fill:rgba(232,199,126,.34)}
 .dialsvg .sn{font-family:var(--serif);font-weight:700;font-size:16px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .4s}
 .dialsvg .on + .sn{fill:#fff}
-/* v2.4 · метакомпас (петата дума 13.09): обод #E8C77E · 4 румба · 5 деления · нишка от върха на стрелката до отворената карта (.dialword) */
-.dialsvg .rim{fill:none;stroke:#E8C77E;stroke-width:1.6;opacity:.85;filter:drop-shadow(0 0 4px rgba(232,199,126,.55))}
+/* v2.4 · метакомпас (петата дума 13.09): обод #ffd98a · 4 румба · 5 деления · нишка от върха на стрелката до отворената карта (.dialword) */
+.dialsvg .rim{fill:none;stroke:#ffd98a;stroke-width:1.6;opacity:.85;filter:drop-shadow(0 0 4px rgba(232,199,126,.55))}
 .dialsvg .rim2{fill:none;stroke:rgba(232,199,126,.32);stroke-width:.8;stroke-dasharray:2 4}
-.dialsvg .tick{stroke:#E8C77E;stroke-width:1.5;stroke-linecap:round;opacity:.85}
-.dialsvg .rhumb{fill:#E8C77E;opacity:.9}
+.dialsvg .tick{stroke:#ffd98a;stroke-width:1.5;stroke-linecap:round;opacity:.85}
+.dialsvg .rhumb{fill:#ffd98a;opacity:.9}
 .dialsvg .rhumb.n{fill:#fff5d6;filter:drop-shadow(0 0 5px rgba(232,199,126,.9))}
 .dialthread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
-.dialthread .ln{fill:none;stroke:#E8C77E;stroke-width:1.6;stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 6px rgba(232,199,126,.95))}
+.dialthread .ln{fill:none;stroke:#ffd98a;stroke-width:1.6;stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 6px rgba(232,199,126,.95))}
 .dialthread .ln2{fill:none;stroke:#fff5d6;stroke-width:.7;stroke-linecap:round;opacity:.85}
 .dialthread .tip{fill:#fff5d6;filter:drop-shadow(0 0 9px rgba(232,199,126,1))}
 .dialthread .knot{fill:#ffe1a0;filter:drop-shadow(0 0 9px rgba(232,199,126,1))}
@@ -602,7 +602,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 :root{--barh:56px}
 .scr{height:calc(100svh - var(--barh));min-height:560px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .stxt{flex:none;text-align:center;padding:8px 18px 6px}
-.stxt .kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#E8C77E)}
+.stxt .kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#ffd98a)}
 .stxt .say{font-family:var(--serif);font-size:1.12rem;line-height:1.25;color:#f4ecd8;max-width:26em;margin:4px auto 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .who{margin:4px 0 0;font-size:.78rem;opacity:.7}
 .ctl{flex:1;min-height:0;position:relative;width:100%;max-width:560px;margin:0 auto}
@@ -650,11 +650,17 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .wl-msg.err{color:#a8321e}
 .wl-msg.ok{color:#2a2018}
 @media(min-width:760px){.ctl{max-width:480px}.stxt .say{font-size:1.2rem}}
+/* v4 (21.12, his point 6 „mobile first, not mobile only“): from 1000 px a screen is text left, control wide on the right, not a phone column */
+@media(min-width:1000px){.scr{flex-direction:row;align-items:stretch}.stxt{flex:0 0 30%;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 2vw 0 5vw}.stxt .say{font-size:1.75rem;line-height:1.3;margin:10px 0 0;-webkit-line-clamp:6}.ctl{max-width:none;flex:1;margin:0}.who{position:absolute;left:5vw;bottom:28px}.mconf{position:absolute;left:5vw;bottom:32px;margin:0;align-items:flex-start;text-align:left}}
 
 .arc .clockwrap{position:static!important;padding:0!important;background:none!important;will-change:auto}
 .arc .clockwrap::after{display:none!important}
 .arc #fig-clock{margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important;transform:none!important}
 .arc .clabel{flex:none}
+</style>
+<style>.mconf{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;margin:-64px auto 0;padding:12px 16px;max-width:420px;background:rgba(0,0,0,.82);border:1px solid #ffd98a;border-radius:14px;text-align:center}
+.mconf[hidden]{display:none}.mconf .mc-q{font-size:.85rem;opacity:.8}.mconf b{font-family:var(--serif);font-size:1.25rem;color:#ffd98a}
+.mconf .cta{background:#ffd98a;color:#000;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;box-shadow:0 0 18px rgba(255,190,90,.5)}
 </style>
 </head>
 <body>
@@ -670,7 +676,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <section class="scr stepwrap" id="s1" data-n="1">
 <div class="stxt"><div class="kicker">Герой</div><p class="say" data-say="1">Не е нужно време, а внимание. 8 минути на ден.</p></div>
 <p class="who" id="who">Изберете своя герой ↓</p>
-<div class="ctl s-pick"><iframe data-src="/home-film/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
+<div class="ctl s-pick"><iframe data-src="/home-pick/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s2" data-n="2">
 <div class="stxt"><div class="kicker">Герой · Преди → Сега</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
@@ -683,6 +689,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <section class="scr stepwrap" id="s4" data-n="4">
 <div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
 <div class="ctl s-wheel"><iframe data-src="/i4/index.html" data-lift="/home/lift/wheel" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
+<div class="mconf" id="mconf" hidden><span class="mc-q">Това ли е Вашето чудовище?</span><b id="mconf-n"></b><button type="button" class="cta" id="mconf-y">Да, това е моето чудовище</button></div>
 </section>
 <section class="scr stepwrap" id="s5" data-n="5" data-default="C3">
 <div class="stxt"><div class="kicker">Чудовище · три лица</div><p class="say" data-say="5">Антиагентите: назовете сянката — така започва да намалява.</p></div>
@@ -773,7 +780,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s9" data-n="9">
 <div class="stxt"><div class="kicker">Предизвикателства · Времетрон</div><p class="say" data-say="9">Дневен Maitapp: 8 минути на ден.</p></div>
-<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" data-lift="/home/lift/atten" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
+<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s10" data-n="10" data-default="C4 C2">
 <div class="stxt"><div class="kicker">Изпитание</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
@@ -839,7 +846,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   var ГЪСТОТА = Math.min(window.devicePixelRatio || 1, ТЕЛЕФОН ? 2 : 1.75);
 
   /* палитрата на осемте сцени — дословно от хоума */
-  var ПАЛИТРА = ['#E8C77E', '#D4895E', '#4A7FA8', '#6FB59A', '#E89556', '#8B5E3C', '#E8C77E', '#7B5EA8'];
+  var ПАЛИТРА = ['#ffd98a', '#D4895E', '#4A7FA8', '#6FB59A', '#E89556', '#8B5E3C', '#ffd98a', '#7B5EA8'];
   var КОСТ = '#efe7d3', СЯНКА = '#5A4A6B';
 
   function постер(c) {
@@ -2117,6 +2124,16 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   }
   const monDrv=драйвер(3,()=>{ if(!наЕкран(monStage)) return null; const p=напредък(monStage,0.86,0.0); return p<0.40?0:(p<0.72?1:2) },setFace,0);
   $$('#faces button').forEach(b=>b.addEventListener('click',()=>{monDrv.тап(+b.dataset.f); видяно('#fig-monster')}));
+  /* v4 (21.12, his point 7): monster on the wheel → „Това е моето чудовище“ → screen 5 = its three problems. Names, traps, art and causes from the wheel donor (/i4/ DATA); Его keeps the faces above; the other six have no three problems in any source yet. */
+  const МОН=[{"n": "Его Илюзорков", "o": "Обсъждане", "art": "/img/i4/m-discussing.webp", "cr": "Микеланджело · Св. Антоний · 1487", "c": []}, {"n": "Бега Илюзоркова", "o": "Отлагане", "art": "/img/i4/m-procrastination.webp", "cr": "Фюсли · Кошмарът · 1781", "c": [{"kind": "външен", "text": "натрупване, крайни срокове"}, {"kind": "вътрешен", "text": "стрес и яд"}, {"kind": "философски", "text": "искам ли въобще да го правя"}]}, {"n": "Емо Илюзорков", "o": "Оплакване", "art": "/img/i4/m-complaining.webp", "cr": "Врубел · Седнал демон · 1890", "c": []}, {"n": "Нема Илюзоркова", "o": "Обясняване", "art": "/img/i4/m-explaining.webp", "cr": "Бош · Адът · ок. 1500", "c": []}, {"n": "Умчо Вълчев", "o": "Осъждане", "art": "/img/i4/m-condemning.webp", "cr": "Блейк · Червеният дракон · 1805", "c": []}, {"n": "Ума Лисева", "o": "Обмисляне", "art": "/img/i4/m-overthinking.webp", "cr": "Гоя · Сънят на разума · 1799", "c": []}, {"n": "Станка Ученеврозова", "o": "Оценяване", "art": "/img/i4/m-evaluating.webp", "cr": "Доре · Минос · 1861", "c": []}, {"n": "Барон Страхил Прегорялконен", "o": "Прегаряне", "art": "/img/i4/m-burnout.webp", "cr": "Гоя · Сатурн · 1823", "c": []}];
+  const KIND={'вътрешен':0,'външен':1,'философски':2}; const F0=F.map(f=>Object.assign({},f)); let askK=-1;
+  window.__homeMonAsk=k=>{ const m=МОН[k]; if(!m) return; askK=k; $('#mconf-n').textContent=m.n+' · '+m.o; $('#mconf').hidden=false; };
+  $('#mconf-y').addEventListener('click',()=>{ const m=МОН[askK]; if(!m) return; const mon=$('#monster');
+    mon.querySelector('h2').textContent=m.n; mon.querySelector('.sub').textContent='Капанът: '+m.o; $('#mcard h3').textContent=m.n; $('#mcard .sub').textContent='Капанът: '+m.o;
+    const im=$('#mcard .art img'); im.src=m.art; im.title=m.cr; im.alt='Картата „'+m.n+'“';
+    F.forEach((f,i)=>Object.assign(f,F0[i])); if(askK!==0){ F.forEach(f=>{f.q='„'+m.o+'“';f.t='Трите проблема на '+m.n+' предстоят.'}); m.c.forEach(c=>{const i=KIND[c.kind]; if(i!=null){F[i].q='„'+c.text+'“'; F[i].t=c.text.charAt(0).toUpperCase()+c.text.slice(1)+'.'}}); }
+    F.forEach(f=>{f.l=m.n+' · '+f.l});   // the name stays visible: screen 5 hides its title block
+    document.body.dataset.monster=askK; $('#mconf').hidden=true; setFace(0); const s=$('#s5'); scrollTo({top:s.getBoundingClientRect().top+scrollY-56,behavior:'smooth'}); });
   let monDown=0; monStage.addEventListener('pointerdown',()=>{monDown=performance.now()});
   monStage.addEventListener('click',e=>{
     if(performance.now()-monDown>320) return; const m=МФ(); const r=monStage.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
@@ -2540,8 +2557,10 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         f.contentWindow.addEventListener(t, function (e) { e.stopImmediatePropagation(); }, { capture: true, passive: true });
       });
       var c = d.getElementById('o8ctl'); if (c) c.dataset.hold = 'off';
+      d.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.o8s'); if (w && window.__homeMonAsk) window.__homeMonAsk(+w.dataset.k); }, true);   // v4: a wedge tap asks „Това ли е Вашето чудовище?“
     }
     if (f.dataset.storm) { var img = d.querySelector('img.storm'); if (img) img.src = f.dataset.storm; }   // Времетрон is the gauge
+    rules += ':root{--gold:#ffd98a!important}';   // v4 (21.12): one gold, his #ffd98a (MET-3456 Decision 18.12), also inside each control
     rules += f.dataset.css || '';
     if (rules) { css.textContent = rules; d.head.appendChild(css); }
     if (f.dataset.lift) {   // home v3 (20.12): Astra's visual layer over the unchanged donor, added into its own document

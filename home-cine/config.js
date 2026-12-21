@@ -1,4 +1,4 @@
-/* home v6 (MET-3456, 21.12) · his word 21.12 „No rembrand - almost all the paintings are not correct“ → his master out of every card; his word 21.12 „we are not using the new paintings in the artifacts like NewWoman - they should be used in the website“ → the six cards with no word take a New Woman card-game painting as a STAND-IN (asked). Table: metabrain/inbox/MET-3456/home-v6/README.md */
+/* home v6 (MET-3456, 21.12) · his word 21.12 „No rembrand - almost all the paintings are not correct“ → his master out of every card; his word 21.12 „we are not using the new paintings in the artifacts like NewWoman - they should be used in the website“ → the six cards with no word take a New Woman card-game painting as a STAND-IN (asked); his picks 21.12 „1C 2 C 3B 4A“ → mother, teen, man, reader are his. Table: metabrain/inbox/MET-3456/home-v6/README.md */
 /* home v5 (MET-3456, 21.12) · cinematic v1 (sandbox 7b9fd12) on screen 1 · ONLY the words of this file changed, every other file of /home-cine/ is a byte copy.
    Why: his word 14.12 (cinematic-v9/ROUNDS.md) „we still do not reveal the 8 agents … We communicate New Woman or communicate meta reading“ → no agent name and
    no agent class in any visible text; name = the role of the home (HOLA.roles), cls = its production, production = the next meeting (HOLA.clubs). Paintings, ids,
@@ -16,15 +16,15 @@ export default {
         hint: 'Докоснете картината, за да изберете героя си', picked: 'Вашият герой' },
   sets: [
     { id: 'set-1', accent: '#2E8B6F', heroes: [{ id: 'mother', name: 'Майка', cls: 'МетаРодител',
-      production: 'МетаТийн · вт 22.12', img: 'nw-d05-16.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · The Stages of Life · 1835' }] },
+      production: 'МетаТийн · вт 22.12', img: 'nw-nw-n17.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Woman before the Rising Sun · c. 1818' }] },
     { id: 'set-2', accent: '#D6537F', heroes: [{ id: 'woman', name: 'Жена', cls: 'Нова Жена',
       production: 'Нова Жена · пон 21.12', img: 'hero-lyubka-waterhouse-soul-of-the-rose.jpg', pos: '50% 36%', credit: 'John William Waterhouse · The Soul of the Rose · 1908' }] },
     { id: 'set-3', accent: '#2F6DB5', heroes: [{ id: 'director', name: 'Режисьор', cls: 'И4',
       production: 'FrAIday · пт 18.12', img: 'hero-doverka-leonardo-ermine.jpg', pos: '52% 40%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490' }] },
     { id: 'set-4', accent: '#C8502B', heroes: [{ id: 'teen', name: 'Тийн', cls: 'МетаТийн',
-      production: 'МетаТийн · вт 22.12', img: 'nw-d02-03.jpg', pos: '50% 40%', credit: 'Viktor Vasnetsov · Ivan Tsarevich on the Grey Wolf · 1889' }] },
+      production: 'МетаТийн · вт 22.12', img: 'nw-d01-16.jpg', pos: '50% 40%', credit: 'John Everett Millais · The Boyhood of Raleigh · 1870' }] },
     { id: 'set-5', accent: '#B8962E', heroes: [{ id: 'man', name: 'Мъж', cls: 'МеттаМъж',
-      production: 'FrAIday · пт 18.12', img: 'nw-d06-14.jpg', pos: '50% 40%', credit: 'Viktor Vasnetsov · A Knight at the Crossroads · 1882' }] },
+      production: 'FrAIday · пт 18.12', img: 'nw-nw-n08.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818' }] },
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
       production: 'Метачетене · вт 29.12', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',

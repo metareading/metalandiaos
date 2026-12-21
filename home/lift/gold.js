@@ -1,15 +1,25 @@
 /* home v6 · one gold (MET-1568 · MET-3456 · 21.12.2026 · zero push)
    His word 21.12: „the yellow is actually different from the one we use and should be … fixed from us“.
    The host adds this file into each control's own document (not screen 1). The donor stays byte-identical:
-   at run time the old gold #E8C77E / rgb(232,199,126) becomes ours, #ffd98a / rgb(255,217,138), in
+   at run time the gold family (v2 below) becomes the cream of the original attentiometer, in
    <style> text, stylesheet rules, inline styles, SVG paint attributes and canvas paint. */
 (function () {
   if (window.__oneGold) return; window.__oneGold = 1;
-  var RE = /#e8c77e\b|(rgba?\(\s*)232(\s*,\s*)199(\s*,\s*)126\b/gi;
+  /* v2 (21.12, his word „the original is more light than gold - check the original attentiometer“ and
+     „The covers of the two controls are very different. The second one is too [gold]“): the whole gold family
+     inside a control becomes the cream family of the original attentiometer (grains rgb 249,242,201). */
+  var MAP = { 'e8c77e': 'e5d19b', 'ffd98a': 'f9f2c9', 'ffbe5a': 'e1d2ab', 'ffb429': 'e5d19b', 'e2a458': 'd7c08b',
+    'f6d79a': 'f4ead0', 'ffe1a0': 'faf0d0', 'ffe9b8': 'fbf3d9', 'cc9848': 'c7b486', 'c9a25a': 'bfaa77', 'ca9944': 'c7b486',
+    'bb8a44': 'b9a875', 'ba8439': 'b9a875', 'a9722c': 'ad996b', '946332': '968560', '8a6a2e': '837355', '7a5b2b': '837355', '593c19': '544936' };
+  function rgb(h) { return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  var RGB = {}; Object.keys(MAP).forEach(function (k) { RGB[rgb(k).join(',')] = rgb(MAP[k]); });
+  var RE = new RegExp('#(' + Object.keys(MAP).join('|') + ')\\b|(rgba?\\(\\s*)(\\d+)(\\s*,\\s*)(\\d+)(\\s*,\\s*)(\\d+)\\b', 'gi');
   function fix(s) {
-    if (!s || typeof s !== 'string' || s.search(RE) < 0) { RE.lastIndex = 0; return s; }
-    RE.lastIndex = 0;
-    return s.replace(RE, function (m, a, b, c) { return a ? a + '255' + b + '217' + c + '138' : '#ffd98a'; });
+    if (!s || typeof s !== 'string') return s;
+    return s.replace(RE, function (m, hex, a, r, b, g, c, bl) {
+      if (hex) return '#' + MAP[hex.toLowerCase()];
+      var t = RGB[r + ',' + g + ',' + bl]; return t ? a + t[0] + b + t[1] + c + t[2] : m;
+    });
   }
   var n = 0;
   // 1 · canvas: every later stroke, fill, shadow and gradient stop
@@ -46,7 +56,7 @@
   new MutationObserver(function (ms) {
     ms.forEach(function (m) {
       if (m.type === 'attributes') el(m.target);
-      else [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) { if (x.tagName === 'STYLE' || x.tagName === 'LINK') setTimeout(sheets, 0); all(x); } });
+      else [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) { if (x.tagName === 'STYLE' || x.tagName === 'LINK') { setTimeout(sheets, 0); x.addEventListener('load', sheets); } all(x); } });
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ATTR });
   window.addEventListener('load', sheets);

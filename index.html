@@ -2655,7 +2655,20 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
         f.contentWindow.addEventListener(t, function (e) { e.stopImmediatePropagation(); }, { capture: true, passive: true });
       });
       var c = d.getElementById('o8ctl'); if (c) c.dataset.hold = 'off';
-      d.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.o8s'); if (w && window.__homeMonAsk) window.__homeMonAsk(+w.dataset.k); }, true);   // v4: a wedge tap asks „Това ли е Вашето чудовище?“
+      d.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.o8s'); if (w && window.__homeMonAsk) window.__homeMonAsk(+w.dataset.k); }, true);
+      (function (w) {   // v7 (21.12): the wheel's monsters arrive as the PAGE scrolls (the frame itself never scrolls in one plane), and a tapped monster arrives at once (his word 05.12 „It's not clickable“)
+        var bump = 0;
+        try { Object.defineProperty(w, 'scrollY', { configurable: true, get: function () { return window.scrollY + bump; } }); } catch (x) {}
+        addEventListener('scroll', function () { try { w.dispatchEvent(new Event('scroll')); } catch (x) {} }, { passive: true });
+        d.addEventListener('pointerdown', function (e) {
+          var g = e.target.closest && e.target.closest('.o8s'); if (!g) return;
+          for (var i = 0; i < 8 && !/\bhot\b|\bcur\b|\bmet\b/.test(g.getAttribute('class') || ''); i++) { bump += 150; w.dispatchEvent(new Event('scroll')); }
+        }, true);
+        d.addEventListener('click', function (e) {
+          var g = e.target.closest && e.target.closest('.o8s'); if (!g) return;
+          for (var i = 0; i < 8 && !/\bhot\b|\bcur\b|\bmet\b/.test(g.getAttribute('class') || ''); i++) { bump += 150; w.dispatchEvent(new Event('scroll')); }
+        }, true);
+      })(f.contentWindow);   // v4: a wedge tap asks „Това ли е Вашето чудовище?“
     }
     if (f.dataset.storm) { var img = d.querySelector('img.storm'); if (img) img.src = f.dataset.storm; }   // Времетрон is the gauge
     rules += ':root{--gold:#E8C77E!important}';   // v7 (21.12): one gold = nzh-ep6-journey palette, his word „this is the yellow color we want consistent everywhere“

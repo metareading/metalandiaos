@@ -236,9 +236,9 @@
 }
 
 /* The host keeps owning its canvas, poster and playback state. */
-#fig-hero.cup-avatar canvas[data-фигура="hero"],
-#fig-hero.cup-avatar .poster {display:none}
-#fig-hero.cup-avatar .cup-light {display:block}
+#fig-hero.cup-poster canvas[data-фигура="hero"],
+#fig-hero.cup-poster .poster {display:none}
+#fig-hero.cup-poster .cup-light {display:block}
 .cup-avatar .cup-slot {text-align:center}
 .cup-avatar .cup-strip .cup-slot:nth-child(3), .cup-avatar .cup-scenes {
   width:min(26vw,96px);
@@ -247,3 +247,4 @@
 @media (max-height:480px) {
   .cup-avatar .cup-slot {padding:0}
 }
+#fig-hero.cup-wait canvas[data-фигура="hero"] {visibility:hidden}

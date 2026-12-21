@@ -89,7 +89,7 @@
   --bg:#0d0a08; --bg2:#15100c; --bg3:#1d1611;
   --ink:#F0EBE0; --ink2:#d9d0bd; --mute:#a99e8a;
   --gold:#E8C77E; --gold2:#c9a25a; --gold3:#8a6a2e;
-  --em:#6FB59A; --fire:#D4895E; --shadow:#5A4A6B; --pink:#E91E63;
+  --em:#c9a25a; --fire:#e2a458; --shadow:#3a2c1c; --pink:#ffe1a0;   /* v7 (21.12) one colour family */
   --parch:#efe4c9; --parch2:#e2d3b0; --parchink:#2a1f16;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -690,6 +690,8 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
    a screen with a control grows with it; the control has no box, no inner scroll, nothing cut (home/lift/flat.js sizes it) */
 .scr:has(>.ctl>iframe:not([data-src^="/home-cine/"])){height:auto;min-height:calc(100svh - var(--barh));overflow:visible}
 .ctl:has(>iframe:not([data-src^="/home-cine/"])){flex:none;min-height:0}
+.ctl>iframe:not([data-src^="/home-cine/"]):not([data-ready]){opacity:0}
+.ctl>iframe{transition:opacity .45s ease}
 .ctl>iframe:not([data-src^="/home-cine/"]){position:relative;inset:auto;display:block;width:100%;height:calc(100svh - var(--barh) - 70px);border:0;outline:0;background:transparent;overflow:hidden}
 @media(min-width:1000px){.ctl:has(>iframe:not([data-src^="/home-cine/"])){flex:1 1 0;min-width:0}.scr:has(>.ctl>iframe){align-items:flex-start}.scr:has(>.ctl>iframe)>.stxt{position:sticky;top:calc(var(--barh) + 6vh);align-self:flex-start;min-height:calc(100svh - var(--barh) - 12vh)}}
 </style>
@@ -719,7 +721,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s3" data-n="3">
 <div class="stxt"><div class="kicker">Мисия</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
-<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" data-lift="/home/lift/mettamer" title="Метамер" data-css="#mettamap&gt;figcaption{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
+<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" data-lift="/home/lift/mettamer" title="Метамер" data-css="#bar,#cards,#stakes{display:none!important}#mettamap&gt;figcaption{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s4" data-n="4">
 <div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
@@ -816,7 +818,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s9" data-n="9">
 <div class="stxt"><div class="kicker">Предизвикателства · Времетрон</div><p class="say" data-say="9">Дневен Maitapp: 8 минути на ден.</p></div>
-<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
+<div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#bar,#cards,#stakes{display:none!important}#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s10" data-n="10" data-default="C4 C2">
 <div class="stxt"><div class="kicker">Изпитание</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
@@ -882,8 +884,9 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   var ГЪСТОТА = Math.min(window.devicePixelRatio || 1, ТЕЛЕФОН ? 2 : 1.75);
 
   /* палитрата на осемте сцени — дословно от хоума */
-  var ПАЛИТРА = ['#E8C77E', '#D4895E', '#4A7FA8', '#6FB59A', '#E89556', '#8B5E3C', '#E8C77E', '#7B5EA8'];
-  var КОСТ = '#efe7d3', СЯНКА = '#5A4A6B';
+  /* v7 (21.12): one colour family on every figure — the nzh-ep6-journey palette, his word „this is the yellow color we want consistent everywhere“ (was coral, blue, green, violet) */
+  var ПАЛИТРА = ['#E8C77E', '#e2a458', '#c9a25a', '#fff5d6', '#ffe1a0', '#8a6a2e', '#E8C77E', '#c9a25a'];
+  var КОСТ = '#fff5d6', СЯНКА = '#3a2c1c';
 
   function постер(c) {
     var p = c.parentNode.querySelector('.poster');
@@ -2657,7 +2660,8 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     rules += f.dataset.css || '';
     if (!/^\/home-cine\//.test(f.dataset.src)) { var gs = d.createElement('script'); gs.src = '/home/lift/gold.js'; d.head.appendChild(gs); }   // home v6 (21.12): the old Astra gold inside each donor becomes #E8C77E at run time; donor bytes unchanged (MET-1568)
     if (rules) { css.textContent = rules; d.head.appendChild(css); }
-    if (!/^\/home-cine\//.test(f.dataset.src)) { var fs = d.createElement('script'); fs.src = '/home/lift/flat.js'; d.head.appendChild(fs); }   // v7 (21.12): one plane, no box, nothing cut (his word „remove the frames“)
+    if (!/^\/home-cine\//.test(f.dataset.src)) { var fs = d.createElement('script'); fs.src = '/home/lift/flat.js'; d.head.appendChild(fs); }
+    setTimeout(function () { f.dataset.ready = 1; }, 120);   // v7: shown only once styled (no flash of the donor page)   // v7 (21.12): one plane, no box, nothing cut (his word „remove the frames“)
     if (f.dataset.lift) {   // home v3 (20.12): Astra's visual layer over the unchanged donor, added into its own document
       var lc = d.createElement('link'); lc.rel = 'stylesheet'; lc.href = f.dataset.lift + '.css'; d.head.appendChild(lc);
       var ls = d.createElement('script'); ls.src = f.dataset.lift + '.js'; d.head.appendChild(ls);

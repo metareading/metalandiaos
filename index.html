@@ -615,6 +615,30 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .mons>.blk{height:100%;display:flex;flex-direction:column}
 .mons #fig-monster{flex:1;height:auto;min-height:0}
 .mons .blk>.wrap:last-child{flex:none}
+/* v7 (21.12) wheel v2: like the cinematic control — the picked monster, its name and its 3 problems on one screen; each problem is a closed card,
+   a tap opens it (+1 card, +3 gold), a second tap shows more (+1 light). His word: „when I click, I open the 3 problems … people like clicking and collecting cards and points“ */
+.monhead{text-align:center;margin:2px 0 8px}
+.monhead span{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2,#c9a25a)}
+.monhead b{display:block;font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.15;color:var(--gold)}
+.monhead i{display:block;font-family:var(--serif);font-size:.98rem;color:var(--light,#fff5d6);opacity:.8}
+.faces{perspective:700px}
+.faces button{transition:background .3s,color .3s,box-shadow .3s;transform-style:preserve-3d;position:relative;min-height:58px}
+.faces button.shut{background:radial-gradient(120% 90% at 50% 0%,rgba(232,199,126,.16),rgba(13,10,8,.9));color:var(--gold);border-color:rgba(232,199,126,.55);box-shadow:0 0 14px rgba(232,199,126,.18)}
+.faces button.shut::after{content:'✦ отворете';display:block;margin-top:4px;font-size:.62rem;letter-spacing:.12em;opacity:.75;text-transform:none}
+.faces.dealt button{animation:mdeal .7s cubic-bezier(.2,.8,.2,1) both}
+.faces.dealt button:nth-child(2){animation-delay:.18s}.faces.dealt button:nth-child(3){animation-delay:.36s}
+@keyframes mdeal{from{transform:translateY(28px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+.faces button.flip{animation:mflip .55s ease}
+@keyframes mflip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.mons .face.deep .ft{display:block!important;margin-top:8px}
+.faces:has(button.on.shut)+.face .fq{filter:blur(6px);opacity:.45;transition:filter .4s,opacity .4s}
+.faces:has(button.on.shut)+.face .more{display:none}
+.mons .face .more{display:block;margin-top:6px;font-size:.66rem;letter-spacing:.12em;color:var(--gold2,#c9a25a)}
+.mons .face.deep .more{display:none}
+.monscore{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:.78rem;color:var(--light,#fff5d6)}
+.monscore b{color:var(--gold);font-family:var(--serif);font-size:1rem}
+.monscore .pop{animation:mpop .8s ease}
+@keyframes mpop{0%{transform:scale(1)}35%{transform:scale(1.5);text-shadow:0 0 12px #E8C77E}100%{transform:scale(1)}}
 .arc>.blk{height:100%;display:flex;flex-direction:column}
 .arc .blk>.wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}
 .arc .daygrid{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;margin:0}
@@ -2139,7 +2163,35 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     const im=$('#mcard .art img'); im.src=m.art; im.title=m.cr; im.alt='Картата „'+m.n+'“';
     F.forEach((f,i)=>Object.assign(f,F0[i])); if(askK!==0){ F.forEach(f=>{f.q='„'+m.o+'“';f.t='Трите проблема на '+m.n+' предстоят.'}); m.c.forEach(c=>{const i=KIND[c.kind]; if(i!=null){F[i].q='„'+c.text+'“'; F[i].t=c.text.charAt(0).toUpperCase()+c.text.slice(1)+'.'}}); }
     F.forEach(f=>{f.l=m.n+' · '+f.l});   // the name stays visible: screen 5 hides its title block
+    if(window.__homeMonDeal) window.__homeMonDeal(askK, m.n, 'Капанът: '+m.o);
     document.body.dataset.monster=askK; $('#mconf').hidden=true; window.__homeNext ? window.__homeNext('s5',()=>setFace(0)) : (setFace(0), scrollTo({top:$('#s5').getBoundingClientRect().top+scrollY-56,behavior:'smooth'})); });
+  /* v7 (21.12) wheel v2 · the 3 problems are cards: closed until tapped, more on a second tap; cards and points are kept on this device */
+  (function(){
+    const faces=$('#faces'), face=$('#face'), B=$$('#faces button');
+    const head=document.createElement('div'); head.className='monhead'; head.id='monhead';
+    head.innerHTML='<span>Вашето чудовище · три проблема</span><b id="mh-n">Его Илюзорков</b><i id="mh-o">Страхът на Ума за Оцеляването</i>';
+    faces.parentNode.insertBefore(head, faces);
+    const more=document.createElement('span'); more.className='more'; more.textContent='✦ докоснете пак — още'; face.appendChild(more);
+    const sc=document.createElement('div'); sc.className='monscore'; sc.id='monscore'; face.parentNode.insertBefore(sc, face.nextSibling);
+    const KEY='maitapp.home.points'; let pts; try{pts=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){pts={}}
+    pts={light:pts.light||0,gold:pts.gold||0,cards:pts.cards||{}};
+    let mon='0', open=new Set(), deep=new Set();
+    const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pts))}catch(e){}};
+    function score(pop){
+      const n=open.size;
+      sc.innerHTML='<span>Открити: <b data-k="o">'+n+'</b>/3</span><span>✦ <b data-k="l">'+pts.light+'</b> светлина</span><span>◆ <b data-k="g">'+pts.gold+'</b> злато</span><span>карти <b data-k="c">'+Object.keys(pts.cards).length+'</b></span>';
+      (pop||[]).forEach(k=>{const e=sc.querySelector('[data-k="'+k+'"]'); if(e) e.classList.add('pop');});
+    }
+    function deal(){ B.forEach((b,i)=>b.classList.toggle('shut',!open.has(i))); faces.classList.remove('dealt'); void faces.offsetWidth; faces.classList.add('dealt'); score(); }
+    window.__homeMonDeal=function(k,name,trap){ mon=String(k); open=new Set(); deep=new Set(); $('#mh-n').textContent=name; $('#mh-o').textContent=trap; face.classList.remove('deep'); deal(); };
+    B.forEach((b,i)=>b.addEventListener('click',()=>{
+      if(!open.has(i)){ open.add(i); b.classList.remove('shut'); b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); face.classList.remove('deep');
+        const id=mon+':'+i; const fresh=!pts.cards[id]; if(fresh){ pts.cards[id]=1; pts.gold+=3; save(); } score(fresh?['o','g','c']:['o']); return; }
+      if(b.classList.contains('on')&&!deep.has(i)){ deep.add(i); face.classList.add('deep'); pts.light+=1; save(); score(['l']); return; }
+      face.classList.toggle('deep', deep.has(i));
+    }));
+    deal();
+  })();
   let monDown=0; monStage.addEventListener('pointerdown',()=>{monDown=performance.now()});
   monStage.addEventListener('click',e=>{
     if(performance.now()-monDown>320) return; const m=МФ(); const r=monStage.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;

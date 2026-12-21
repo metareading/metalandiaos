@@ -676,7 +676,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <section class="scr stepwrap" id="s1" data-n="1">
 <div class="stxt"><div class="kicker">Герой</div><p class="say" data-say="1">Не е нужно време, а внимание. 8 минути на ден.</p></div>
 <p class="who" id="who">Изберете своя герой ↓</p>
-<div class="ctl s-pick"><iframe data-src="/home-pick/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
+<div class="ctl s-pick"><iframe data-src="/home-cine/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s2" data-n="2">
 <div class="stxt"><div class="kicker">Герой · Преди → Сега</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
@@ -2528,13 +2528,13 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     var d = e.data || {}; if (d.type === 'ep5-role' && H.roles[d.hero]) say(d.hero);
   });
 
-  /* scroll turns the carousel (his word 13.12: movement must be seen while he scrolls; donor idea: i4/index.html ~4895-4945) */
+  /* v5: the card count is read from the control (cinematic v1 has 8) · scroll turns the carousel (his word 13.12: movement must be seen while he scrolls; donor idea: i4/index.html ~4895-4945) */
   var last = 0;
   addEventListener('scroll', function () {
     if (role || !pick) return;
     var r = pick.getBoundingClientRect(), now = Date.now();
     if (r.bottom < 120 || r.top > innerHeight || now - last < 650) return;
-    try { var P = pick.contentWindow.__proto; if (P) { last = now; P.focus((P.state().idx + 1) % ((P.frames && P.frames().length) || 4)); } } catch (x) {}
+    try { var P = pick.contentWindow.__proto; if (P) { last = now; P.focus((P.state().idx + 1) % ((P.frames && P.frames().length) || pick.contentDocument.querySelectorAll('#pick [data-set]').length || 4)); } } catch (x) {}
   }, { passive: true });
 
   function onLoad(f) {

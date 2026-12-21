@@ -1,4 +1,4 @@
-/* home v6 (MET-3456, 21.12) · his word 21.12 „No rembrand - almost all the paintings are not correct“ → his master out of every card; his word 21.12 „we are not using the new paintings in the artifacts like NewWoman - they should be used in the website“ → the six cards with no word take a New Woman card-game painting as a STAND-IN (asked); his picks 21.12 „1C 2 C 3B 4A“ → mother, teen, man, reader are his. Table: metabrain/inbox/MET-3456/home-v6/README.md */
+/* home v6 (MET-3456, 21.12) · his word 21.12 „No rembrand - almost all the paintings are not correct“ → his master out of every card; his word 21.12 „we are not using the new paintings in the artifacts like NewWoman - they should be used in the website“ → the six cards with no word take a New Woman card-game painting as a STAND-IN (asked); his picks 21.12 „1C 2 C 3B 4A“ → mother, teen, man, reader are his; „the old for 5 and 6“ → storyteller Dürer, writer Vermeer Art of Painting (v5). Table: metabrain/inbox/MET-3456/home-v6/README.md */
 /* home v5 (MET-3456, 21.12) · cinematic v1 (sandbox 7b9fd12) on screen 1 · ONLY the words of this file changed, every other file of /home-cine/ is a byte copy.
    Why: his word 14.12 (cinematic-v9/ROUNDS.md) „we still do not reveal the 8 agents … We communicate New Woman or communicate meta reading“ → no agent name and
    no agent class in any visible text; name = the role of the home (HOLA.roles), cls = its production, production = the next meeting (HOLA.clubs). Paintings, ids,
@@ -28,8 +28,8 @@ export default {
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
       production: 'Метачетене · вт 29.12', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',
-      production: 'Метаписане · пон 21.12', img: 'nw-d10-11.jpg', pos: '50% 40%', credit: 'Thomas Cole · The Voyage of Life: Manhood · 1842' }] },
+      production: 'Метаписане · пон 21.12', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
     { id: 'set-8', accent: '#8E44AD', heroes: [{ id: 'writer', name: 'Писател', cls: 'Метаписане',
-      production: 'Метаписане · пон 21.12', img: 'nw-d07-12.jpg', pos: '50% 40%', credit: 'John William Waterhouse · The Crystal Ball · 1902' }] },
+      production: 'Метаписане · пон 21.12', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
   ],
 };

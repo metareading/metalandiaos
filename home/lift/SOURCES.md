@@ -14,3 +14,7 @@ Screen 1: /home-film/ = byte copy of ~/astra-work/cinematic-v10 (Astra's upgrade
 His word 21.12: „the yellow is actually different from the one we use and should be … fixed from us“.
 `gold.js` (md5 eba0b6831724b8ea183b7dc98080cb03) is added by the host into every control frame except screen 1 (/home-cine/, owned by MET-3456 paintings). At run time it turns the old gold (hex E8C77E, rgb 232,199,126) into #ffd98a / rgb 255,217,138 in style text, sheet rules, inline styles, SVG paint and canvas paint. Donors stay byte-identical (md5s above unchanged). Host: 93 × rgb(a) 232,199,126 → 255,217,138.
 Proof: `window.__oneGoldLeft()` in each frame = 0 at 390 and 1280 (sandbox metabrain/inbox/MET-1568/one-gold/shots/gold-left.json).
+
+## Astra lift v2 · hero cup (screen 2) and Метамер (screen 3) · 21.12.2026 · MET-1568
+His word 21.12: „the original is more light than gold - check the original attentiometer … do 2 more iterations … in direction 3D, animation and how the user see the detailed info/start clicking and playing collecting cards and points“ · „Yes, put it in“.
+GPT-6.3-Astra xhigh, 2 rounds, ~/astra-work/home-lift-v2/. Grains cream like the original attentiometer (rgb 249,242,201). cup.css f0c268359e16cdd5f5f34816534f75ef · cup.js 24e85fd50993d9fa4787dc794824a4c5 · mettamer.css 85ee2b4a5c6f221e2e7af2f0f9fdafd9 · mettamer.js 6023b49dd62f337be6b3b00d6ad0d0e0 (v1 Метамер lift replaced; v1 in git 51a264c). Donors unchanged: new-woman/index.html 7169c3c4…, home/mettamer.html 879d6fcd….

@@ -1,0 +1,236 @@
+/* Release the donor's empty column and its pre-embed bleed offset. */
+#hero, #hero > .grid, #hero .grid > .wrap {
+  display:block !important;
+  padding:0 !important;
+  margin:0 !important;
+  max-width:none !important;
+  width:100% !important;
+  background:var(--bg,#0d0a08);
+}
+#hero #fig-hero {
+  --light:#f9f2c9;
+  --line:#dfc98b66;
+  width:100% !important;
+  height:96svh !important;
+  min-height:0;
+  margin:0 !important;
+  isolation:isolate;
+  color:var(--light);
+}
+#fig-hero .glow {
+  background:
+    radial-gradient(ellipse 42% 52% at 50% 45%,#f9f2c917,transparent 96%),
+    radial-gradient(ellipse 66% 38% at 50% 38%,#b7c8fa0b,transparent);
+}
+#fig-hero .glow::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:var(--cup-foot);
+  width:calc(2.56 * var(--cup-unit));
+  height:calc(.87 * var(--cup-unit));
+  transform:translate(-50%,-50%) rotate(-4deg);
+  background:radial-gradient(ellipse,#000e 13%,#0a0808c9 33%,#f9f2c921 48%,#ddceaa0a 59%,transparent 71%);
+}
+#fig-hero canvas[data-фигура="hero"] {
+  filter:grayscale(1) contrast(.3) brightness(1.2) sepia(.744) hue-rotate(28deg)
+         brightness(1.087) drop-shadow(0 0 3px #f9f2c952);
+  mix-blend-mode:screen;
+  transform:var(--cup-fit);
+}
+#fig-hero .poster {
+  object-fit:contain;
+  top:var(--cup-top);
+  height:var(--cup-room);
+}
+#fig-hero .cup-light {
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+#fig-hero.cup-awake canvas[data-фигура] {animation:cup-dawn .93s ease-out}
+@keyframes cup-dawn {
+  from {opacity:.04}
+  35% {opacity:.35}
+  to {opacity:1}
+}
+#fig-hero #hero-toggle {
+  top:14px;
+  right:50%;
+  transform:translateX(50%);
+  gap:0;
+  padding:3px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#100e0cd9;
+}
+#hero-toggle button[data-s] {
+  min-height:36px;
+  min-width:90px;
+  border:none;
+  background:none;
+  color:var(--light);
+}
+#hero-toggle button[data-s].on {
+  background:linear-gradient(150deg,#fffdee,#f7edc1 48%,#dbc58e);
+  color:#281e14;
+  box-shadow:inset 0 1px #fff,0 0 16px #f9f2c933;
+}
+#fig-hero .tap {
+  bottom:clamp(14px,3svh,34px);
+  background:#14120fdb;
+  padding:9px 16px;
+  border-color:var(--line);
+  color:var(--light);
+  letter-spacing:min(.16em,.38vw);
+}
+#fig-hero:not(.cup-played) .tap {display:flex; opacity:1}
+#fig-hero.cup-played .tap, #fig-hero .tap i::before, #fig-hero .tap i::after {display:none}
+#fig-hero .tap i {
+  width:8px;
+  height:8px;
+  background:var(--light);
+  box-shadow:0 0 9px var(--light);
+}
+#fig-hero button:focus-visible {outline:2px solid #fff9db; outline-offset:2px}
+
+.cup-tray {
+  position:absolute;
+  z-index:5;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(352px,96%);
+  pointer-events:none;
+  cursor:default;
+}
+.cup-strip, .cup-card {
+  display:flex;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(115deg,#26221bf5,#110f0dfc 70%);
+  box-shadow:inset 0 1px #fff8cc12,0 8px 26px #0006;
+  color:var(--light);
+}
+.cup-strip {
+  justify-content:space-between;
+  padding:6px min(2.2vw,10px);
+}
+.cup-tray svg {
+  height:44px;
+  width:44px;
+  flex:none;
+  padding:5px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.4;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  border:1px solid var(--line);
+  border-radius:50%;
+}
+.cup-slot {
+  display:grid;
+  place-items:center;
+  height:78px;
+  width:min(18.5vw,68px);
+  border-radius:9px;
+  border:1px dashed #dcca9566;
+  color:#dfd6ae9c;
+  background:#09080770;
+  padding:5px 0;
+  font:600 16px/1 var(--serif);
+}
+.cup-slot, .cup-card {pointer-events:auto}
+.cup-slot.cup-earned {
+  border:1px solid #e8d59cba;
+  background:linear-gradient(145deg,#635139,#201b18 60%,#382b1e);
+  color:#fff9d6;
+  box-shadow:inset 0 0 0 2px #1e1914,inset 0 0 0 3px #ece0a835,0 0 16px #fff4bc25;
+}
+/* Three small landscapes under the donor's symbols. */
+.cup-earned svg, .cup-card svg {
+  color:#fffce5;
+  border-color:#ffefb9 #c6ac74 #b39661 #f2df9e;
+  background:
+    radial-gradient(circle at 22% 26%,#fff5cd 1%,transparent 3%),
+    radial-gradient(circle at 81% 37%,#fff5cd 1%,transparent 2.5%),
+    radial-gradient(85% 40% at 81% 110%,#100f16 85%,transparent 90%),
+    radial-gradient(110% 50% at -15% 102%,#221e24 77%,transparent 80%),
+    radial-gradient(ellipse at 29% 92%,#fff5b9,transparent 58%),
+    linear-gradient(var(--sky,#302741),#ac724f 76%,#3e2d27);
+  box-shadow:inset 0 1px 5px #090713b3,0 0 0 2px #18141c,0 0 0 3px #dec89577,0 0 12px #fff0ba44;
+}
+.cup-tray path {filter:drop-shadow(0 1px 2px #130e0c)}
+.cup-slot:hover, .cup-slot[aria-expanded=true] {border-color:var(--light); color:#fff}
+.cup-slot.cup-fly {
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  box-shadow:0 0 22px #f9f2c960;
+}
+.cup-points {
+  font:11px/1.85 var(--sans);
+  white-space:nowrap;
+  position:relative;
+}
+.cup-points span {display:block}
+.cup-points span + span {color:#ebcc8e}
+.cup-points b {color:inherit}
+.cup-points i {
+  position:absolute;
+  top:0;
+  right:-5px;
+  min-width:calc(100% + 10px);
+  padding:4px 8px;
+  white-space:pre;
+  background:#1c1914;
+  border-radius:10px;
+  box-shadow:0 0 20px #f9f2c947;
+  color:var(--light);
+  font:600 12px/1.5 var(--sans);
+  animation:cup-award 1.1s both;
+}
+@keyframes cup-award {
+  from {opacity:0; transform:translateY(7px)}
+  15%,78% {opacity:1; transform:translateY(-2px)}
+  to {opacity:0; transform:translateY(-11px)}
+}
+.cup-card {
+  position:absolute;
+  bottom:calc(100% + 8px);
+  width:100%;
+  max-height:56svh;
+  overflow-y:auto;
+  text-align:left;
+  gap:14px;
+  padding:12px 14px;
+  border-color:#efdfa8ad;
+  background:radial-gradient(circle at 8% 30%,#423829,transparent 35%),linear-gradient(125deg,#221e19,#12100e);
+  font:14px/1.4 var(--sans);
+  animation:cup-read .36s ease-out;
+}
+.cup-card strong {display:block; font:600 21px/1.15 var(--serif); color:var(--light); margin-bottom:3px}
+.cup-card span {color:#f7f2e7}
+.cup-card small {display:block; margin-top:7px; font-size:14px}
+.cup-card::after {content:"+"; margin-left:auto; font-size:20px; font-weight:300}
+.cup-card[aria-expanded=true]::after {content:"×"}
+@keyframes cup-read {
+  from {opacity:0; transform:perspective(500px) translateY(14px) rotateX(28deg) scale(.91)}
+}
+@media (min-width:720px) {
+  #fig-hero #hero-toggle {top:64px}
+  .cup-tray {left:calc(50% + 5px); transform:none; width:min(48%,352px)}
+  .cup-card {right:calc(100% + 10px); bottom:0; min-height:100%}
+}
+@media (max-height:480px) {
+  #fig-hero #hero-toggle {top:3px}
+  .cup-slot {height:60px; padding:2px 0}
+  .cup-slot svg {width:34px; height:34px}
+  .cup-card {padding:8px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #fig-hero .cup-light {display:none}
+  #fig-hero .cup-fly {display:none}
+  #fig-hero .cup-tray *, #fig-hero #hero-toggle button {animation:none !important; transition:none}
+}

@@ -680,7 +680,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s2" data-n="2">
 <div class="stxt"><div class="kicker">Герой · Преди → Сега</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
-<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Героят: преди и сега" data-show="#fig-hero"></iframe></div>
+<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" data-lift="/home/lift/cup" title="Героят: преди и сега" data-show="#fig-hero"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s3" data-n="3">
 <div class="stxt"><div class="kicker">Мисия</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
@@ -2576,6 +2576,9 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     }
     if (f.dataset.brand) hooks.push(function () {   // no „Нова Жена“ in the game for the other heroes
       var b = d.querySelector('.brand'); if (b) b.innerHTML = role === 'woman' ? 'Нова <span>Жена</span>' : 'ma<span>itapp</span>';
+    });
+    if (f.dataset.lift === '/home/lift/cup') hooks.push(function () {   // MET-1568 (21.12): the hero figure shows the picked production's Eidolon avatar
+      f.contentWindow.__heroRole = role || 'woman'; try { f.contentWindow.dispatchEvent(new Event('herorole')); } catch (x) {}
     });
     if (f.dataset.past) hooks.push(function () {   // star 8 = the next event of the picked hero
       var c = H.clubs[H.heroClub[role]]; f.contentWindow.__nextWhen = c.name + ' · ' + c.when; f.contentWindow.__nextHow = 'Запазете място в картата по-горе.';

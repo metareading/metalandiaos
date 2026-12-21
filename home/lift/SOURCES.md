@@ -18,3 +18,7 @@ Proof: `window.__oneGoldLeft()` in each frame = 0 at 390 and 1280 (sandbox metab
 ## Astra lift v2 · hero cup (screen 2) and Метамер (screen 3) · 21.12.2026 · MET-1568
 His word 21.12: „the original is more light than gold - check the original attentiometer … do 2 more iterations … in direction 3D, animation and how the user see the detailed info/start clicking and playing collecting cards and points“ · „Yes, put it in“.
 GPT-6.3-Astra xhigh, 2 rounds, ~/astra-work/home-lift-v2/. Grains cream like the original attentiometer (rgb 249,242,201). cup.css f0c268359e16cdd5f5f34816534f75ef · cup.js 24e85fd50993d9fa4787dc794824a4c5 · mettamer.css 85ee2b4a5c6f221e2e7af2f0f9fdafd9 · mettamer.js 6023b49dd62f337be6b3b00d6ad0d0e0 (v1 Метамер lift replaced; v1 in git 51a264c). Donors unchanged: new-woman/index.html 7169c3c4…, home/mettamer.html 879d6fcd….
+
+## Eidolon avatars per production · screen 2 · 21.12.2026 · MET-1568
+His words 21.12: „do the eidolon avatars for the other productions - for NewWoman is the wings/butterfly … Do 1 for MetaTeen first“ · „Yes, all 6“ · „Yes, put them in“.
+cup.js = avatars.js + lift.js (GPT-6.3-Astra xhigh, ~/astra-work/home-lift-v2/avatars/), md5 2b250ade162a50a7692ea0f3ef799aba; cup.css md5 3ba166d8abf2749a2c1420f4a5011531. The host passes the picked hero (__heroRole + 'herorole' event); woman keeps the New Woman wings, the 7 others get their own figure: teen book+8 stars, man staff+sun-compass, reader book→eye, writer quill→key, storyteller lantern→road, mother two hearts, director film frame of 8 lights.

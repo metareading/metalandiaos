@@ -234,3 +234,16 @@
   #fig-hero .cup-fly {display:none}
   #fig-hero .cup-tray *, #fig-hero #hero-toggle button {animation:none !important; transition:none}
 }
+
+/* The host keeps owning its canvas, poster and playback state. */
+#fig-hero.cup-avatar canvas[data-фигура="hero"],
+#fig-hero.cup-avatar .poster {display:none}
+#fig-hero.cup-avatar .cup-light {display:block}
+.cup-avatar .cup-slot {text-align:center}
+.cup-avatar .cup-strip .cup-slot:nth-child(3), .cup-avatar .cup-scenes {
+  width:min(26vw,96px);
+  font-size:clamp(11px,3.4vw,13px);
+}
+@media (max-height:480px) {
+  .cup-avatar .cup-slot {padding:0}
+}

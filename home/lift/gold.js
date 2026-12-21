@@ -1,0 +1,63 @@
+/* home v6 · one gold (MET-1568 · MET-3456 · 21.12.2026 · zero push)
+   His word 21.12: „the yellow is actually different from the one we use and should be … fixed from us“.
+   The host adds this file into each control's own document (not screen 1). The donor stays byte-identical:
+   at run time the old gold #E8C77E / rgb(232,199,126) becomes ours, #ffd98a / rgb(255,217,138), in
+   <style> text, stylesheet rules, inline styles, SVG paint attributes and canvas paint. */
+(function () {
+  if (window.__oneGold) return; window.__oneGold = 1;
+  var RE = /#e8c77e\b|(rgba?\(\s*)232(\s*,\s*)199(\s*,\s*)126\b/gi;
+  function fix(s) {
+    if (!s || typeof s !== 'string' || s.search(RE) < 0) { RE.lastIndex = 0; return s; }
+    RE.lastIndex = 0;
+    return s.replace(RE, function (m, a, b, c) { return a ? a + '255' + b + '217' + c + '138' : '#ffd98a'; });
+  }
+  var n = 0;
+  // 1 · canvas: every later stroke, fill, shadow and gradient stop
+  var P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  if (P) ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (k) {
+    var d = Object.getOwnPropertyDescriptor(P, k); if (!d || !d.set) return;
+    Object.defineProperty(P, k, { configurable: true, get: d.get, set: function (v) { d.set.call(this, fix(v)); } });
+  });
+  var G = window.CanvasGradient && CanvasGradient.prototype;
+  if (G && G.addColorStop) { var add = G.addColorStop; G.addColorStop = function (o, c) { return add.call(this, o, fix(c)); }; }
+  // 2 · CSS: <style> text and the rules of every same-origin sheet (linked files too)
+  function sheets() {
+    [].forEach.call(document.querySelectorAll('style'), function (s) { var t = fix(s.textContent); if (t !== s.textContent) { s.textContent = t; n++; } });
+    [].forEach.call(document.styleSheets, function (sh) {
+      if (sh.ownerNode && sh.ownerNode.tagName === 'STYLE') return;
+      var rs; try { rs = sh.cssRules; } catch (x) { return; }
+      (function walk(list) {
+        [].forEach.call(list || [], function (r) {
+          if (r.cssRules) walk(r.cssRules);
+          var st = r.style; if (!st) return;
+          for (var i = 0; i < st.length; i++) { var p = st[i], v = st.getPropertyValue(p), w = fix(v); if (w !== v) { st.setProperty(p, w, st.getPropertyPriority(p)); n++; } }
+        });
+      })(rs);
+    });
+  }
+  // 3 · elements: inline style and SVG paint attributes, now and whenever a script changes them
+  var ATTR = ['style', 'fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color', 'color'];
+  function el(e) {
+    if (!e || e.nodeType !== 1) return;
+    ATTR.forEach(function (a) { var v = e.getAttribute(a); if (v) { var w = fix(v); if (w !== v) { e.setAttribute(a, w); n++; } } });
+  }
+  function all(root) { el(root); if (root.querySelectorAll) [].forEach.call(root.querySelectorAll('*'), el); }
+  sheets(); all(document.documentElement);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'attributes') el(m.target);
+      else [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) { if (x.tagName === 'STYLE' || x.tagName === 'LINK') setTimeout(sheets, 0); all(x); } });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ATTR });
+  window.addEventListener('load', sheets);
+  window.__oneGoldCount = function () { return n; };
+  window.__oneGoldLeft = function () {   // proof: old gold still painted anywhere in this document (0 = clean)
+    var left = 0;
+    [].forEach.call(document.querySelectorAll('*'), function (e) {
+      ATTR.forEach(function (a) { var v = e.getAttribute(a); if (v && fix(v) !== v) left++; });
+    });
+    [].forEach.call(document.styleSheets, function (sh) { var rs; try { rs = sh.cssRules; } catch (x) { return; }
+      (function walk(l) { [].forEach.call(l || [], function (r) { if (r.cssRules) walk(r.cssRules); if (r.style && fix(r.style.cssText) !== r.style.cssText) left++; }); })(rs); });
+    return left;
+  };
+})();

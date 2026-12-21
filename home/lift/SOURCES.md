@@ -9,3 +9,8 @@ The host (/index.html) injects <name>.css and <name>.js into the donor's own doc
 | Атентиометър | 9 | /home/atentiometar.html | 05fd8fd6b90df3ff24cf7a32f50c9bd3 | atten.css 7f1105f50e34a45255c3c47079538532 · atten.js 79fdb0cf71cb34a47195cf747aae4f33 | same, ~/astra-work/home-lift-v1/atten |
 
 Screen 1: /home-film/ = byte copy of ~/astra-work/cinematic-v10 (Astra's upgrade of the live carousel engine 6cbcb684) except config.js (8 heroes, no dates, his word 19.12) and two paintings added to art/ (Klimt for mother, Hughes for storyteller, from /img). /home-pick/ stays in the repo, unused.
+
+## One gold layer · home v6 (21.12.2026 · MET-1568)
+His word 21.12: „the yellow is actually different from the one we use and should be … fixed from us“.
+`gold.js` (md5 eba0b6831724b8ea183b7dc98080cb03) is added by the host into every control frame except screen 1 (/home-cine/, owned by MET-3456 paintings). At run time it turns the old gold (hex E8C77E, rgb 232,199,126) into #ffd98a / rgb 255,217,138 in style text, sheet rules, inline styles, SVG paint and canvas paint. Donors stay byte-identical (md5s above unchanged). Host: 93 × rgb(a) 232,199,126 → 255,217,138.
+Proof: `window.__oneGoldLeft()` in each frame = 0 at 390 and 1280 (sandbox metabrain/inbox/MET-1568/one-gold/shots/gold-left.json).

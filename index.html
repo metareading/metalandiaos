@@ -615,6 +615,11 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .mons>.blk{height:100%;display:flex;flex-direction:column}
 .mons #fig-monster{flex:1;height:auto;min-height:0}
 .mons .blk>.wrap:last-child{flex:none}
+/* v7 (21.12) the guide is one linked step: a seal tapped on the heart (screen 6) opens the same seal in the guide's book (screen 7); the book says where it came from.
+   His word: „it's like Frankenstein, and like two parts put together, but they don't link together“ */
+.lnk{margin:2px auto 0;text-align:center;font-size:.8rem;letter-spacing:.04em;color:var(--gold);opacity:.85}
+.lnk b{color:var(--light,#fff5d6)}
+@media(min-width:1000px){.lnk{position:absolute;left:5vw;bottom:28px;margin:0;text-align:left}}
 /* v7 (21.12) wheel v2: like the cinematic control — the picked monster, its name and its 3 problems on one screen; each problem is a closed card,
    a tap opens it (+1 card, +3 gold), a second tap shows more (+1 light). His word: „when I click, I open the 3 problems … people like clicking and collecting cards and points“ */
 .monhead{text-align:center;margin:2px 0 8px}
@@ -762,6 +767,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </section>
 <section class="scr stepwrap" id="s6" data-n="6" data-default="C5">
 <div class="stxt"><div class="kicker">Водач · сърцето</div><p class="say" data-say="6">Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.</p></div>
+<p class="lnk" id="guide-lnk">Докоснете печат на сърцето — книгата на Водача го отваря ↓</p>
 <div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Сърцето с петте печата" data-show="#fig-heart"></iframe></div>
 </section>
 <section class="scr stepwrap" id="s7" data-n="7" data-default="C5">
@@ -2659,10 +2665,22 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     if (f.dataset.start) (function try1(k) {   // v7: the start element may be built after load; try for up to 6 s
       var first = d.querySelector(f.dataset.start); if (first && d.defaultView.location.hash.indexOf('#deck') < 0) setTimeout(function () { var t = d.querySelector(f.dataset.start) || first; t.click(); }, 900);   /* the map may re-lay out its tiles meanwhile: click the live one */ else if (!first && k < 20) setTimeout(function () { try1(k + 1); }, 300);
     })(0);
+    if (f.dataset.show === '#fig-heart') d.addEventListener('click', function (e) {   // v7: heart seal → the same seal in the book, then the page goes there
+      var seal = e.target.closest && e.target.closest('.seal'); if (!seal) return;
+      var k = +seal.dataset.k, bf = document.querySelector('iframe[data-seal]'), name = (seal.getAttribute('aria-label') || '').replace(/^Печат\s*/, '');
+      var lnk = document.getElementById('guide-lnk'); if (lnk) lnk.innerHTML = 'Печат <b>' + name + '</b> — отваря се в книгата ↓';
+      var open = function () { try { var bs = bf.contentDocument.querySelectorAll('.seal'); if (bs[k]) bs[k].click(); bf.contentWindow.__sealK = k; } catch (x) {} };
+      if (bf && !bf.src) bf.src = bf.dataset.src;
+      if (bf && bf.contentDocument && bf.contentDocument.readyState === 'complete' && bf.contentWindow.location.href !== 'about:blank') open(); else if (bf) bf.addEventListener('load', function () { setTimeout(open, 1200); }, { once: true });
+      if (window.__homeNext) window.__homeNext('s7', function () {   // land on the opened seal, the portrait above it
+        try { var sb = bf.contentDocument.querySelector('#sealbook'), r = sb.getBoundingClientRect(), fr = bf.getBoundingClientRect();
+          scrollTo({ top: scrollY + fr.top + r.top - Math.round(innerHeight * 0.28), behavior: 'smooth' }); } catch (x) {}
+      }, 900);
+    }, true);
     if (f.dataset.seal) {   // the seal book: a tap on the portrait turns to the next seal (the donor's own seal buttons are clicked)
       var k = 0, seals = d.querySelectorAll('.seal');
       setTimeout(function () { if (seals[0]) seals[0].click(); }, 900);
-      d.querySelector('.portrait, #sealbook').addEventListener('click', function () { k = (k + 1) % seals.length; seals[k].click(); });
+      d.querySelector('.portrait, #sealbook').addEventListener('click', function () { if (f.contentWindow.__sealK != null) { k = f.contentWindow.__sealK; f.contentWindow.__sealK = null; } k = (k + 1) % seals.length; seals[k].click(); });
     }
     if (f.dataset.brand) hooks.push(function () {   // no „Нова Жена“ in the game for the other heroes
       var b = d.querySelector('.brand'); if (b) b.innerHTML = role === 'woman' ? 'Нова <span>Жена</span>' : 'ma<span>itapp</span>';

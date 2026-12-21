@@ -28,9 +28,9 @@
     return 'url(#' + id + ')';
   }
   metal('lift-brass',{gradientUnits:'userSpaceOnUse',x1:8,x2:13,y1:1,y2:23},
-    [[0,'#cc9848'],[.32,'#ffd98a'],[.57,'#ba8439'],[.79,'#ffd98a'],[1,'#a9722c']]);
+    [[0,'#e8c77e'],[.32,'#e8c77e'],[.57,'#e8c77e'],[.79,'#e8c77e'],[1,'#c9a25a']]);
   const rim = metal('lift-rim',{x2:'85%',y2:'100%'},
-    [[0,'#7a5b2b'],[.21,'#ffd98a'],[.46,'#946332'],[.76,'#ffd98a'],[1,'#7a5b2b']]);
+    [[0,'#c9a25a'],[.21,'#e8c77e'],[.46,'#c9a25a'],[.76,'#e8c77e'],[1,'#c9a25a']]);
   const ring = (r,width,opacity) =>
     add(dial,'circle',{cx:210,cy:210,r,stroke:rim,'stroke-width':width,opacity});
   ring(163,1.3,1);
@@ -54,14 +54,14 @@
     }
   }
   add(dial,'path',{d:ticks,stroke:rim,'stroke-width':.85,opacity:.85});
-  add(dial,'path',{d:facets,stroke:'#cc9848','stroke-width':.7,opacity:.42});
+  add(dial,'path',{d:facets,stroke:'#e8c77e','stroke-width':.7,opacity:.42});
   add(dial,'path',{d:gems,fill:rim,stroke:'#150f06','stroke-width':1});
   const star = add(dial,'g',{class:'lift-star'});
   for (let i=0; i<8; i++) {
     const ray = add(star,'g',{transform:'rotate('+i*45+' 210 210)'});
-    add(ray,'path',{d:'M201 169L210 137L219 169Z',fill:'#7a5b2b',stroke:'#ffbe5a'});
-    add(ray,'path',{d:'M201 169L210 137V165Z',fill:'#ffd98a'});
-    add(ray,'path',{d:'M208 156L210 141L212 156L210 163Z',fill:'#392509'});
+    add(ray,'path',{d:'M201 169L210 137L219 169Z',fill:'#c9a25a',stroke:'#e8c77e'});
+    add(ray,'path',{d:'M201 169L210 137V165Z',fill:'#e8c77e'});
+    add(ray,'path',{d:'M208 156L210 141L212 156L210 163Z',fill:'#8a6a2e'});
   }
   disc.parentNode.insertBefore(dial,disc);
 
@@ -75,7 +75,7 @@
   const still = () => reduce.matches || ctl.classList.contains('still');
   let visible = false, frame = 0, last = 0, time = 0, selected = -1, changed = 0;
   let flash;
-  const colors = ['#7a5b2b','#cc9848','#ffbe5a','#ffd98a'];
+  const colors = ['#c9a25a','#e8c77e','#e8c77e','#e8c77e'];
   const random = Math.random;
   // The tighter band traces the rim. A few brighter grains travel farther out.
   const grains = Array.from({length:740}, (_,i) => ({
@@ -153,8 +153,8 @@
     if (inside.animate && k>=0) {
       flash?.cancel();
       flash = inside.animate([
-        {boxShadow:'inset 0 0 26px #ffbe5a66'},
-        {boxShadow:'inset 0 0 0 #ffbe5a00'}
+        {boxShadow:'inset 0 0 26px #e8c77e66'},
+        {boxShadow:'inset 0 0 0 #e8c77e00'}
       ],{duration:420,easing:'ease-out'});
     }
   }

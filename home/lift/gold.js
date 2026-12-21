@@ -11,14 +11,15 @@
     'ffd98a': 'e8c77e', 'ffbe5a': 'e8c77e', 'ffb429': 'e8c77e', 'e5d19b': 'e8c77e', 'e1d2ab': 'e8c77e',
     'f6d79a': 'ffe1a0', 'ffe9b8': 'fff5d6', 'f9f2c9': 'fff5d6', 'faf0d0': 'fff5d6', 'fbf3d9': 'fff5d6', 'f4ead0': 'fff5d6',
     'd7c08b': 'c9a25a', 'cc9848': 'c9a25a', 'ca9944': 'c9a25a', 'bb8a44': 'c9a25a', 'ba8439': 'c9a25a', 'c7b486': 'c9a25a', 'bfaa77': 'c9a25a', 'b9a875': 'c9a25a',
+    'f4e6bf': 'fff5d6', 'd9d0bd': 'fff5d6', 'a99e8a': 'c9a25a', 'd5b774': 'e8c77e',   // v8: the i4 donor's text inks (--ink, --ink2, --mute) on the wheel, his word „the wheel is not the rigjt color“
     'a9722c': '8a6a2e', '946332': '8a6a2e', '7a5b2b': '8a6a2e', '593c19': '8a6a2e', 'ad996b': '8a6a2e', '968560': '8a6a2e', '837355': '8a6a2e', '544936': '8a6a2e' };
   function rgb(h) { return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
   var RGB = {}; Object.keys(MAP).forEach(function (k) { RGB[rgb(k).join(',')] = rgb(MAP[k]); });
-  var RE = new RegExp('#(' + Object.keys(MAP).join('|') + ')\\b|(rgba?\\(\\s*)(\\d+)(\\s*,\\s*)(\\d+)(\\s*,\\s*)(\\d+)\\b', 'gi');
+  var RE = new RegExp('#(' + Object.keys(MAP).join('|') + ')([0-9a-f]{2})?(?![0-9a-f])|(rgba?\\(\\s*)(\\d+)(\\s*,\\s*)(\\d+)(\\s*,\\s*)(\\d+)\\b', 'gi');
   function fix(s) {
     if (!s || typeof s !== 'string') return s;
-    return s.replace(RE, function (m, hex, a, r, b, g, c, bl) {
-      if (hex) return '#' + MAP[hex.toLowerCase()];
+    return s.replace(RE, function (m, hex, al, a, r, b, g, c, bl) {   // v8: 8-digit hex (#rrggbbaa) too, alpha kept
+      if (hex) return '#' + MAP[hex.toLowerCase()] + (al || '');
       var t = RGB[r + ',' + g + ',' + bl]; return t ? a + t[0] + b + t[1] + c + t[2] : m;
     });
   }

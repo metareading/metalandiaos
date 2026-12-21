@@ -1,80 +1,81 @@
 #o8sec {
-  --gold:#cc9848;
-  --gold2:#ffd98a;
-  --shine:#ffbe5a;
+  --ink:#fff5d6;--ink2:#fff5d6;--mute:#c9a25a;   /* v8: donor inks in the ep6 palette */
+  --gold:#e8c77e;
+  --gold2:#e8c77e;
+  --shine:#e8c77e;
   background:#060609;
   overflow:clip;
 }
-#o8sec .wall {filter:grayscale(1) sepia(.9) brightness(.66);opacity:.62}
+#o8sec .wall {filter:grayscale(1) brightness(.5);opacity:.62}
 #o8sec #o8wheel::before {
   opacity:1;
   background:radial-gradient(circle closest-side,
-    #070608 17%,#593c19 18%,#16110b 23%,#302313 34%,#181510 37%,
+    #070608 17%,#8a6a2e 18%,#16110b 23%,#302313 34%,#181510 37%,
     #06070b 39%,#151317 50%,#201a10 57%,#09090b 59%,
-    #0b0a09 68%,#895c22 70%,#090809 72%,#cc984829 73%,transparent 90%);
+    #0b0a09 68%,#c9a25a 70%,#090809 72%,#e8c77e29 73%,transparent 90%);
   
 }
-#o8sec #o8dust {filter:grayscale(1) sepia(1) saturate(2.4);opacity:.68}
+#o8sec #o8dust {filter:grayscale(1) brightness(1.15);opacity:.68}
 #o8sec .lift-dust {
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1
 }
 #o8sec #o8svg :is(.o8s,.o8disc,.o8heart) {}
-#o8sec .o8halo {stroke:#ffbe5a35;stroke-width:6}
+#o8sec .o8halo {stroke:#e8c77e35;stroke-width:6}
 #o8sec #o8svg .wedge {
-  fill:#09090d52;stroke:#976e36;stroke-width:.9;
+  fill:#09090d52;stroke:#c9a25a;stroke-width:.9;
   filter:none
 }
-#o8sec #o8svg .hot .wedge {fill:#ac771b20;stroke:#bb8a44}
-#o8sec #o8svg .met .wedge {fill:#ca994416;stroke:#987337}
+#o8sec #o8svg .hot .wedge {fill:#e8c77e20;stroke:#e8c77e}
+#o8sec #o8svg .met .wedge {fill:#e8c77e16;stroke:#c9a25a}
 #o8sec #o8svg .cur .wedge {
-  stroke:#ffd98a;stroke-width:1.55;fill:#ffb42955;
-  filter:drop-shadow(0 0 7px #ffbe5a9c)
+  stroke:#e8c77e;stroke-width:1.55;fill:#e8c77e55;
+  filter:drop-shadow(0 0 7px #e8c77e9c)
 }
 #o8sec #o8svg .gl {
-  stroke:url(#lift-brass) #cc9848;stroke-width:1.65;
-  filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 3px #ffbe5a52);
+  stroke:#e8c77e;stroke-width:1.65;
+  filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 3px #e8c77e52);
   
 }
 #o8sec #o8svg .cur .gl {
-  stroke:#ffd98a;stroke-width:1.9;
+  stroke:#e8c77e;stroke-width:1.9;
   filter:drop-shadow(0 1px 1px black) drop-shadow(0 0 4px var(--shine))
 }
 #o8sec #o8svg .sp {stroke:#060608;stroke-width:3px;letter-spacing:0;font-weight:600}
-#o8sec #o8svg .cur .sp {fill:#ffd98a;stroke-width:4px}
+#o8sec #o8svg .cur .sp {fill:#e8c77e;stroke-width:4px}
 #o8sec .o8disc {fill:#100d08;stroke:var(--gold2)}
 #o8sec #o8heart {animation-duration:4.8s}
 #o8sec #o8heart path {
-  stroke:#ffd98a;stroke-width:1.85;stroke-dasharray:none;
-  fill:#ffbe5a29;filter:drop-shadow(0 0 4px #ffbe5aaa)
+  stroke:#e8c77e;stroke-width:1.85;stroke-dasharray:none;
+  fill:#e8c77e29;filter:drop-shadow(0 0 4px #e8c77eaa)
 }
-#o8sec #o8heart .in {stroke:#ffbe5a;stroke-dasharray:0 4;fill:none}
+#o8sec #o8heart .in {stroke:#e8c77e;stroke-dasharray:0 4;fill:none}
 #o8sec .lift-star {
   transform-origin:210px 210px;
   animation:lift-turn 64s linear infinite,lift-breathe 4.8s ease-in-out infinite;
-  filter:drop-shadow(0 0 4px #ffbe5a8c)
+  filter:drop-shadow(0 0 4px #e8c77e8c)
 }
 @keyframes lift-turn {to{transform:rotate(360deg)}}
 @keyframes lift-breathe {0%,100%{opacity:.64}50%{opacity:1}}
 
 #o8sec #o8wheel .o8m {
-  box-shadow:0 0 0 1px #0b0805,0 0 0 2px var(--gold),0 0 12px #ffbe5a66
+  box-shadow:0 0 0 1px #0b0805,0 0 0 2px var(--gold),0 0 12px #e8c77e66
 }
 #o8sec #o8wheel .o8m.in:not(.met) {animation-name:o8arrive,lift-pulse}
-@keyframes lift-pulse {to{box-shadow:0 0 0 2px #ffd98a,0 0 16px #ffbe5aab}}
-#o8sec #o8wheel .sel {outline-color:#ffd98a;outline-offset:3px}
+@keyframes lift-pulse {to{box-shadow:0 0 0 2px #e8c77e,0 0 16px #e8c77eab}}
+#o8sec #o8wheel .sel {outline-color:#e8c77e;outline-offset:3px}
 #o8sec #o8wheel .o8seed {
-  background:#ffd98a;box-shadow:0 0 8px #ffbe5a,0 0 18px #ffbe5a99
+  background:#e8c77e;box-shadow:0 0 8px #e8c77e,0 0 18px #e8c77e99
 }
 
 #o8sec #o8panel {
-  margin-bottom:6px;border-color:#cc9848b3;border-radius:12px;
-  background:radial-gradient(85% 130% at 17% 30%,#3b2a14,transparent 77%),#09090b;
-  box-shadow:inset 0 0 0 3px #0b0908,inset 0 0 0 4px #cc98482b,0 6px 21px #0008;
+  margin-bottom:6px;border-color:#e8c77eb3;border-radius:12px;
+  background:radial-gradient(85% 130% at 17% 30%,#8a6a2e,transparent 77%),#09090b;
+  box-shadow:inset 0 0 0 3px #0b0908,inset 0 0 0 4px #e8c77e2b,0 6px 21px #0008;
   
 }
 #o8sec #o8panel::after {
   inset:0 10% auto;height:1px;
-  background:linear-gradient(90deg,transparent,#ffd98a,transparent);
+  background:linear-gradient(90deg,transparent,#e8c77e,transparent);
   filter:drop-shadow(0 0 4px var(--shine))
 }
 #o8sec #o8panel .o8in {row-gap:0;}
@@ -83,12 +84,12 @@
   box-shadow:0 0 0 1px var(--gold),0 4px 16px #0009
 }
 #o8sec #o8panel :is(.o8k,.o8wait,.o8hint) {
-  color:var(--gold2);text-shadow:0 0 12px #ffbe5a44
+  color:var(--gold2);text-shadow:0 0 12px #e8c77e44
 }
-#o8sec #o8name {font-weight:600;text-shadow:0 0 16px #ffbe5a52}
+#o8sec #o8name {font-weight:600;text-shadow:0 0 16px #e8c77e52}
 #o8sec #o8k {line-height:1.2;letter-spacing:.11em}
 #o8sec #o8hint {font:500 13px/1.35 var(--sans)}
-#o8sec #o8cnt {color:#ccaa72;font-size:10px}
+#o8sec #o8cnt {color:#e8c77e;font-size:10px}
 #o8sec #o8causes:empty {display:none}
 #o8sec #o8causes {gap:4px}
 #o8sec #o8causes li {padding:4px 6px}

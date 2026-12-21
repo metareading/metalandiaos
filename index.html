@@ -701,6 +701,42 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 </style>
 <link rel="stylesheet" href="/home/lift/score.css"><!-- v7 (21.12) one score for the page, GPT-6.3-Astra xhigh -->
 <script defer src="/home/lift/score.js"></script>
+<style>/* v8 (21.12) value cards: raw-deck look, 4 cards, tap opens */
+.vcards{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 0 14px}
+.vc-club{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a25a}
+.vc-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 10px;max-width:100%;scrollbar-width:none}
+.vc-row::-webkit-scrollbar{display:none}
+.vc{flex:0 0 min(66vw,250px);scroll-snap-align:center;aspect-ratio:3/4.3;position:relative;border-radius:14px;background:radial-gradient(120% 80% at 50% 0%,rgba(232,199,126,.16),#0d0a08 70%);box-shadow:0 0 0 1px rgba(232,199,126,.5),0 18px 36px -18px #000;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.vc .vc-art{flex:0 0 46%;background:center/cover no-repeat;filter:saturate(.9)}
+.vc .vc-b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;text-align:center}
+.vc .vc-k{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a25a}
+.vc h4{margin:0;font:600 1.25rem/1.15 var(--serif,Georgia);color:#e8c77e}
+.vc p{margin:0;font:.95rem/1.35 var(--serif,Georgia);color:#fff5d6;opacity:0;max-height:0;transition:opacity .4s,max-height .5s}
+.vc .vc-cue{font-size:.62rem;letter-spacing:.12em;color:#e8c77e;opacity:.75}
+.vc.open p{opacity:1;max-height:12em}.vc.open .vc-cue{display:none}
+.vc.open{box-shadow:0 0 0 1px #e8c77e,0 0 24px rgba(232,199,126,.35),0 18px 36px -18px #000}
+.vc.flip{animation:mflip .55s ease}
+.vc-hint{margin:0;font-size:.7rem;letter-spacing:.08em;color:#e8c77e;opacity:.7}
+@media(min-width:1000px){.vc-row{overflow:visible;flex-wrap:nowrap}.vc{flex:0 0 min(17vw,230px)}}
+</style>
+<style>/* v8 (21.12) wheel ↔ 3 problems add-on, one screen with the wheel */
+.wheelpick{display:flex;flex-direction:column}
+.monpick{padding:6px 12px 10px;text-align:center;animation:mpin .6s cubic-bezier(.2,.8,.2,1)}
+.monpick[hidden]{display:none}
+@keyframes mpin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.mp-h span{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a25a}
+.mp-h b{display:block;font:600 1.35rem/1.15 var(--serif,Georgia);color:#e8c77e}
+.mp-h i{display:block;font:.92rem var(--serif,Georgia);color:#fff5d6;opacity:.8}
+.mp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px;perspective:700px}
+.mp-c{border-radius:12px;padding:8px 6px;min-height:74px;background:radial-gradient(120% 90% at 50% 0%,rgba(232,199,126,.16),rgba(13,10,8,.92));box-shadow:0 0 0 1px rgba(232,199,126,.5);color:#e8c77e;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px;animation:mdeal .7s cubic-bezier(.2,.8,.2,1) both}
+.mp-c:nth-child(2){animation-delay:.15s}.mp-c:nth-child(3){animation-delay:.3s}
+.mp-c b{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#c9a25a}
+.mp-c q{display:none;font:.9rem/1.25 var(--serif,Georgia);color:#fff5d6;quotes:'„' '“'}
+.mp-c::after{content:'✦ отворете';font-size:.6rem;letter-spacing:.1em;opacity:.75}
+.mp-c.open q{display:block}.mp-c.open::after{content:none}
+.monpick .mconf{position:static!important;margin:4px auto 0!important;background:none;border:0;padding:0;align-items:center!important;text-align:center!important}
+.monpick .mconf .mc-q,.monpick .mconf b{display:none}
+</style>
 </head>
 <body>
 
@@ -717,12 +753,20 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 <p class="who" id="who">Изберете своя герой ↓</p>
 <div class="ctl s-pick"><iframe data-src="/home-cine/index.html" title="Изберете своя герой" data-eager="1"></iframe></div>
 </section>
-<section class="scr stepwrap" id="s4" data-n="2">
-<div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
-<div class="ctl s-wheel"><iframe data-src="/i4/index.html" data-lift="/home/lift/wheel" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
-<div class="mconf" id="mconf" hidden><span class="mc-q">Това ли е Вашето чудовище?</span><b id="mconf-n"></b><button type="button" class="cta" id="mconf-y">Да, това е моето чудовище</button></div>
+<section class="scr stepwrap" id="s2" data-n="2">
+<div class="stxt"><div class="kicker">Герой · Преди → Сега · Кой Ви води?</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
+<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" data-lift="/home/lift/cup" title="Героят: преди и сега" data-show="#fig-hero"></iframe></div>
 </section>
-<section class="scr stepwrap" id="s5" data-n="3" data-default="C3">
+<section class="scr stepwrap" id="s3" data-n="3">
+<div class="stxt"><div class="kicker">Мисия · Изберете цел за изпитанието.</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
+<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" data-lift="/home/lift/mettamer" title="Метамер" data-css="#bar,#cards,#stakes{display:none!important}#mettamap&gt;figcaption,#mettamap&gt;.mm-leg{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s4" data-n="4">
+<div class="stxt"><div class="kicker">Чудовище · Семейство Илюзоркови</div><p class="say" data-say="4">Учебната и работната невроза не са лична слабост — те са чудовище.</p></div>
+<div class="ctl s-wheel wheelpick"><iframe data-src="/i4/index.html" data-lift="/home/lift/wheel" title="Колелото на осемте антиагенти" data-show="#o8sec" data-free="1" data-css=".o8head{display:none!important}#o8cr{font-size:.52rem!important;line-height:1.25!important;margin:0!important;padding:0 10px!important}"></iframe></div>
+<div class="monpick" id="monpick" hidden><div class="mp-h"><span>Чудовището · три проблема</span><b id="mp-n"></b><i id="mp-o"></i></div><div class="mp-row" id="mp-row"></div><div class="mconf" id="mconf" hidden><span class="mc-q">Това ли е Вашето чудовище?</span><b id="mconf-n"></b><button type="button" class="cta" id="mconf-y">Да, това е моето чудовище</button></div></div>
+</section>
+<section class="scr stepwrap" id="s5" data-n="5" data-default="C3">
 <div class="stxt"><div class="kicker">Чудовище · три лица · Кое Ви тежи?</div><p class="say" data-say="5">Антиагентите: назовете сянката — така започва да намалява.</p></div>
 <div class="ctl mons"><div class="blk monster" id="monster">
   <div class="wrap">
@@ -761,11 +805,47 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   </div>
 </div></div>
 </section>
-<section class="scr stepwrap" id="s9" data-n="4">
+<section class="scr stepwrap" id="s9" data-n="6">
 <div class="stxt"><div class="kicker">Предизвикателства · Времетрон</div><p class="say" data-say="9">Дневен Maitapp: 8 минути на ден.</p></div>
 <div class="ctl s-att"><iframe data-src="/home/atentiometar.html" title="Атентиометърът · Времетрон" data-storm="/img/metateen-ep5/vremetron.webp" data-css="#bar,#cards,#stakes{display:none!important}#fig-scale{height:min(132vw,520px)!important;min-height:0!important}#flow&gt;:not(#fig-scale){margin-left:14px;margin-right:14px}#ladder{display:none!important}" data-start="#ladder li"></iframe></div>
 </section>
-<section class="scr stepwrap" id="s8" data-n="5">
+<section class="scr stepwrap" id="s6" data-n="7" data-default="C5">
+<div class="stxt"><div class="kicker">План за действие · сърцето</div><p class="say" data-say="6">Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.</p></div>
+<p class="lnk" id="guide-lnk">Докоснете печат на сърцето — книгата на Водача го отваря ↓</p>
+<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Сърцето с петте печата" data-show="#fig-heart"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s7" data-n="8" data-default="C5">
+<div class="stxt"><div class="kicker">Водач · Димитър Караманчев · Каква е Вашата мисия?</div><p class="say" data-say="7">Агентите Ви са водачи. Анти-агентите — пазачи.</p></div>
+<div class="ctl s-book"><iframe data-src="/new-woman/index.html" title="Димитър Караманчев · книгата на печатите" data-show="#vodach" data-seal="1" data-css="#vodach&gt;.wrap:first-child,#fig-heart{display:none!important}.vodgrid{margin:0!important;display:block!important}.portrait{display:block!important;padding:0!important;margin:0!important}.portrait .ph{width:100%!important;height:calc(100svh - 215px)!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}.portrait .ph img{object-position:center 20%!important}.portrait figcaption{text-align:center;padding:8px 18px 0}#vodach&gt;.wrap{padding:0 18px}.sealbook{margin-top:6px}"></iframe></div>
+</section>
+<section class="scr stepwrap" id="s12" data-n="9" data-default="C6">
+<div class="stxt"><div class="kicker">Вашата следваща среща · По-долу продължете с героя си ↓</div></div>
+<div class="ctl evc"><div class="evd" id="form">
+<div class="art" id="ev-art" style="background-image:url(/img/art-areas/03.jpg);background-position:50% 22%"><div class="ban" id="ev-ban">FRAIDAY · ПТ 18.12</div><span class="cr" id="ev-cr">Leonardo da Vinci · Lady with an Ermine · c. 1490</span></div>
+<div class="body"><h3 id="ev-name">Клуб FrAIday</h3><p id="ev-when">Петък 18.12</p>
+<form id="wlForm" action="#" novalidate>
+<input id="wlEmail" type="email" placeholder="вашият имейл" autocomplete="email" required aria-label="Имейл">
+<input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="cta">Запазете място ✦</button>
+<label class="chk consent"><input type="checkbox" id="wlConsent" required> <span>Съгласен съм да получа покана за срещата. <a href="https://metareading.com/terms" target="_blank" rel="noopener">Условия</a></span></label>
+<p class="wl-msg err" id="wlErr" role="alert">Нещо се обърка. Проверете имейла и опитайте отново.</p>
+</form>
+<p class="wl-msg ok" id="wlOk" role="status">✦ Благодарим! Поканата тръгва скоро — пазим мястото Ви.</p></div></div></div>
+</section>
+<section class="scr stepwrap" id="s10" data-n="10" data-default="C4 C2">
+<div class="stxt"><div class="kicker">Какво отнасяте от срещата</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
+<div class="ctl vcards" id="vcards"><p class="vc-club" id="vc-club">FrAIday</p><div class="vc-row" id="vc-row"></div><p class="vc-hint">✦ докоснете карта — отваря се</p></div>
+</section>
+<section class="scr stepwrap" id="s11" data-n="11" data-default="C2">
+<div class="stxt"><div class="kicker">Съкровище</div><p class="say" data-say="11">Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.</p></div>
+<figure class="tre ctl"><img id="tr-img" src="/img/home-art/hero-doverka-leonardo-ermine.jpg" alt=""><figcaption id="tr-cr">Leonardo da Vinci · Lady with an Ermine · c. 1490</figcaption></figure>
+</section>
+<section class="scr stepwrap" id="s13" data-n="12">
+<div class="stxt"><div class="kicker">Още не сте сигурни? Вижте пътя досега. За срещата изберете „Заяви покана“.</div><p class="say" data-say="13">Будечителите Ви чакат.</p></div>
+<div class="ctl s-past"><iframe data-src="/home/past.html" title="Пътят досега" data-show="#path" data-past="1" data-css="#path&gt;.wrap:first-child,.mapcard{display:none!important}#fig-path{height:calc(100svh - 160px)!important;min-height:0!important}#st-ds{display:none!important}"></iframe></div>
+</section>
+<!-- v8 (21.12): Приказната дъга left the page on his word „This control can go“ (15:16); kept parked, hidden, so its script runs without errors -->
+<div class="gone" id="gone-s8" hidden aria-hidden="true" data-n="5">
 <div class="stxt"><div class="kicker">Прагът · приказната дъга · Искате ли да опитате сугестопедията?</div><p class="say" data-say="8">Осем стъпала по златна спирала — всяко със своя водач и сянка.</p></div>
 <div class="ctl arc"><div class="blk day" id="day">
   <div class="wrap">
@@ -804,50 +884,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     </div>
   </div>
 </div></div>
-</section>
-<section class="scr stepwrap" id="s12" data-n="6" data-default="C6">
-<div class="stxt"><div class="kicker">Вашата следваща среща · По-долу продължете с героя си ↓</div></div>
-<div class="ctl evc"><div class="evd" id="form">
-<div class="art" id="ev-art" style="background-image:url(/img/art-areas/03.jpg);background-position:50% 22%"><div class="ban" id="ev-ban">FRAIDAY · ПТ 18.12</div><span class="cr" id="ev-cr">Leonardo da Vinci · Lady with an Ermine · c. 1490</span></div>
-<div class="body"><h3 id="ev-name">Клуб FrAIday</h3><p id="ev-when">Петък 18.12</p>
-<form id="wlForm" action="#" novalidate>
-<input id="wlEmail" type="email" placeholder="вашият имейл" autocomplete="email" required aria-label="Имейл">
-<input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit" class="cta">Запазете място ✦</button>
-<label class="chk consent"><input type="checkbox" id="wlConsent" required> <span>Съгласен съм да получа покана за срещата. <a href="https://metareading.com/terms" target="_blank" rel="noopener">Условия</a></span></label>
-<p class="wl-msg err" id="wlErr" role="alert">Нещо се обърка. Проверете имейла и опитайте отново.</p>
-</form>
-<p class="wl-msg ok" id="wlOk" role="status">✦ Благодарим! Поканата тръгва скоро — пазим мястото Ви.</p></div></div></div>
-</section>
-<section class="scr stepwrap" id="s2" data-n="7">
-<div class="stxt"><div class="kicker">Герой · Преди → Сега · Кой Ви води?</div><p class="say" data-say="2">Искате ли да се събудите и да си припомните как се учи на maitapp?</p></div>
-<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" data-lift="/home/lift/cup" title="Героят: преди и сега" data-show="#fig-hero"></iframe></div>
-</section>
-<section class="scr stepwrap" id="s6" data-n="8" data-default="C5">
-<div class="stxt"><div class="kicker">Водач · сърцето</div><p class="say" data-say="6">Екип от ИИ-герои ви води: осем будечители — будни деца-учители, които общуват на човешки език.</p></div>
-<p class="lnk" id="guide-lnk">Докоснете печат на сърцето — книгата на Водача го отваря ↓</p>
-<div class="ctl s-fig"><iframe data-src="/new-woman/index.html" title="Сърцето с петте печата" data-show="#fig-heart"></iframe></div>
-</section>
-<section class="scr stepwrap" id="s7" data-n="9" data-default="C5">
-<div class="stxt"><div class="kicker">Водач · Димитър Караманчев · Каква е Вашата мисия?</div><p class="say" data-say="7">Агентите Ви са водачи. Анти-агентите — пазачи.</p></div>
-<div class="ctl s-book"><iframe data-src="/new-woman/index.html" title="Димитър Караманчев · книгата на печатите" data-show="#vodach" data-seal="1" data-css="#vodach&gt;.wrap:first-child,#fig-heart{display:none!important}.vodgrid{margin:0!important;display:block!important}.portrait{display:block!important;padding:0!important;margin:0!important}.portrait .ph{width:100%!important;height:calc(100svh - 215px)!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}.portrait .ph img{object-position:center 20%!important}.portrait figcaption{text-align:center;padding:8px 18px 0}#vodach&gt;.wrap{padding:0 18px}.sealbook{margin-top:6px}"></iframe></div>
-</section>
-<section class="scr stepwrap" id="s3" data-n="10">
-<div class="stxt"><div class="kicker">Мисия · Изберете цел за изпитанието.</div><p class="say" data-say="3">Метата Ви — концентрира като чаша с внимание: ясна, жива, още неналята.</p></div>
-<div class="ctl s-mm"><iframe data-src="/home/mettamer.html" data-lift="/home/lift/mettamer" title="Метамер" data-css="#bar,#cards,#stakes{display:none!important}#mettamap&gt;figcaption,#mettamap&gt;.mm-leg{display:none!important}#mm-stage{height:calc(100svh - 90px)!important;min-height:0!important}"></iframe></div>
-</section>
-<section class="scr stepwrap" id="s10" data-n="11" data-default="C4 C2">
-<div class="stxt"><div class="kicker">Изпитание</div><p class="say" data-say="10">Една задача → готов резултат. За пет минути. Без код. На български.</p></div>
-<div class="ctl s-cards"><iframe data-src="/home/cards.html" title="Игра с карти" data-brand="1" data-start=".tile.center" data-css="a[href=&#x27;../index.html&#x27;],.slots,.bstrip,.seg{display:none!important}.rail{--cw:min(84vw,330px)!important;padding:8px 0 6px!important}"></iframe></div>
-</section>
-<section class="scr stepwrap" id="s11" data-n="12" data-default="C2">
-<div class="stxt"><div class="kicker">Съкровище</div><p class="say" data-say="11">Пеем, докато говорим. Танцуваме, докато се движим. Рисуваме, докато пишем.</p></div>
-<figure class="tre ctl"><img id="tr-img" src="/img/home-art/hero-doverka-leonardo-ermine.jpg" alt=""><figcaption id="tr-cr">Leonardo da Vinci · Lady with an Ermine · c. 1490</figcaption></figure>
-</section>
-<section class="scr stepwrap" id="s13" data-n="13">
-<div class="stxt"><div class="kicker">Още не сте сигурни? Вижте пътя досега. За срещата изберете „Заяви покана“.</div><p class="say" data-say="13">Будечителите Ви чакат.</p></div>
-<div class="ctl s-past"><iframe data-src="/home/past.html" title="Пътят досега" data-show="#path" data-past="1" data-css="#path&gt;.wrap:first-child,.mapcard{display:none!important}#fig-path{height:calc(100svh - 160px)!important;min-height:0!important}#st-ds{display:none!important}"></iframe></div>
-</section>
+</div>
 <footer>
   <div class="wrap">
     <div class="sig">По-Здрави и до скорост!</div>
@@ -2611,9 +2648,18 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     if (e.origin !== location.origin || !pick || e.source !== pick.contentWindow) return;
     var d = e.data || {}; if (d.type !== 'ep5-role' || !H.roles[d.hero]) return;
     cupLater = true; say(d.hero); cupLater = false;
-    window.__homeNext('s4', function () { var c = document.querySelector('.s-fig iframe[data-lift="/home/lift/cup"]'); try { c.contentWindow.__heroRole = d.hero; c.contentWindow.dispatchEvent(new Event('herorole')); } catch (x) {} }, 1400);
+    window.__homeNext('s2', function () { var c = document.querySelector('.s-fig iframe[data-lift="/home/lift/cup"]'); try { c.contentWindow.__heroRole = d.hero; c.contentWindow.dispatchEvent(new Event('herorole')); } catch (x) {} }, 1400);
   });
 
+  /* v8 (21.12) his word „THE SCROLL is broken everywhere“: the reel's poster rail turns with scrollIntoView (engine.js:316, byte-identical by K34),
+     which also scrolled the PAGE back to screen 1 while one scrolled past it. In the reel's document a centred scrollIntoView now moves only its rail sideways. */
+  if (pick) pick.addEventListener('load', function () { try {
+    var W = pick.contentWindow, E = W.Element.prototype, own = E.scrollIntoView; if (W.__railOnly) return; W.__railOnly = 1;
+    E.scrollIntoView = function (o) {
+      if (o && typeof o === 'object' && o.inline === 'center' && this.parentElement) { var r = this.parentElement, b = this.getBoundingClientRect(), q = r.getBoundingClientRect(); r.scrollLeft += (b.left + b.width / 2) - (q.left + q.width / 2); return; }
+      return own.apply(this, arguments);
+    };
+  } catch (x) {} });
   /* v5: the card count is read from the control (cinematic v1 has 8) · scroll turns the carousel (his word 13.12: movement must be seen while he scrolls; donor idea: i4/index.html ~4895-4945) */
   var last = 0;
   addEventListener('scroll', function () {
@@ -2629,15 +2675,26 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     var css = d.createElement('style'), rules = '';
     (function (w) {   // v7 (21.12) one scroll: a control never holds the page, his word „It should flow as a whole“
       if (/^\/home-cine\//.test(f.dataset.src) || w.__oneScroll) return; w.__oneScroll = 1;
-      w.addEventListener('wheel', function (e) { if (!e.ctrlKey) window.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY); }, { capture: true, passive: true });
-      var y0 = null, x0 = 0, axis = '';
-      w.addEventListener('touchstart', function (e) { var t = e.touches[0]; y0 = t.clientY; x0 = t.clientX; axis = ''; }, { capture: true, passive: true });
-      w.addEventListener('touchmove', function (e) {
-        if (y0 === null || e.touches.length > 1) return; var t = e.touches[0], dy = t.clientY - y0, dx = t.clientX - x0;
+      /* v8 (21.12) his word „THE SCROLL is broken everywhere“: v7 read the finger in the frame's own coordinates, and the frame moves with the page,
+         so a 420 px swipe moved the page ~9 px. Now the finger is read in page coordinates, the native scroll is stopped (no double step), and a swipe ends in a fling. */
+      var py = function (t) { return t.screenY; };   // screen coordinates: the frame moves under the finger, and its events can carry the frame position of before the last move
+      var go = function (d) { window.scrollTo({ top: scrollY + d, behavior: 'instant' }); };   // the page has scroll-behavior:smooth; a smooth scrollBy per touchmove cancels the one before it (the ~9 px swipe)
+      w.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || !e.cancelable || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // not cancelable = the browser already scrolls the page (latched gesture): moving it again doubled the step
+        if (e.__one) return; e.__one = 1; e.preventDefault(); go(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+      }, { capture: true, passive: false });
+      var y0 = null, x0 = 0, axis = '', vel = 0, tl = 0, fl = 0;
+      w.addEventListener('touchstart', function (e) { var t = e.touches[0]; cancelAnimationFrame(fl); y0 = py(t); x0 = t.clientX; axis = ''; vel = 0; tl = performance.now(); }, { capture: true, passive: true });
+      w.addEventListener('touchmove', function (e) {   // a frame never scrolls and never chains (flat.js), so a touch over it always moves the page from here
+        if (y0 === null || e.touches.length > 1) return; var t = e.touches[0], y = py(t), dy = y - y0, dx = t.clientX - x0;
         if (!axis && Math.abs(dy) + Math.abs(dx) > 6) axis = Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : 'x';
-        if (axis === 'y') { window.scrollBy(0, -dy); y0 = t.clientY; x0 = t.clientX; }
+        if (axis === 'y') { if (e.cancelable) e.preventDefault(); if (e.__one) return; e.__one = 1; var now = performance.now(), before = scrollY; go(-dy);
+          var moved = scrollY - before; vel = 0.8 * (moved / Math.max(8, now - tl)) + 0.2 * vel; tl = now; y0 = py(t); x0 = t.clientX; }
+      }, { capture: true, passive: false });
+      w.addEventListener('touchend', function () {
+        if (axis === 'y' && Math.abs(vel) > 0.15) { var v = vel * 12, step = function () { v *= 0.92; if (Math.abs(v) < 0.6) return; go(v); fl = requestAnimationFrame(step); }; fl = requestAnimationFrame(step); }
+        y0 = null;
       }, { capture: true, passive: true });
-      w.addEventListener('touchend', function () { y0 = null; }, { capture: true, passive: true });
     })(f.contentWindow);
     if (f.dataset.show) {   // one selector of a donor page; its siblings along the chain are hidden, the figure fills the slot
       var keep = d.querySelector(f.dataset.show);
@@ -2721,6 +2778,44 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     es.forEach(function (e) { if (e.isIntersecting) { mount(e.target); near.unobserve(e.target); } });
   }, { rootMargin: '150% 0px' });
   frames.forEach(function (f) { if (f.dataset.eager) mount(f); else near.observe(f); });
+})();
+</script>
+<script>/* v8 (21.12) value cards of the picked hero's next event (his words „The cards should be 3-5 communicating the Preproduction event value, not 38“ · „The Cards are after the form“) */
+(function () {
+  var VC = {"friday": [["Защо", "AI вече изпълнява. Трудното е да задържим вниманието си и да си представим какво искаме."], ["Какво правите", "Създавате своето приключение с Агенти, Антиагенти и Съветници."], ["Носите", "Една задача, която се повтаря всяка седмица. Не е нужно да сте програмист."], ["Отнасяте", "Едно готово указание за Вашия агент, името на Вашия Антиагент и един въпрос за Вашия Съветник."]], "woman": [["Защо", "От прегаряне към спокойна концентрация."], ["Какво правите", "Влизате разпиляна. Влизате в образ. Излизате събрана."], ["Носите", "Една ситуация, в която губите спокойствие."], ["Отнасяте", "Вашия образ за спокойна концентрация и едно изречение, с което влизате в него."]], "writer": [["Защо", "Страхът от белия лист спира истории, които някой чака."], ["Какво правите", "Идвате с една случка. Излизате с началото на Вашата приказка."], ["Носите", "Една случка, която помните. Лист и химикал."], ["Отнасяте", "Герой, пречка и първите изречения на Вашата история."]], "reader": [["Защо", "Информацията расте, а времето не."], ["Какво правите", "Идвате с текст, който отлагате, и откривате как да го четете с радост."], ["Носите", "Един свой истински текст: статия, урок или глава от книга."], ["Отнасяте", "Главното от този текст в една мисловна карта и въпросите, с които AI Ви изпитва."]], "teen": [["Защо", "Ученето вкъщи да стане с лекота, а не със зор."], ["Какво правите", "Детето и Вие учите трудни неща с лекота."], ["Носите", "Един предмет или изпит, който тежи. Елате двамата."], ["Отнасяте", "Един спокоен начин да започвате ученето и агента „Изпитващ“ за дома."]]}, H = window.HOLA, row = document.getElementById('vc-row'), club = document.getElementById('vc-club');
+  function draw() {
+    var r = document.body.dataset.role || '', k = H.heroClub[r] || 'friday', c = H.clubs[k], cards = VC[k] || VC.friday;
+    club.textContent = 'Клуб ' + c.name + ' · ' + c.when;
+    row.innerHTML = cards.map(function (x, i) {
+      return '<div class="vc" role="button" tabindex="0">' + (i === 0 ? '<div class="vc-art" style="background-image:url(' + c.art + ');background-position:' + c.pos + '"></div>' : '') +
+        '<div class="vc-b"><span class="vc-k">' + (i + 1) + ' от ' + cards.length + '</span><h4>' + x[0] + '</h4><p>' + x[1] + '</p><span class="vc-cue">✦ отворете</span></div></div>';
+    }).join('');
+    [].forEach.call(row.querySelectorAll('.vc'), function (v) {
+      v.addEventListener('click', function () { v.classList.add('open'); v.classList.remove('flip'); void v.offsetWidth; v.classList.add('flip'); });
+    });
+  }
+  draw(); new MutationObserver(draw).observe(document.body, { attributes: true, attributeFilter: ['data-role'] });
+})();
+</script>
+<script>/* v8 (21.12) wheel ↔ 3 problems: the wedge tap shows the add-on at once, the page brings it on screen with the wheel above; „Да, това е моето чудовище“ still leads to screen 5 (K17) */
+(function () {
+  var P3 = { 1: [['Външен', 'натрупване, крайни срокове'], ['Вътрешен', 'стрес и яд'], ['Философски', 'искам ли въобще да го правя']],
+             7: [['Външен', 'работата се трупа, разговорите стават дълги и скъпи'], ['Вътрешен', 'умората, която приемате за усърдие'], ['Философски', 'Съм-НЕ-нието, отричането, че сте едно с Цялото']],
+             0: [['Вътрешен', 'Не спя. Не спирам. Не съм си на мястото.'], ['Външен', 'Всички искат нещо от мен.'], ['Философски', 'Това ли е всичко?']] };
+  var ask = window.__homeMonAsk, box = document.getElementById('monpick');
+  window.__homeMonAsk = function (k) {
+    if (ask) ask(k);
+    var n = (document.getElementById('mconf-n').textContent || '').split(' · ');
+    document.getElementById('mp-n').textContent = n[0] || ''; document.getElementById('mp-o').textContent = n[1] ? 'Капанът: ' + n[1] : '';
+    var p = P3[k] || [['Вътрешен', 'предстои'], ['Външен', 'предстои'], ['Философски', 'предстои']];
+    var row = document.getElementById('mp-row');
+    row.innerHTML = p.map(function (x) { return '<div class="mp-c" role="button" tabindex="0"><b>' + x[0] + '</b><q>' + x[1] + '</q></div>'; }).join('');
+    [].forEach.call(row.querySelectorAll('.mp-c'), function (c) { c.addEventListener('click', function () { c.classList.add('open'); }); });
+    box.hidden = false; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+    var need = function () { var r = box.getBoundingClientRect(); return r.top < 60 ? r.top - 60 : Math.max(0, r.bottom - innerHeight + 10); };
+    requestAnimationFrame(function () { var d = need(); if (d) scrollTo({ top: scrollY + d, behavior: 'smooth' }); });
+    setTimeout(function () { var d = need(); if (Math.abs(d) > 2) scrollTo({ top: scrollY + d, behavior: 'instant' }); }, 1000);   // a long way (from screen 5 back up) may not finish smoothly: land it
+  };
 })();
 </script>
 </body>

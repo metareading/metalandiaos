@@ -64,7 +64,7 @@
   }).observe(document.documentElement, { subtree: true, childList: true });
   // the box takes the content's full height: the lowest visible element decides
   function bottom() {
-    var b = 0, sy = window.scrollY || 0;
+    var b = 0, sy = (document.scrollingElement || document.documentElement).scrollTop || 0;   // v8 (21.12): the frame's own scroll, never window.scrollY (the host maps the wheel's scrollY to the page's, which grew the box by the page scroll: black screens, his word „THE SCROLL is broken everywhere“)
     [].forEach.call(document.body.children, function (c) {
       if (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName)) return;
       var cs = getComputedStyle(c); if (cs.display === 'none' || cs.position === 'fixed') return;

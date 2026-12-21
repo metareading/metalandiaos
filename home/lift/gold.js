@@ -1,16 +1,17 @@
-/* home v6 · one gold (MET-1568 · MET-3456 · 21.12.2026 · zero push)
-   His word 21.12: „the yellow is actually different from the one we use and should be … fixed from us“.
+/* home v7 · one gold = the nzh-ep6-journey palette (MET-1568 · MET-3456 · 21.12.2026 · zero push)
+   His word 21.12 (afternoon): „https://maitapp.com/nzh-ep6-journey/?karta=5 - this is the yellow color we want consistent everywhere“.
+   Palette (measured on that page 21.12): --gold #E8C77E · --light #fff5d6 · --gold2 #c9a25a · --gold3 #8a6a2e · #ffe1a0 · #e2a458 · ground #0d0a08.
    The host adds this file into each control's own document (not screen 1). The donor stays byte-identical:
-   at run time the gold family (v2 below) becomes the cream of the original attentiometer, in
-   <style> text, stylesheet rules, inline styles, SVG paint attributes and canvas paint. */
+   at run time every other gold or cream (v1 Astra, v2 cream of 21.12 morning, #ffd98a of 18.12) becomes the nearest
+   ep6-journey colour, in <style> text, stylesheet rules, inline styles, SVG paint attributes and canvas paint. */
 (function () {
-  if (window.__oneGold) return; window.__oneGold = 1;
-  /* v2 (21.12, his word „the original is more light than gold - check the original attentiometer“ and
-     „The covers of the two controls are very different. The second one is too [gold]“): the whole gold family
-     inside a control becomes the cream family of the original attentiometer (grains rgb 249,242,201). */
-  var MAP = { 'e8c77e': 'e5d19b', 'ffd98a': 'f9f2c9', 'ffbe5a': 'e1d2ab', 'ffb429': 'e5d19b', 'e2a458': 'd7c08b',
-    'f6d79a': 'f4ead0', 'ffe1a0': 'faf0d0', 'ffe9b8': 'fbf3d9', 'cc9848': 'c7b486', 'c9a25a': 'bfaa77', 'ca9944': 'c7b486',
-    'bb8a44': 'b9a875', 'ba8439': 'b9a875', 'a9722c': 'ad996b', '946332': '968560', '8a6a2e': '837355', '7a5b2b': '837355', '593c19': '544936' };
+  if (window.__oneGold) return; window.__oneGold = 3;
+  /* v3: keys are never palette colours, targets are never keys (one pass is final). */
+  var MAP = {
+    'ffd98a': 'e8c77e', 'ffbe5a': 'e8c77e', 'ffb429': 'e8c77e', 'e5d19b': 'e8c77e', 'e1d2ab': 'e8c77e',
+    'f6d79a': 'ffe1a0', 'ffe9b8': 'fff5d6', 'f9f2c9': 'fff5d6', 'faf0d0': 'fff5d6', 'fbf3d9': 'fff5d6', 'f4ead0': 'fff5d6',
+    'd7c08b': 'c9a25a', 'cc9848': 'c9a25a', 'ca9944': 'c9a25a', 'bb8a44': 'c9a25a', 'ba8439': 'c9a25a', 'c7b486': 'c9a25a', 'bfaa77': 'c9a25a', 'b9a875': 'c9a25a',
+    'a9722c': '8a6a2e', '946332': '8a6a2e', '7a5b2b': '8a6a2e', '593c19': '8a6a2e', 'ad996b': '8a6a2e', '968560': '8a6a2e', '837355': '8a6a2e', '544936': '8a6a2e' };
   function rgb(h) { return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
   var RGB = {}; Object.keys(MAP).forEach(function (k) { RGB[rgb(k).join(',')] = rgb(MAP[k]); });
   var RE = new RegExp('#(' + Object.keys(MAP).join('|') + ')\\b|(rgba?\\(\\s*)(\\d+)(\\s*,\\s*)(\\d+)(\\s*,\\s*)(\\d+)\\b', 'gi');

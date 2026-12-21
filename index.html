@@ -657,6 +657,12 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .arc .clockwrap::after{display:none!important}
 .arc #fig-clock{margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important;transform:none!important}
 .arc .clabel{flex:none}
+/* v7 (21.12) one plane, his word „It should flow as a whole, not separate parts that are not linked together and even breaking each other“:
+   a screen with a control grows with it; the control has no box, no inner scroll, nothing cut (home/lift/flat.js sizes it) */
+.scr:has(>.ctl>iframe:not([data-src^="/home-cine/"])){height:auto;min-height:calc(100svh - var(--barh));overflow:visible}
+.ctl:has(>iframe:not([data-src^="/home-cine/"])){flex:none;min-height:0}
+.ctl>iframe:not([data-src^="/home-cine/"]){position:relative;inset:auto;display:block;width:100%;height:calc(100svh - var(--barh) - 70px);border:0;outline:0;background:transparent;overflow:hidden}
+@media(min-width:1000px){.ctl:has(>iframe:not([data-src^="/home-cine/"])){flex:1 1 0;min-width:0}.scr:has(>.ctl>iframe){align-items:flex-start}.scr:has(>.ctl>iframe)>.stxt{position:sticky;top:calc(var(--barh) + 6vh);align-self:flex-start;min-height:calc(100svh - var(--barh) - 12vh)}}
 </style>
 <style>.mconf{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;margin:-64px auto 0;padding:12px 16px;max-width:420px;background:rgba(0,0,0,.82);border:1px solid #E8C77E;border-radius:14px;text-align:center}
 .mconf[hidden]{display:none}.mconf .mc-q{font-size:.85rem;opacity:.8}.mconf b{font-family:var(--serif);font-size:1.25rem;color:#E8C77E}
@@ -2133,7 +2139,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     const im=$('#mcard .art img'); im.src=m.art; im.title=m.cr; im.alt='Картата „'+m.n+'“';
     F.forEach((f,i)=>Object.assign(f,F0[i])); if(askK!==0){ F.forEach(f=>{f.q='„'+m.o+'“';f.t='Трите проблема на '+m.n+' предстоят.'}); m.c.forEach(c=>{const i=KIND[c.kind]; if(i!=null){F[i].q='„'+c.text+'“'; F[i].t=c.text.charAt(0).toUpperCase()+c.text.slice(1)+'.'}}); }
     F.forEach(f=>{f.l=m.n+' · '+f.l});   // the name stays visible: screen 5 hides its title block
-    document.body.dataset.monster=askK; $('#mconf').hidden=true; setFace(0); const s=$('#s5'); scrollTo({top:s.getBoundingClientRect().top+scrollY-56,behavior:'smooth'}); });
+    document.body.dataset.monster=askK; $('#mconf').hidden=true; window.__homeNext ? window.__homeNext('s5',()=>setFace(0)) : (setFace(0), scrollTo({top:$('#s5').getBoundingClientRect().top+scrollY-56,behavior:'smooth'})); });
   let monDown=0; monStage.addEventListener('pointerdown',()=>{monDown=performance.now()});
   monStage.addEventListener('click',e=>{
     if(performance.now()-monDown>320) return; const m=МФ(); const r=monStage.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
@@ -2508,6 +2514,21 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
    (3) donor files are shown by one selector (show) and styled from the host (css); they are never edited. */
 (function () {
   var H = window.HOLA, pick = document.querySelector('.s-pick iframe'), role = '', hooks = [];
+  /* v7 (21.12) after a pick the page moves to where the next action continues, so its add-on animation is seen from its start.
+     His word: „when you pick your choice, the screen should be actually moved to positioned where the next action continues“ */
+  window.__homeNext = function (id, after, wait) {
+    var go = function () {
+      var el = document.getElementById(id); if (!el) return;
+      var bar = (document.getElementById('bar') || { offsetHeight: 56 }).offsetHeight;
+      var top = el.getBoundingClientRect().top + scrollY - bar, done = false;
+      var end = function () { if (done) return; done = true; removeEventListener('scrollend', end); document.body.dataset.next = id; if (after) after(); };
+      if (Math.abs(top - scrollY) < 4) return end();
+      addEventListener('scrollend', end); setTimeout(end, 1100);
+      scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    wait ? setTimeout(go, wait) : go();
+  };
+  var cupLater = false;
   var $ = function (id) { return document.getElementById(id); };
   function evCard(r) {   // the next event of the picked hero (his words 13.12: dates; unknown hour = only the date)
     var c = H.clubs[H.heroClub[r || '']];
@@ -2525,7 +2546,9 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
   }
   addEventListener('message', function (e) {   // the stage posts {type:'ep5-role', hero} on a pick
     if (e.origin !== location.origin || !pick || e.source !== pick.contentWindow) return;
-    var d = e.data || {}; if (d.type === 'ep5-role' && H.roles[d.hero]) say(d.hero);
+    var d = e.data || {}; if (d.type !== 'ep5-role' || !H.roles[d.hero]) return;
+    cupLater = true; say(d.hero); cupLater = false;
+    window.__homeNext('s2', function () { var c = document.querySelector('.s-fig iframe[data-lift="/home/lift/cup"]'); try { c.contentWindow.__heroRole = d.hero; c.contentWindow.dispatchEvent(new Event('herorole')); } catch (x) {} }, 1400);
   });
 
   /* v5: the card count is read from the control (cinematic v1 has 8) · scroll turns the carousel (his word 13.12: movement must be seen while he scrolls; donor idea: i4/index.html ~4895-4945) */
@@ -2541,6 +2564,18 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     var d; try { d = f.contentDocument; } catch (x) { return; }
     if (!d || !d.body || f.contentWindow.location.href === 'about:blank') return;
     var css = d.createElement('style'), rules = '';
+    (function (w) {   // v7 (21.12) one scroll: a control never holds the page, his word „It should flow as a whole“
+      if (/^\/home-cine\//.test(f.dataset.src) || w.__oneScroll) return; w.__oneScroll = 1;
+      w.addEventListener('wheel', function (e) { if (!e.ctrlKey) window.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY); }, { capture: true, passive: true });
+      var y0 = null, x0 = 0, axis = '';
+      w.addEventListener('touchstart', function (e) { var t = e.touches[0]; y0 = t.clientY; x0 = t.clientX; axis = ''; }, { capture: true, passive: true });
+      w.addEventListener('touchmove', function (e) {
+        if (y0 === null || e.touches.length > 1) return; var t = e.touches[0], dy = t.clientY - y0, dx = t.clientX - x0;
+        if (!axis && Math.abs(dy) + Math.abs(dx) > 6) axis = Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : 'x';
+        if (axis === 'y') { window.scrollBy(0, -dy); y0 = t.clientY; x0 = t.clientX; }
+      }, { capture: true, passive: true });
+      w.addEventListener('touchend', function () { y0 = null; }, { capture: true, passive: true });
+    })(f.contentWindow);
     if (f.dataset.show) {   // one selector of a donor page; its siblings along the chain are hidden, the figure fills the slot
       var keep = d.querySelector(f.dataset.show);
       for (var n = keep; n && n !== d.body; n = n.parentNode) {
@@ -2564,11 +2599,14 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     rules += f.dataset.css || '';
     if (!/^\/home-cine\//.test(f.dataset.src)) { var gs = d.createElement('script'); gs.src = '/home/lift/gold.js'; d.head.appendChild(gs); }   // home v6 (21.12): the old Astra gold inside each donor becomes #E8C77E at run time; donor bytes unchanged (MET-1568)
     if (rules) { css.textContent = rules; d.head.appendChild(css); }
+    if (!/^\/home-cine\//.test(f.dataset.src)) { var fs = d.createElement('script'); fs.src = '/home/lift/flat.js'; d.head.appendChild(fs); }   // v7 (21.12): one plane, no box, nothing cut (his word „remove the frames“)
     if (f.dataset.lift) {   // home v3 (20.12): Astra's visual layer over the unchanged donor, added into its own document
       var lc = d.createElement('link'); lc.rel = 'stylesheet'; lc.href = f.dataset.lift + '.css'; d.head.appendChild(lc);
       var ls = d.createElement('script'); ls.src = f.dataset.lift + '.js'; d.head.appendChild(ls);
     }
-    if (f.dataset.start) { var first = d.querySelector(f.dataset.start); if (first) setTimeout(function () { first.click(); }, 900); }
+    if (f.dataset.start) (function try1(k) {   // v7: the start element may be built after load; try for up to 6 s
+      var first = d.querySelector(f.dataset.start); if (first && d.defaultView.location.hash.indexOf('#deck') < 0) setTimeout(function () { var t = d.querySelector(f.dataset.start) || first; t.click(); }, 900);   /* the map may re-lay out its tiles meanwhile: click the live one */ else if (!first && k < 20) setTimeout(function () { try1(k + 1); }, 300);
+    })(0);
     if (f.dataset.seal) {   // the seal book: a tap on the portrait turns to the next seal (the donor's own seal buttons are clicked)
       var k = 0, seals = d.querySelectorAll('.seal');
       setTimeout(function () { if (seals[0]) seals[0].click(); }, 900);
@@ -2578,6 +2616,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       var b = d.querySelector('.brand'); if (b) b.innerHTML = role === 'woman' ? 'Нова <span>Жена</span>' : 'ma<span>itapp</span>';
     });
     if (f.dataset.lift === '/home/lift/cup') hooks.push(function () {   // MET-1568 (21.12): the hero figure shows the picked production's Eidolon avatar
+      if (cupLater) return;   // v7: the reel pick sets it after the page arrives on screen 2
       f.contentWindow.__heroRole = role || 'woman'; try { f.contentWindow.dispatchEvent(new Event('herorole')); } catch (x) {}
     });
     if (f.dataset.past) hooks.push(function () {   // star 8 = the next event of the picked hero

@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Метачетене · 29 януари – 2 февруари 2027 · Димитър Караманчев</title>
 <meta name="description" content="Целта Ви чака. Информацията расте, а времето не. Метачетене: пет дни, 29 януари – 2 февруари 2027, 12 места. Води Димитър Караманчев.">
+<link rel="preload" as="image" href="img/mc/astronomer-card.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
@@ -588,12 +589,12 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 .hero .film{position:relative;margin:14px 0 6px;height:min(62svh,540px);min-height:340px;background:var(--bg);overflow:hidden;border-radius:var(--r);border:1px solid rgba(232,199,126,.3)}
 .hero .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
 .hero .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;pointer-events:none}
-.hero .film[data-mode=carousel] .poster{display:none}
+.hero .film[data-mode=carousel] .poster{opacity:0;visibility:hidden;transition:opacity 1s ease .4s,visibility 0s linear 1.4s}   /* MET-3512: the still picture fades out while the film canvas fades in (1.2 s) */
 .hero .film.still::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(13,10,8,.9),transparent 38%)}
 .hero .film.still iframe{visibility:hidden}
 .hero .film .i4cr{z-index:2}
 /* r4: step 1 = the interest, two big choices with the look of the page buttons (.cta) */
-.hero .interest{margin:12px 0 6px}
+.hero .interest{margin:12px 0 6px;min-height:144.84px}   /* MET-3512: the room of the question and its two buttons is held before the script fills it, so the picture box does not jump */
 .hero .int-ask{margin:0 0 6px;font:600 1.35rem/1.15 var(--serif);color:#fff5d6}
 .hero .int-btns{display:flex;flex-direction:column;gap:10px}
 .hero .int-btns .cta{justify-content:center;text-align:center;cursor:pointer;width:100%;min-height:52px;font:600 1.02rem/1.2 var(--sans);-webkit-appearance:none;appearance:none}
@@ -718,8 +719,8 @@ html[data-hero] .hero .when{display:none}
       </div>
       <figure class="film wait" id="film" data-mode="wait">
         <iframe id="film-frame" data-src="/christmas/carousel/frame.html" title="Филмова въртележка · 6 героя" allow="autoplay"></iframe>
-        <img class="poster" src="" alt="" decoding="async">
-        <p class="i4cr" id="film-credit"></p>
+        <img class="poster" src="img/mc/astronomer-card.webp" alt="Johannes Vermeer · The Astronomer · 1668" width="597" height="800" fetchpriority="high" decoding="async">
+        <p class="i4cr" id="film-credit">Johannes Vermeer · The Astronomer · 1668</p>
       </figure>
       <div class="pick" id="pick" hidden>
         <p class="roles-ask" id="roles-ask"></p>
@@ -812,7 +813,7 @@ html[data-hero] .hero .when{display:none}
   </div>
   <div class="mfig tapable" id="fig-scale" data-bleed="always" data-tap>
     <div class="dial" id="dial" aria-hidden="true">
-      <div class="port"><img class="storm" src="img/mc/scholar.webp" title="Rembrandt · A Scholar in His Study · 1634" alt="" width="896" height="1195" decoding="async"><img class="dawn" id="sc-dawn" src="img/mc/geographer.webp" title="Johannes Vermeer · The Geographer · 1669" alt="" width="896" height="1195" loading="lazy" decoding="async"></div>
+      <div class="port"><img class="storm" src="img/mc/scholar.webp" title="Rembrandt · A Scholar in His Study · 1634" alt="" width="896" height="1195" loading="lazy" decoding="async"><img class="dawn" id="sc-dawn" src="img/mc/geographer.webp" title="Johannes Vermeer · The Geographer · 1669" alt="" width="896" height="1195" loading="lazy" decoding="async"></div>
     </div>
     <canvas data-фигура="dial" role="img" aria-label="Циферблатът на петте стъпала: стрелка от златни частици, искри по дъгата при всяка смяна, буря около циферблата, която става зора"></canvas>
     <img class="poster" src="img/mc/geographer.webp" alt="Учен вдига поглед от картата към светлината" width="896" height="1195" hidden loading="lazy" decoding="async">
@@ -2730,7 +2731,8 @@ return {
   var gl = false; try { var cv = document.createElement('canvas'); gl = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (x) {}
   function setMode(m) { (window.__filmModes = window.__filmModes || []).push(m); mode = m; window.__filmMode = m; window.__filmStill = m === 'still'; film.dataset.mode = m; film.classList.toggle('still', m === 'still'); film.classList.toggle('wait', m === 'wait'); document.body.classList.toggle('hero-still', m === 'still'); window.__filmWhy = why; }
   function showPoster() {
-    var h = S.hero || (S.interest && byId(intOf2(S.interest).heroes[0])) || HEROES[0];
+    var h = S.hero || (S.interest && byId(intOf2(S.interest).heroes[0]));
+    if (!h) { if (mode !== 'carousel') cred.textContent = poster.alt; return; }   // no choice yet: the painting from the HTML stays
     poster.src = IMG(h.img); poster.alt = h.credit; poster.style.objectPosition = h.pos; if (mode !== 'carousel') cred.textContent = h.credit;
   }
   function intOf2(id) { return INTS.filter(function (i) { return i.id === id; })[0]; }
@@ -2739,8 +2741,9 @@ return {
   function toCarousel() {   // the frame is up: wait for its first drawn frame (body.ready), then drop the poster
     setMode('wait'); var n = 0; clearInterval(poll);
     poll = setInterval(function () {
-      n++; var ok = false; try { ok = frame.contentDocument.body.classList.contains('ready') || !!frame.contentDocument.body.dataset.poster; } catch (x) { ok = n > 6; }
-      if (ok || n > 30) { clearInterval(poll); setMode('carousel'); cred.textContent = S.hero ? S.hero.credit : ''; }
+      var ok = false, failed = ''; try { var b = frame.contentDocument.body; failed = b.dataset.poster || ''; ok = b.classList.contains('ready'); } catch (x) { ok = ++n > 6; }
+      if (failed) { clearInterval(poll); why = failed; setMode('still'); showPoster(); }   // the film could not draw: the picture stays
+      else if (ok) { clearInterval(poll); setMode('carousel'); cred.textContent = S.hero ? S.hero.credit : ''; }
     }, 100);
   }
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&](reduced|nogl)=1/.test(location.search);

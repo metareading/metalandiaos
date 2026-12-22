@@ -11,7 +11,7 @@
    (Friedrich), here it is Фибо (Dürer), so all 8 awakeners of the brief are on the reel. Credits = CREDITS of the same file; Dürer added.
    Order = the order of the awakeners (1 Доверка … 8 Творея). Dates = the brief (pre-production meetings); each hero gets the club of HERO_CLUB in build.py (its next meeting).
    img = file in ./art/ · pos = focus of the figure in the painting (x y, for the breath and the light) · accent = the colour of the hero. */
-export default {
+const CFG = {
   ui: { stage: 'Осемте героя на Металандия', sets: 'Герои', heroes: 'Изберете героя си', back: 'Назад',
         hint: 'Докоснете картината, за да изберете героя си', picked: 'Вашият герой' },
   sets: [
@@ -28,8 +28,18 @@ export default {
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
       production: 'Метачетене · вт 29.12', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',
-      production: 'Метаписане · пон 21.12', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
+      production: 'Метаписане · пон 28.12', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
     { id: 'set-8', accent: '#8E44AD', heroes: [{ id: 'writer', name: 'Писател', cls: 'Метаписане',
-      production: 'Метаписане · пон 21.12', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
+      production: 'Метаписане · пон 28.12', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
   ],
 };
+
+/* 22.12 MET-3456: a passed date drops off the hero's caption (the name stays). */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+CFG.sets.forEach((s) => s.heroes.forEach((h) => {
+  h.production = h.production.replace(/ · [а-я]+ (\d{1,2})\.(\d{1,2})$/, (all, day, month) => {
+    const d = new Date(today.getFullYear(), month - 1, +day); if (today - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1);
+    return d < today ? '' : all;
+  });
+}));
+export default CFG;

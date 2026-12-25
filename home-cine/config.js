@@ -16,30 +16,33 @@ const CFG = {
         hint: 'Докоснете картината, за да изберете героя си', picked: 'Вашият герой' },
   sets: [
     { id: 'set-1', accent: '#2E8B6F', heroes: [{ id: 'mother', name: 'Майка', cls: 'МетаРодител',
-      production: 'МетаТийн · вт 05.01', img: 'nw-nw-n17.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Woman before the Rising Sun · c. 1818' }] },
+      production: 'МетаТийн · вт 05.01@20 | вт 19.01', img: 'nw-nw-n17.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Woman before the Rising Sun · c. 1818' }] },
     { id: 'set-2', accent: '#D6537F', heroes: [{ id: 'woman', name: 'Жена', cls: 'Нова Жена',
-      production: 'Нова Жена · пон 21.12', img: 'hero-lyubka-waterhouse-soul-of-the-rose.jpg', pos: '50% 36%', credit: 'John William Waterhouse · The Soul of the Rose · 1908' }] },
+      production: 'Нова Жена · пон 04.01 | пон 18.01', img: 'hero-lyubka-waterhouse-soul-of-the-rose.jpg', pos: '50% 36%', credit: 'John William Waterhouse · The Soul of the Rose · 1908' }] },
     { id: 'set-3', accent: '#2F6DB5', heroes: [{ id: 'director', name: 'Режисьор', cls: 'И4',
-      production: 'FrAIday · пт 18.12', img: 'hero-doverka-leonardo-ermine.jpg', pos: '52% 40%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490' }] },
+      production: 'FrAIday · пт 08.01 | пт 15.01', img: 'hero-doverka-leonardo-ermine.jpg', pos: '52% 40%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490' }] },
     { id: 'set-4', accent: '#C8502B', heroes: [{ id: 'teen', name: 'Тийн', cls: 'МетаТийн',
-      production: 'МетаТийн · вт 05.01', img: 'nw-d01-16.jpg', pos: '50% 40%', credit: 'John Everett Millais · The Boyhood of Raleigh · 1870' }] },
+      production: 'МетаТийн · вт 05.01@20 | вт 19.01', img: 'nw-d01-16.jpg', pos: '50% 40%', credit: 'John Everett Millais · The Boyhood of Raleigh · 1870' }] },
     { id: 'set-5', accent: '#B8962E', heroes: [{ id: 'man', name: 'Мъж', cls: 'МеттаМъж',
-      production: 'FrAIday · пт 18.12', img: 'nw-nw-n08.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818' }] },
+      production: 'FrAIday · пт 08.01 | пт 15.01', img: 'nw-nw-n08.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818' }] },
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
-      production: 'Метачетене · вт 29.12', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
+      production: 'Метачетене · вт 29.12@20 | вт 12.01', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',
-      production: 'Метаписане · пон 28.12', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
+      production: 'Метаписане · пон 28.12@20', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
     { id: 'set-8', accent: '#8E44AD', heroes: [{ id: 'writer', name: 'Писател', cls: 'Метаписане',
-      production: 'Метаписане · пон 28.12', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
+      production: 'Метаписане · пон 28.12@20', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
   ],
 };
 
-/* 22.12 MET-3456: a passed date drops off the hero's caption (the name stays) · 25.12: at 20:00, when the evening is over, as in clubOf of index.html. */
+/* 25.12 MET-3456: the hero's caption shows the first date that is not over, as clubOf in index.html; „@20“ = over at 20:00, else at midnight; none left = only the name. */
 const now = new Date();
 CFG.sets.forEach((s) => s.heroes.forEach((h) => {
-  h.production = h.production.replace(/ · [а-я]+ (\d{1,2})\.(\d{1,2})$/, (all, day, month) => {
-    const d = new Date(now.getFullYear(), month - 1, +day, 20); if (now - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1); else if (d - now > 183 * 864e5) d.setFullYear(d.getFullYear() - 1);
-    return d <= now ? '' : all;
+  const [name, dates] = h.production.split(' · ');
+  const left = (dates || '').split(' | ').find((x) => {
+    const m = /(\d{1,2})\.(\d{1,2})(?:@(\d+))?$/.exec(x); if (!m) return false;
+    const d = new Date(now.getFullYear(), m[2] - 1, +m[1], +(m[3] || 24)); if (now - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1); else if (d - now > 183 * 864e5) d.setFullYear(d.getFullYear() - 1);
+    return d > now;
   });
+  h.production = left ? name + ' · ' + left.replace(/@\d+$/, '') : name;
 }));
 export default CFG;

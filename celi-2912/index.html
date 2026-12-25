@@ -1303,7 +1303,7 @@ html.evening-passed #hero .quest,html.evening-passed #hero .ctarow,html.evening-
 #faces button,#album .close,#mmcard .mmc-go{min-height:44px}
 #mmcard .mmc-x,.mrpg-popup .mrpg-popup__x{width:44px;height:44px}
 .fcard .mrpg__checkbox{margin-top:0}
-.fcard .mrpg__checkbox input{margin-top:15px}
+#mrpgForm .mrpg__checkbox input{width:22px;height:22px;flex:none;margin-top:11px}
 .fcard .mrpg__checkbox label{padding:11px 0;line-height:1.45}
 footer a{display:inline-block;padding:14px 4px}
 html.at-form #cards{opacity:0!important;pointer-events:none}
@@ -1592,6 +1592,7 @@ html.evening-passed #nzp #hero .evening-passed-note{text-align:left}
 @media (min-width:900px){.mk button i{height:74px}#nzp #hero .mission{text-wrap:balance}}
 @media (max-width:899px){#nzp .ev-facts b{font-size:20px}}
 @media (min-width:900px){#nzp #pathpin.st .st-lab.on{max-width:none}}
+@media (min-width:641px){#mrpgForm .mrpg__checkbox input{width:22px;height:22px;flex:none;margin-top:4px}}
 #nzp #s-hero .ev-foot{margin-top:0}
 
 /* the evening is over (2 hours after the start): the game stays, every invitation to sign up goes */
@@ -2096,6 +2097,7 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
       }
 
       if (mrpgHasError) {
+        { const bad = [...mrpgFormEl.querySelectorAll('.mrpg__error')].find(e => e.textContent.trim()); const inp = bad && mrpgFormEl.querySelector('[name="' + bad.dataset.mrpgErrorFor + '"]'); if (inp) { inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'center' }); } }   /* the first wrong field comes into view */
         mrpgStatusEl.textContent = 'Моля, коригирайте полетата и опитайте отново.';
         mrpgStatusEl.classList.add('is-error');
         mrpgIsSubmitting = false;

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0a08">
+<title>Осемте героя · кинематографична сцена</title>
+<link rel="icon" href="data:,">
+<!--
+  cinematic-v9 · the cinematic hero control of maitapp.com · drops in for control/home-now/ (same file names: index.html · frame.html · engine.js · decor-film.js · config.js)
+  Base = the home's film control: engine.js (byte copy of home-now) · the night film set and the turning reel (decor-film.js) · the pick glue and its messages (this file).
+  The card look = the v6 gallery (MET-3065): the whole painting in a gilded frame on a parchment mount, the gold thread and knot, the name in serif.
+  Flow: the reel steps one hero every 3 s (each painting assembles from its own dust, breathes, the light moves) → a tap picks → the painting steps out to the camera
+  and its colour lights the stage (≈2 s) → it goes back and the reel turns on. Messages to the page: {type:'ep5-role', hero} and {type:'metahero', hero, set, name}.
+  Run: python3 -m http.server <port> --directory cinematic-v9 → http://127.0.0.1:<port>/ (vendor/three.module.js = the site's own /vendor copy, md5 a762b858…).
+-->
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant.woff) format('woff');font-weight:300 700;font-style:normal;font-display:block}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-italic.woff) format('woff');font-weight:300 700;font-style:italic;font-display:block}
+:root{
+  --bg:#0d0a08; --bg2:#15100c; --ink:#F0EBE0; --ink2:#d9d0bd; --mute:#a99e8a;
+  --gold:#E8C77E; --gold3:#8a6a2e; --light:#fff5d6; --parch:#efe4c9; --parchink:#2a1f16;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --accent:var(--gold);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.sr,#pick,.back{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+
+#stage{position:fixed;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gl{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
+.ready #gl{opacity:1}
+/* the lens: a soft vignette · the colour of the chosen hero blooms on the stage */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 44%,transparent 54%,rgba(13,10,8,.62) 100%)}
+#bloom{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.2s ease;mix-blend-mode:screen;
+  background:radial-gradient(70% 48% at 50% 40%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 72%)}
+body[data-hero] #bloom{opacity:1;transition:opacity .5s ease}
+.poster-art,.prail{display:none!important}
+.poster #gl{display:none}
+
+/* 8 hero marks at the top: thin gold dashes, the current one in its hero's colour */
+.bulbs{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:0;z-index:3;transition:opacity .5s}
+.bulbs i{display:none}
+.bulbs button{width:34px;height:40px;display:grid;place-items:center}
+.bulbs button::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--mute);opacity:.45;transition:all .5s}
+.bulbs button.cur::before{width:26px;background:var(--accent);opacity:1;box-shadow:0 0 10px var(--accent)}
+body[data-hero]:not(.poster) .bulbs{opacity:0;pointer-events:none}
+
+/* one quiet line under the reel: the invitation, then the hero you picked */
+#line{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:3;text-align:center;padding:0 22px;font:italic 500 19px/1.25 var(--serif);color:var(--ink2);
+  text-shadow:0 1px 10px #000;opacity:0;transition:opacity 1s ease .6s;pointer-events:none}
+.ready #line{opacity:.92}
+#line b{font-style:normal;font-weight:600;color:var(--light)}
+body[data-hero] #line{opacity:0;transition:opacity .3s}
+
+/* the pick: the name and the class in one line · the production · the master */
+#hero{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 18px max(18px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+body[data-hero] #hero{opacity:1;transform:none;transition:opacity .7s .35s,transform .9s .35s}
+#hero h1{font:600 36px/1.05 var(--serif);color:var(--light);text-shadow:0 0 26px color-mix(in srgb,var(--accent) 80%,transparent),0 2px 12px #000;white-space:nowrap}
+#hero h1 i{font-style:normal;color:color-mix(in srgb,var(--accent) 55%,var(--light))}
+#hero p{margin-top:6px;font:600 15px/1.2 var(--sans);color:color-mix(in srgb,var(--accent) 45%,var(--light));letter-spacing:.08em;text-transform:uppercase}
+#hero small{display:block;margin-top:6px;font:italic 500 15px/1.2 var(--serif);color:var(--gold);opacity:.9}
+@media (min-width:900px){
+  #hero{left:auto;right:0;top:0;width:min(540px,44vw);justify-content:center;padding:0 40px}
+  #hero h1{font-size:54px;white-space:nowrap}
+  #hero p{font-size:17px}#hero small{font-size:19px}
+  #line{font-size:23px}
+  .bulbs button{width:40px}
+}
+
+/* reduced motion / no WebGL: one still painting in its frame, the marks choose · no animation, no inner scroll */
+#still{display:none}
+.poster #still{display:flex;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:64px 20px 56px}
+#still img{max-width:100%;max-height:calc(100% - 92px);object-fit:contain;filter:drop-shadow(0 18px 40px #000);cursor:pointer}
+#still b{font:600 34px/1 var(--serif);color:var(--light)}
+#still small{font:italic 500 15px/1.2 var(--serif);color:var(--gold)}
+.poster[data-hero] #still small,.poster[data-hero] #still b{visibility:hidden}
+.poster #hero{background:linear-gradient(to top,var(--bg) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="s-flow">
+
+<div id="stage" role="img">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg class="poster-art" viewBox="0 0 375 812" aria-hidden="true"></svg>
+</div>
+<div id="bloom" aria-hidden="true"></div>
+<nav class="bulbs"></nav>
+<button class="back" type="button">‹</button>
+<figure id="still"><img alt="" decoding="async"><b></b><small></small></figure>
+<div id="veil"></div>
+<nav id="pick"></nav>
+<p id="line" aria-hidden="true"></p>
+<section id="hero" aria-live="polite"><div class="hero-art"></div><h1></h1><p></p><small></small></section>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<!-- the engine's contract with the DOM: the cards live in #sheet · the sheet, the menu and the reward are never shown -->
+<section class="sheet" id="sheet" aria-hidden="true" hidden>
+  <div class="sheet-head"><button class="prev" type="button"></button><div class="sheet-dots"></div><button class="next" type="button"></button><button class="x" type="button"></button></div>
+  <div class="sheet-body"></div>
+</section>
+<button class="more" type="button" hidden></button><button class="menu-btn" type="button" hidden></button><nav id="menu" hidden></nav><aside id="reward" hidden></aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { mount } from './engine.js';
+import config from './config.js';
+import { preloadArt, ART } from './shared/art-kit.js';
+window.__v9config = config;
+const { default: decor, posterCard } = await import('./decor-film.js');
+
+const $ = s => document.querySelector(s), body = document.body, root = document.documentElement;
+const Q = new URLSearchParams(location.search), REDUCED = Q.has('reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BEAT = 3000, MOMENT = 2300;                              // the reel steps every 3 s · the stage moment of a pick
+$('#stage').setAttribute('aria-label', config.ui.stage); $('.bulbs').setAttribute('aria-label', config.ui.sets); $('#pick').setAttribute('aria-label', config.ui.heroes); $('.back').setAttribute('aria-label', config.ui.back);
+$('.sheet-body').innerHTML = config.sets.map(s => `<article id="${s.id}" data-title="${s.heroes[0].name} · ${s.heroes[0].cls}" data-teaser="${s.heroes[0].production}" data-accent="${s.accent}" data-heroes="${s.heroes.map(h => [h.id, h.name, h.production, s.accent].join(':')).join('|')}"></article>`).join('');
+$('#pick').innerHTML = config.sets.map(s => `<div data-set="${s.id}">${s.heroes.map(h => `<button type="button" data-hero="${h.id}">${h.name} · ${h.cls}</button>`).join('')}</div>`).join('');
+const byId = Object.fromEntries(config.sets.flatMap((s, i) => s.heroes.map(h => [h.id, { ...h, set: s.id, i, accent: s.accent }])));
+
+await preloadArt({ sets: config.sets.map(s => ({ ...s, heroes: s.heroes.map(h => ({ ...h, img: h.img })) })) });
+const fonts = document.fonts ? Promise.race([document.fonts.load('600 76px "Cormorant Garamond"'), new Promise(r => setTimeout(r, 1500))]) : null; if (fonts) await fonts;
+mount({ decor });                                              // the engine is not touched · the decor and the words come from outside
+const P = window.__proto;
+let picked = '', moment = 0, lastTouch = 0, lastSet = -2, wasOpen = false;
+
+const cur = () => { const s = P.state(); return s.mode === 'flow' || s.mode === 'drag' ? Math.max(0, s.near) : s.idx; };
+function setLine() {
+  const h = picked && byId[picked];
+  $('#line').innerHTML = ''; if (h) { $('#line').append(config.ui.picked + ': '); const b = document.createElement('b'); b.textContent = `${h.name} · ${h.cls}`; $('#line').append(b); }
+  else $('#line').textContent = config.ui.hint;
+}
+function choose(i) {                                           // a pick: the painting steps out, its colour lights the stage, one line says who
+  const set = config.sets[i], h = set.heroes[0];
+  picked = h.id; body.dataset.hero = h.id; root.style.setProperty('--accent', set.accent);
+  const h1 = $('#hero h1'); h1.textContent = h.name + ' '; const em = document.createElement('i'); em.textContent = '· ' + h.cls; h1.append(em);
+  $('#hero p').textContent = h.production; $('#hero small').textContent = h.credit;
+  if (P.state().mode !== 'open' && !body.classList.contains('poster')) P.open(i);
+  parent.postMessage({ type: 'ep5-role', hero: h.id, set: set.id, awakener: h.awakener }, '*');     // the page keeps the role (join.js) · no navigation
+  parent.postMessage({ type: 'metahero', hero: h.id, set: set.id, name: h.name }, '*');
+  dispatchEvent(new CustomEvent('metahero', { detail: { hero: h.id, set: set.id } }));
+  setLine(); clearTimeout(moment); lastTouch = performance.now();
+  moment = setTimeout(endMoment, body.classList.contains('poster') ? MOMENT * 2 : MOMENT * 3);   // a fallback; the frame clock ends the moment
+}
+function endMoment() {                                         // the painting goes back to the reel · the reel turns on, the next hero is seen coming
+  clearTimeout(moment); if (!body.dataset.hero) return; delete body.dataset.hero; lastTouch = 0;
+  if (P.state().mode === 'open') P.focus(P.state().idx);
+}
+function sync() {
+  const st = P.state(), i = cur(), set = config.sets[i];
+  if (!body.dataset.hero && set) root.style.setProperty('--accent', set.accent);
+  if (st.mode === 'open' && !wasOpen && !body.dataset.hero) choose(st.idx);          // any open of the engine (tap on the front card, swipe up, Enter) is a pick
+  if (st.mode !== 'open' && wasOpen && body.dataset.hero) { clearTimeout(moment); delete body.dataset.hero; }
+  wasOpen = st.mode === 'open';
+  if (body.classList.contains('poster')) still(i);
+}
+function still(i) {                                            // poster: the whole painting of the hero at the front
+  const set = config.sets[i], h = set.heroes[0], a = ART.byHero[h.id], im = $('#still img');
+  if (im.dataset.hero !== h.id) { im.dataset.hero = h.id; const cv = posterCard(h, set.accent); im.src = cv ? cv.toDataURL('image/jpeg', .88) : a.img.src; im.alt = `${h.name} · ${h.credit}`; }
+  $('#still b').textContent = `${h.name} · ${h.cls}`; $('#still small').textContent = h.credit;
+}
+new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
+$('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const i = byId[b.dataset.hero].i; if (P.state().mode !== 'open') P.focus(i); choose(i); } });
+$('#still img').addEventListener('click', () => choose(cur()));
+$('.back').addEventListener('click', endMoment);
+addEventListener('keydown', e => { if (e.key === 'Escape' && body.dataset.hero) { e.stopImmediatePropagation(); endMoment(); } }, true);
+
+/* taps: on the front card → the engine opens it (= pick) · on a side card → the engine brings it · on the empty stage → it picks the front hero (the reel never falls back) */
+const RAY = new THREE.Raycaster(), RV = new THREE.Vector2(); let down = null;
+const planes = () => { const o = []; P.dbg().scene.traverse(m => { if (m.isMesh && m.userData && Number.isInteger(m.userData.i)) o.push(m); }); return o; };
+const cardAt = (x, y) => { if (!P.dbg().camera) return -1; RV.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); RAY.setFromCamera(RV, P.dbg().camera); const h = RAY.intersectObjects(planes(), false)[0]; return h ? h.object.userData.i : -1; };
+addEventListener('pointerdown', e => {
+  lastTouch = performance.now(); if (!e.target.closest('#stage') || body.classList.contains('poster')) return;
+  if (body.dataset.hero) { e.stopPropagation(); down = { x: e.clientX, y: e.clientY, own: 'moment' }; return; }   // a tap in the moment only ends it
+  const st = P.state(); if (st.mode === 'focus' && cardAt(e.clientX, e.clientY) < 0) { e.stopPropagation(); down = { x: e.clientX, y: e.clientY, own: 'stage' }; } else down = null;
+}, true);
+addEventListener('pointerup', e => {
+  const d = down; down = null; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (d.own === 'moment') { if (Math.hypot(dx, dy) < 10) endMoment(); return; }
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) P.focus(P.state().idx + (dx < 0 ? 1 : -1));
+  else if (Math.hypot(dx, dy) < 10) { const i = P.state().idx; P.open(i); }
+}, true);
+
+/* the reel steps by itself ≈ every 3 s: a glide of ≈ .8 s, then the painting stands 2.2 s on the frame clock (paused 5 s after a touch, during a pick, in a hidden tab) */
+setInterval(() => {
+  if (REDUCED || document.hidden || !body.classList.contains('ready') || body.classList.contains('poster')) return;
+  const h = window.__v9hold ? window.__v9hold() : { hold: 0, pick: 0 };
+  if (body.dataset.hero) { if (h.pick > 1.4) endMoment(); return; }               // the stage moment: the painting stands 1.4 s in the hand, then goes back
+  if (performance.now() - lastTouch < 5000) return;
+  const st = P.state(); if (st.mode === 'focus' && h.hold > 2.2) P.focus(st.idx + 1); else if (st.mode === 'flow') P.focus(Math.max(0, st.near));
+}, 120);
+let tries = 0; const iv = setInterval(() => { if (body.classList.contains('ready') || ++tries > 80) { clearInterval(iv);
+  setLine(); if (body.classList.contains('ready') && !body.classList.contains('poster')) setTimeout(() => { if (P.state().mode === 'flow') P.focus(0); }, 700); } }, 100);   // on load: the camera moves in to the first hero
+
+/* the page: { type:'choose', hero } · { type:'back' } · { type:'focus', idx } · scroll of the page turns the reel through 'focus' */
+addEventListener('message', e => { const m = e.data || {}; if (e.source !== parent || parent === window) return;
+  if (m.type === 'back') endMoment();
+  if (m.type === 'focus' && Number.isInteger(m.idx)) { lastTouch = performance.now() - BEAT; P.focus(m.idx); }
+  if (m.type === 'choose' && byId[m.hero] && picked !== m.hero) { const i = byId[m.hero].i; if (body.dataset.hero) endMoment(); P.focus(i); setTimeout(() => choose(i), 350); }
+});
+setInterval(() => { const i = cur(); if (i !== lastSet && i >= 0) { lastSet = i; parent.postMessage({ type: 'set', idx: i }, '*'); } }, 250);
+window.__v9 = { choose, endMoment, byId, cardAt };                    // gate hook (Playwright)
+sync(); parent.postMessage({ type: 'ready' }, '*');
+</script>
+</body>
+</html>

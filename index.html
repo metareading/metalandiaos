@@ -2511,7 +2511,7 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
 
 <script>
 /* Waitlist wiring — real handler for the inline form (v1 placebo replaced).
-   Contract: POST {name,email,company} -> {ok:true} | 400 invalid_email | 429 rate_limited.
+   Contract: POST {name,email,company,club,club_date} -> {ok:true} | 400 invalid_email | 429 rate_limited.
    "company" is the honeypot from the hidden .hp-field, sent verbatim. No phone field. */
 (function () {
   var ENDPOINT = 'https://comfortable-reflection-production.up.railway.app/maitapp/waitlist';
@@ -2573,7 +2573,9 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
       var payload = {
         name: nameEl ? nameEl.value.trim() : '',
         email: emailEl ? emailEl.value.trim() : '',
-        company: companyEl ? companyEl.value : '' // honeypot — sent as-is
+        company: companyEl ? companyEl.value : '', // honeypot — sent as-is
+        club: form.dataset.club || '',           // MET-3498: the club and the evening the card showed (written by evCard)
+        club_date: form.dataset.clubDate || ''
       };
 
       fetch(ENDPOINT, {
@@ -2647,11 +2649,12 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     };
     if (!r) { var first = null; Object.keys(H.clubs).forEach(function (j) { var n = j !== 'teen' && next(H.clubs[j]); if (n && (!first || n[0] < first)) { first = n[0]; k = j; } }); }
     var c = H.clubs[k], n = next(c);
-    return { k: k, c: Object.assign({}, c, { ban: n ? n[1] : c.name, when: n ? n[2] : '' }) };
+    return { k: k, end: n && n[0], c: Object.assign({}, c, { ban: n ? n[1] : c.name, when: n ? n[2] : '' }) };
   }
   window.__homeClub = clubOf;
   function evCard(r) {   // the next event of the picked hero (his words 13.12: dates; unknown hour = only the date)
-    var c = clubOf(r).c;
+    var o = clubOf(r), c = o.c, f = $('wlForm'), d = o.end && new Date(o.end - 1);   // MET-3498: the form keeps what the card shows; end − 1 ms = the evening's own day, local time
+    f.dataset.club = o.k; f.dataset.clubDate = d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : '';
     $('ev-ban').textContent = c.ban; $('ev-name').textContent = 'Клуб ' + c.name; $('ev-when').textContent = c.when;
     var a = $('ev-art'); a.style.backgroundImage = 'url(' + c.art + ')'; a.style.backgroundPosition = c.pos; $('ev-cr').textContent = c.credit;
   }

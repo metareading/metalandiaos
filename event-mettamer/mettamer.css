@@ -1,0 +1,130 @@
+#mettamap{margin-top:0}
+#mm-stage{
+  isolation:isolate;overflow-x:clip;
+  background:radial-gradient(closest-side,#302b2199,#19181570 80%,transparent);
+}
+#mm-stage :is(.mm-skel,.mm-hit,.mm-dust){
+  top:var(--top,0);height:var(--size,100%);
+  transform-origin:50% 44.843%;
+  transform:var(--tilt,none);
+  will-change:transform
+}
+#mm-stage::before{
+  content:"";position:absolute;inset:calc(var(--floor) - 25px) 2% auto;height:60px;
+  background:radial-gradient(ellipse,#000 5%,#000b 35%,transparent 70%);pointer-events:none
+}
+#mm-stage .mm-skel{opacity:var(--build,1);overflow:visible}
+#mm-stage .mm-dust{object-fit:contain;opacity:calc(.47 * var(--build,1));filter:saturate(.38)}
+#mm-stage .lift-grains{pointer-events:none;z-index:2}
+.lift-edge{stroke:#ad996b;filter:drop-shadow(0 5px 4px #000)}
+.base.lift-edge{translate:calc(-1.5 * var(--x)) calc(-1.5 * var(--y))}
+.step.lift-edge{translate:calc(-1 * var(--x)) calc(-1 * var(--y))}
+#mm-stage .mm-ring[data-валута="светлина"],.lift-edge.middle{translate:var(--x) var(--y)}
+#mm-stage :is(.mm-needle,.yy[data-сърце="цяло"],.dome){translate:calc(2 * var(--x)) calc(2 * var(--y))}
+#mm-stage.lift-stop *,#mm-stage.lift-stop i::before,#mm-stage.lift-stop i::after{animation-play-state:paused!important}
+#mm-stage.lift-still *,#mm-stage.lift-still i::before,#mm-stage.lift-still i::after{animation:none!important}
+
+#mm-face stop:first-child{stop-color:#282720}
+#mm-face stop:nth-child(2){stop-color:#141412}
+#mm-face stop:last-child{stop-color:#080807}
+#mm-stage .bez{stroke:#d9bd7a;stroke-width:1.55;filter:drop-shadow(0 1px 3px #f9f2c95e)}
+#mm-stage .rim{stroke:#968560}
+#mm-stage .tick{stroke:#e5d19b;stroke-width:1}
+#mm-stage .orb{stroke:#756444}
+#mm-stage .oct{fill:#fff4cc09;stroke:#bfaa77}
+#mm-stage .sep{stroke:#b89e65;stroke-opacity:.55}
+#mm-stage .inr{stroke:#ead3a0;stroke-width:.85}
+#mm-stage .gut{stroke:#f9f2c9}
+#mm-stage .tg{fill:#d7c08b;opacity:.78}
+#mm-stage .rbg{stroke:#71603f}
+#mm-stage .ring{stroke:#daba79}
+#mm-stage [data-валута="светлина"] .ring{stroke:#f9f2c9}
+#mm-stage .mm-n:is(.lit,.visit,.home) .ring{stroke:#fff9dd;filter:drop-shadow(0 0 4px #f9f2c9)}
+#mm-stage .mm-n.dim{opacity:.81}
+#mm-stage .mm-n.dim .tg{opacity:.45}
+#mm-stage .mm-ring text{
+  paint-order:stroke fill;stroke:#070604;stroke-linejoin:round;
+  stroke-width:3.4px
+}
+#mm-stage .mm-n .nm{font-size:17px;letter-spacing:.025em;fill:#f1dfb1}
+#mm-stage .mm-n[data-n="10"] .nm{font-size:14.8px;letter-spacing:0}
+#mm-stage .mm-n .num{font-size:13px;fill:#dfc58b;stroke-width:2.4px}
+/* His word 21.12 „there is too much text“ (K60): the screen carries the 12 names and the picked name.
+   The numerals 1–12 on the dial and on the coins are 24 more words; a coin with a trigram is paired to its area by that trigram,
+   the four light coins (no trigram) keep their number, and every coin and area keeps its name in aria-label and title. */
+#mm-stage .mm-n .num,.lift-slot:has(svg) b{display:none}
+#mm-stage .mm-n:is(.lit,.visit,.home) .nm{fill:#fff9df}
+#mm-stage .mm-hit .mm-a.lit path{fill:#f9f2c9;fill-opacity:.055}
+#mm-stage .mm-hit .mm-a.visit path{fill:#f9f2c9;fill-opacity:.025}
+.lift-sector{pointer-events:none;stroke:#f3dda2;stroke-width:1;transition:fill-opacity .32s}
+
+#mm-stage .yy[data-сърце="цяло"]>circle:first-child{fill:#29241b;stroke:#edd098;stroke-width:1.25}
+#mm-stage .yy[data-сърце="цяло"] :is(path,circle:last-child){fill:#e2c992}
+#mm-stage .yy[data-сърце="цяло"] circle:nth-child(3){fill:#29241b}
+#mm-spear stop:first-child{stop-color:#fffced}
+#mm-spear stop:nth-child(2){stop-color:#e4ca91}
+#mm-stage .spear{stroke:#f9f2c9;filter:drop-shadow(0 1px 2px #160d04) drop-shadow(0 0 3px #f9f2c980)}
+#mm-stage .pivot{fill:#241d12;stroke:#f9f2c9}
+
+.lift-name{
+  position:absolute;inset-inline:0;transform:translateY(-50%);z-index:3;pointer-events:none;
+  display:flex;justify-content:center;align-items:center;gap:14px;color:#f9f2c9;
+  font:700 clamp(19px,5.6vw,24px)/1.2 var(--serif);
+  letter-spacing:.075em;text-shadow:0 0 15px #f9f2c966
+}
+.lift-name::before,.lift-name::after{
+  content:"";width:14%;height:7px;
+  background:linear-gradient(90deg,transparent,#cfb577 88%,#f9f2c9);
+  clip-path:polygon(0 42%,87% 42%,93% 0,100% 50%,93% 100%,87% 58%,0 58%)
+}
+.lift-name::after{transform:scaleX(-1)}
+#mm-stage .mm-tap{display:none}
+.lift-slot:focus-visible,#mmcard .mmc button:focus-visible{outline:2px solid #E8C77E}
+
+#bar .row{max-width:440px;grid-template-columns:1fr 1fr}
+.hud{position:relative}
+.lift-plus{
+  position:absolute;bottom:0;left:105%;font:700 19px var(--serif);
+  color:#f9f2c9;text-shadow:0 0 8px;animation:liftPoint 1.15s both
+}
+#hud-gold .lift-plus{color:#ffdc91;left:auto;right:105%}
+@keyframes liftPoint{60%{opacity:1}to{opacity:0;transform:translateY(-10px)}}
+.lift-tray{
+  position:absolute;z-index:5;inset-inline:0;margin:auto;width:min(96%,372px);
+  display:grid;grid-template-columns:repeat(6,1fr);gap:8px
+}
+.lift-slot{
+  display:grid;place-items:center;align-content:center;justify-self:center;
+  width:100%;max-width:52px;min-width:44px;aspect-ratio:1;padding:0;font-size:15px;
+  color:#251b0c;fill:currentColor;border:1px solid #fff9db;
+  background:radial-gradient(circle at 42% 25%,#fffde8,#f9f2c9 48%,#ac9463);
+  border-radius:50%;box-shadow:0 0 11px #f9f2c98c,inset 0 0 0 1px #947c4d
+}
+.lift-slot b{color:inherit;font:700 14px/1 var(--serif)}
+.lift-slot :is(i,svg){font-style:normal;width:1em;height:.68em;line-height:.7}
+.lift-slot:disabled{
+  color:#c5b99d;border-color:#857457;
+  background:#191610;box-shadow:inset 0 2px 6px #000
+}
+/* v10 (22.12) a coin = its picture; dark until its card is opened */
+.lift-slot.lift-pic{background:#0d0a08 center/184% no-repeat;border-color:#E8C77E;box-shadow:0 0 11px #E8C77E8c;transition:filter .5s,box-shadow .5s}
+.lift-slot.lift-pic:disabled{filter:brightness(.62);border-color:#E8C77E80;box-shadow:none}
+.lift-slot:enabled:is(:hover,:focus-visible){box-shadow:0 0 16px #f9f2c9}
+
+/* v10 (22.12) the opened card: a game card over the frame, whole on screen, nothing scrolls inside it */
+#mmcard.mm-full{overflow:hidden;padding:8px;background:#0d0a08f2}
+#mmcard.mm-full .mmc{
+  width:min(100%,420px);height:100%;max-height:640px;overflow:hidden;gap:6px;padding:10px;
+  color:#fff5d6;--cink:#fff5d6;--gd:#E8C77E;background:#0d0a08;
+  border:1px solid #E8C77E;box-shadow:inset 0 0 0 4px #0d0a08,inset 0 0 0 5px #E8C77E80,0 0 24px #E8C77E40
+}
+#mmcard.mm-full .mmc-tb{background:none;padding:2px 52px 2px 8px;min-height:44px;flex-wrap:wrap;row-gap:0}
+#mmcard.mm-full .mmc-x{width:44px;height:44px;right:10px;top:10px;font-size:18px;background:#0d0a08;color:#fff5d6}
+#mmcard.mm-full .mmc-art{flex:1 1 0;min-height:0;max-height:none;aspect-ratio:auto;background:#0d0a08}
+#mmcard.mm-full .mmc-art .wait{background:none;color:#fff5d6}
+#mmcard.mm-full .mmc-imgs img{object-position:50% 20%}
+#mmcard.mm-full .mmc-bd{background:#0d0a08;color:#E8C77E}
+#mmcard.mm-full :is(.mmc-cur,.mmc-guard,.mmc-ln,.mmc-ln *){color:#fff5d6;font-size:14px}
+#mmcard.mm-full .mmc-guard b{color:#E8C77E}
+#mmcard.mm-full .mmc-nm{font-size:1.4rem;color:#E8C77E}
+#mmcard.mm-full .mmc-go{min-height:44px;flex:none;background:#E8C77E;color:#0d0a08;border-color:#E8C77E}

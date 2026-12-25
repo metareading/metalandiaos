@@ -2559,7 +2559,6 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (inFlight) return;
-      if (form.dataset.go) { location.href = form.dataset.go; return; }   // MET-3498: this evening has its own page with the full form, the mail and the Zoom link
 
       // novalidate → native `required` never blocks; consent is enforced only here.
       if (!consentEl.checked) {
@@ -2653,14 +2652,9 @@ footer .sig{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-sty
     return { k: k, end: n && n[0], c: Object.assign({}, c, { ban: n ? n[1] : c.name, when: n ? n[2] : '' }) };
   }
   window.__homeClub = clubOf;
-  /* MET-3498, his B of 25.12: „For these two evenings the button on the home opens the evening page“. Club + date → page and campaign; the visitor's own utm labels win. */
-  var EVENING = { 'writer 2026-12-28': ['/metapisane-2812/', 'metapisane-2026-12-28'], 'reader 2026-12-29': ['/celi-2912/', 'celi-2026-12-29'] };
   function evCard(r) {   // the next event of the picked hero (his words 13.12: dates; unknown hour = only the date)
     var o = clubOf(r), c = o.c, f = $('wlForm'), d = o.end && new Date(o.end - 1);   // MET-3498: the form keeps what the card shows; end − 1 ms = the evening's own day, local time
     f.dataset.club = o.k; f.dataset.clubDate = d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : '';
-    var to = EVENING[o.k + ' ' + f.dataset.clubDate], ask = [$('wlEmail'), f.querySelector('.consent')];
-    f.dataset.go = to ? to[0] + (/[?&]utm_source=/.test(location.search) ? location.search : '?utm_source=maitapp&utm_medium=home&utm_campaign=' + to[1]) : '';
-    ask.forEach(function (e) { e.style.display = to ? 'none' : ''; }); if (to) $('wlErr').classList.remove('on');
     $('ev-ban').textContent = c.ban; $('ev-name').textContent = 'Клуб ' + c.name; $('ev-when').textContent = c.when;
     var a = $('ev-art'); a.style.backgroundImage = 'url(' + c.art + ')'; a.style.backgroundPosition = c.pos; $('ev-cr').textContent = c.credit;
   }

@@ -2107,7 +2107,9 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
         lastName: mrpgLastName,
         email: mrpgEmail,
         phone: mrpgPhone,
-        consent: true,
+        consent: mrpgConsent === 'on',
+        consent_text: 'evening-2026-12-23',   /* MET-3319 · version of the consent line above; new words = new version */
+        page: location.href.split('#')[0],   /* MET-3319 · carries the utm labels */
         kamera: String(mrpgFormData.get('kamera') || 'da') === 'ne' ? 'ne' : 'da',   /* MET-1658 · „Само гледам — 21 €“ = ne · n8n игнорира непознати полета */
         date: MRPG_EVENT.date,
         webinar_type: MRPG_EVENT.dateShort + ' ' + MRPG_EVENT.eventName,

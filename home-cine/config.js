@@ -26,7 +26,7 @@ const CFG = {
     { id: 'set-5', accent: '#B8962E', heroes: [{ id: 'man', name: 'Мъж', cls: 'МеттаМъж',
       production: 'FrAIday · пт 18.12', img: 'nw-nw-n08.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818' }] },
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
-      production: 'Метачетене', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
+      production: 'Метачетене · вт 29.12', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',
       production: 'Метаписане · пон 28.12', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
     { id: 'set-8', accent: '#8E44AD', heroes: [{ id: 'writer', name: 'Писател', cls: 'Метаписане',
@@ -34,12 +34,12 @@ const CFG = {
   ],
 };
 
-/* 22.12 MET-3456: a passed date drops off the hero's caption (the name stays). */
-const today = new Date(); today.setHours(0, 0, 0, 0);
+/* 22.12 MET-3456: a passed date drops off the hero's caption (the name stays) · 25.12: at 20:00, when the evening is over, as in clubOf of index.html. */
+const now = new Date();
 CFG.sets.forEach((s) => s.heroes.forEach((h) => {
   h.production = h.production.replace(/ · [а-я]+ (\d{1,2})\.(\d{1,2})$/, (all, day, month) => {
-    const d = new Date(today.getFullYear(), month - 1, +day); if (today - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1); else if (d - today > 183 * 864e5) d.setFullYear(d.getFullYear() - 1);
-    return d < today ? '' : all;
+    const d = new Date(now.getFullYear(), month - 1, +day, 20); if (now - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1); else if (d - now > 183 * 864e5) d.setFullYear(d.getFullYear() - 1);
+    return d <= now ? '' : all;
   });
 }));
 export default CFG;

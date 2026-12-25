@@ -1553,7 +1553,7 @@ html.evening-passed #nzp #hero .evening-passed-note{text-align:left}
 #nzp .st-mini,#nzp #fig-path .st-hud,#trail-art{display:none!important}
 #nzp #pathpin.st{height:calc(var(--h) - 212px)}
 #nzp #path .pw{min-height:74px;display:grid;place-content:center;padding:8px 14px;border:1px solid rgba(232,199,126,.45);border-radius:14px;background:#17110b;font:500 20px/1.25 var(--serif);color:var(--ink)}
-#nzp #path .pw b{color:var(--gold)}
+#nzp #path .pw b{color:var(--gold)}@media (max-width:899px) and (max-height:700px){#nzp #path .pw{min-height:58px;padding:6px 12px;font-size:17px;line-height:1.2}#pathpin.st .st-lab[data-k="4"]{transform:translate(0,-28%)}}
 #pathpin.st .st-lab{min-height:44px}
 #nzp #pathpin.st .st-lab.on{max-width:210px;font-size:16px;background:rgba(13,10,8,.9);box-shadow:0 0 0 1px #E8C77E}
 #nzp #pathpin.st .st-lab.on span{font-size:20px}
@@ -1679,25 +1679,25 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
         <form class="mrpg__form" id="mrpgForm" novalidate>
           <div class="mrpg__field">
             <label class="mrpg__label" for="mrpg-first-name">Име</label>
-            <input class="mrpg__input" type="text" id="mrpg-first-name" name="firstName" placeholder="Вашето име" required>
+            <input class="mrpg__input" type="text" id="mrpg-first-name" autocomplete="given-name" name="firstName" placeholder="Вашето име" required>
             <div class="mrpg__error" data-mrpg-error-for="firstName"></div>
           </div>
 
           <div class="mrpg__field">
             <label class="mrpg__label" for="mrpg-last-name">Фамилия</label>
-            <input class="mrpg__input" type="text" id="mrpg-last-name" name="lastName" placeholder="Вашата фамилия" required>
+            <input class="mrpg__input" type="text" id="mrpg-last-name" autocomplete="family-name" name="lastName" placeholder="Вашата фамилия" required>
             <div class="mrpg__error" data-mrpg-error-for="lastName"></div>
           </div>
 
           <div class="mrpg__field">
             <label class="mrpg__label" for="mrpg-email">Имейл</label>
-            <input class="mrpg__input" type="email" id="mrpg-email" name="email" placeholder="example@example.com" required>
+            <input class="mrpg__input" type="email" id="mrpg-email" autocomplete="email" name="email" placeholder="example@example.com" required>
             <div class="mrpg__error" data-mrpg-error-for="email"></div>
           </div>
 
           <div class="mrpg__field">
             <label class="mrpg__label" for="mrpg-phone">Телефон</label>
-            <input class="mrpg__input" type="tel" id="mrpg-phone" name="phone" placeholder="0888 123 456" required>
+            <input class="mrpg__input" type="tel" id="mrpg-phone" autocomplete="tel" name="phone" placeholder="0888 123 456" required>
             <div class="mrpg__error" data-mrpg-error-for="phone"></div>
           </div>
 
@@ -1728,7 +1728,7 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
         </form>
     </div></div></div>
   <div class="ev-b"><p class="facts" data-reveal>Безплатно · 4 полета</p>
-    <p class="facts" data-reveal>След 20:00 продължаваме само с членовете на кооперацията.</p></div>
+    <p class="facts" data-reveal>Срещата свършва в 20:00. След това остават само членовете на нашата кооперация.</p></div>
 </section>
 <section class="ev path magic" id="path" data-art="">
   <div class="ev-h"><h2 class="st-h2">28 декември <em>по пътечката</em></h2></div>
@@ -4183,7 +4183,7 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
 </script>
 <script>/* MET-1815 · Планинска пътечка (summit_trail) · скролът господар · светлината стига спирката (пауза) → картината ~5 s → прибира се в спирката · reduced → постер */
 (function(){
-  var ST={"stops": [{"card": "ден-1", "name": "Влизане", "img": "https://maitapp.com/img/nz-ep4/ep4-01.webp", "credit": "Leonardo da Vinci · Lady with an Ermine · c. 1490", "artist": "Leonardo da Vinci", "pos": "50% 30%", "ar": "3/4", "text": ["Влизане с лице и приказно име."], "skills": []}, {"card": "ден-2", "name": "Его Обсъдкото", "img": "https://maitapp.com/img/nz-ep4/ep4-02.webp", "credit": "John William Waterhouse · Ulysses and the Sirens · 1891", "artist": "John William Waterhouse", "pos": "42% 50%", "ar": "5/4", "text": ["Его Обсъдкото: назоваваме го."], "skills": []}, {"card": "ден-3", "name": "Образът", "img": "https://maitapp.com/img/nz-ep4/ep4-03.webp", "credit": "John William Waterhouse · The Magic Circle · 1886", "artist": "John William Waterhouse", "pos": "50% 40%", "ar": "3/4", "text": ["Образът: избирате кой е героят на Вашата история."], "skills": []}, {"card": "ден-4", "name": "Проба", "img": "https://maitapp.com/img/nz-ep4/ep4-04.webp", "credit": "Sandro Botticelli · Primavera · c. 1480", "artist": "Sandro Botticelli", "pos": "50% 50%", "ar": "5/4", "text": ["Проба: първите изречения на Вашата история."], "skills": []}, {"card": "ден-5", "name": "Еликсирът", "img": "https://maitapp.com/img/nz-ep4/ep4-05.webp", "credit": "Frederic Leighton · Perseus on Pegasus Hastening to the Rescue of Andromeda · 1895", "artist": "Frederic Leighton", "pos": "50% 50%", "ar": "1/1"}], "T": [0.1, 0.56, 0.78, 0.89, 1.0], "t0": 0.045, "hold": 5000, "dwell": 800}, N=ST.stops.length;
+  var ST={"stops": [{"card": "ден-1", "name": "Влизане", "img": "https://maitapp.com/img/nz-ep4/ep4-01.webp", "credit": "Leonardo da Vinci · Lady with an Ermine · c. 1490", "artist": "Leonardo da Vinci", "pos": "50% 30%", "ar": "3/4", "text": ["Влизате с включена камера и с приказно име."], "skills": []}, {"card": "ден-2", "name": "Его Обсъдкото", "img": "https://maitapp.com/img/nz-ep4/ep4-02.webp", "credit": "John William Waterhouse · Ulysses and the Sirens · 1891", "artist": "John William Waterhouse", "pos": "42% 50%", "ar": "5/4", "text": ["Его Обсъдкото: назоваваме го."], "skills": []}, {"card": "ден-3", "name": "Образът", "img": "https://maitapp.com/img/nz-ep4/ep4-03.webp", "credit": "John William Waterhouse · The Magic Circle · 1886", "artist": "John William Waterhouse", "pos": "50% 40%", "ar": "3/4", "text": ["Образът: избирате кой е героят на Вашата история."], "skills": []}, {"card": "ден-4", "name": "Проба", "img": "https://maitapp.com/img/nz-ep4/ep4-04.webp", "credit": "Sandro Botticelli · Primavera · c. 1480", "artist": "Sandro Botticelli", "pos": "50% 50%", "ar": "5/4", "text": ["Проба: първите изречения на Вашата история."], "skills": []}, {"card": "ден-5", "name": "Еликсирът", "img": "https://maitapp.com/img/nz-ep4/ep4-05.webp", "credit": "Frederic Leighton · Perseus on Pegasus Hastening to the Rescue of Andromeda · 1895", "artist": "Frederic Leighton", "pos": "50% 50%", "ar": "1/1"}], "T": [0.1, 0.56, 0.78, 0.89, 1.0], "t0": 0.045, "hold": 5000, "dwell": 800}, N=ST.stops.length;
   var fig=document.getElementById('fig-path'), pin=document.getElementById('pathpin'), track=document.getElementById('pathtrack'), art=document.getElementById('trail-art'); if(!fig||!pin||!track||!art) return;
   var $=function(s,r){ return (r||fig).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||fig).querySelectorAll(s)); };
   var guide=$('.st-guide'), lit=$('.st-lit'), lit2=$('.st-lit2'), walker=$('.st-walker'), halo=$('.st-halo'), stops=$$('.st-stop'), labs=$$('.st-lab'), minis=$$('.st-mini'), hudN=$('.st-hud-n');
@@ -4228,7 +4228,8 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
     (s.text||[]).forEach(function(x){ var p=document.createElement('p'); p.textContent=x; artTxt.appendChild(p); });
     if(s.skills&&s.skills.length){ var ul=document.createElement('ul'); s.skills.forEach(function(x){ var li=document.createElement('li'), b=document.createElement('b'); b.textContent=x[0]; li.appendChild(b); li.appendChild(document.createTextNode(' · '+x[1])); ul.appendChild(li); }); artTxt.appendChild(ul); }
     art.hidden=false; var h=artTxt.offsetHeight+48; return h; }   /* + отстъпът на текста и подсказката под него (вече в потока) */
-  function show(k){ if(open>=0||!stuck) return; var s=ST.stops[k]; if(window.__evWords){ seen[k]=true; got[k]=true; mark(k); window.__evWords(k,s); return; } open=k; seen[k]=true; if(manual===k) manual=null; clearTimeout(closeT);
+  var said=-1; function words(k){ seen[k]=true; got[k]=true; mark(k); if(said===k) return; said=k; window.__evWords(k,ST.stops[k]); }   /* the words open at the tap, the light walks after them */
+  function show(k){ if(open>=0||!stuck) return; var s=ST.stops[k]; if(window.__evWords){ words(k); return; } open=k; seen[k]=true; if(manual===k) manual=null; clearTimeout(closeT);
     var txtH=fillTxt(s), ar=s.ar.split('/'), arv=(+ar[0])/(+ar[1]||1), maxH=Math.max(140, Math.min(innerHeight*0.64, innerHeight-215-txtH)), w=Math.min(innerWidth*0.92, 560, maxH*arv); artF.style.width=Math.round(w)+'px';   /* рамката пази пропорцията на картината · почти цял екран */
     artImg.src=s.img; artImg.alt=s.credit; artImg.style.objectPosition=s.pos; artFr.style.setProperty('--ar',s.ar); artPart.textContent=s.name; artCr.textContent=s.credit; artN.textContent=k+1;
     art.hidden=false; art.setAttribute('aria-hidden','false'); art.classList.toggle('st-reduce',reduce); originAt(k); void art.offsetWidth; art.classList.add('show');
@@ -4240,7 +4241,7 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
   function collect(k){ if(got[k]) return; got[k]=true; mark(target()); if(hudN) hudN.textContent=got.filter(Boolean).length;
     var fx=document.getElementById('nzp-fx'), G=window.__игра; if(G&&G.карта){ if(fx){ fx.classList.add('st-quiet'); setTimeout(function(){ fx.classList.remove('st-quiet'); },2600); } try{ G.карта(ST.stops[k].card, labs[k]); }catch(e){} } }
   function settle(){ var k=target(); if(k<0||!stuck) return; if(!tw&&Math.abs(t-T[k])<0.002) arrive(k); }
-  labs.forEach(function(l,k){ l.addEventListener('click',function(e){ e.stopPropagation(); manual=k; anchor=cur; fig.classList.add('seen'); if(open>=0) hide(true); clearTimeout(dwellT); if(!tw&&Math.abs(t-T[k])<0.002){ mark(k); dwellT=setTimeout(function(){ show(k); },reduce?0:220); } else goTo(k); }); });
+  labs.forEach(function(l,k){ l.addEventListener('click',function(e){ e.stopPropagation(); manual=k; anchor=cur; fig.classList.add('seen'); if(window.__evWords) words(k); if(open>=0) hide(true); clearTimeout(dwellT); if(!tw&&Math.abs(t-T[k])<0.002){ mark(k); dwellT=setTimeout(function(){ show(k); },reduce?0:220); } else goTo(k); }); });
   /* ── прахът (2D-canvas · само движение · текстът никога тук) · ЕДИН rAF · спи извън кадър и при reduced ── */
   var M=[], NM=reduce?0:72, R=Math.random;
   function spawn(m){ var u=t*(0.55+0.45*R()); if(R()<0.35) u=Math.max(0,t-0.06*R()); m.u=u; m.d=(R()-0.5)*30; m.vy=-(6+R()*16); m.vx=(R()-0.5)*6; m.life=0; m.max=1.2+R()*2.2; m.sz=0.7+R()*1.6; m.ph=R()*6.283; }
@@ -4370,7 +4371,7 @@ window.__evGame = (function () {
   var HERO = { woman: ['една жена', 'f'], mother: ['една майка', 'f'], man: ['един мъж'], teen: ['един тийн'], storyteller: ['един разказвач'], writer: ['един писател'], reader: ['един читател'], director: ['един режисьор'] };
   var hero = null, mask = null, api;
   return {
-    stop: function (k) { return k === 1 ? [mask ? mask.name.split(' ')[0] : 'Чудовището', mask ? 'Назоваваме това, което Ви спира: „' + mask.say + '“.' : 'Назоваваме това, което спира Вашата история.', mask && mask.f ? 'Назоваваме я' : 'Назоваваме го'] : k === 4 ? ['Еликсирът', 'Герой, пречка и първите изречения на Вашата история.'] : null; },
+    stop: function (k) { return k === 1 ? [mask ? mask.name.split(' ')[0] : 'Чудовището', mask ? 'Назоваваме това, което Ви спира: „' + mask.say + '“.' : 'Назоваваме това, което спира Вашата история.', mask && mask.f ? 'Назоваваме я' : 'Назоваваме го'] : k === 4 ? ['Еликсирът', 'Отнасяте герой, пречка и първите изречения на Вашата история.'] : null; },
     ready: function () { return !!mask; },
     lines: function () {
       var h = hero ? HERO[hero.id] : ['един герой'], f = h[1] === 'f';

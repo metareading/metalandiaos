@@ -4,7 +4,7 @@
    `land` = what the landing shows after the pick, `prog` = what /christmas/programme/?hero=<id> shows. Prices and dates: only facts the brief allows; a fact without a source is left out (r5, 20.12: no open marks in this file).
    Differences from the ep5 config: `woman` has no image there (ep4 hero Waterhouse, from ~/metalandiaos-deploy-events-dec/img/nz-ep4/manifest.json) and an empty production (here: Нова Жена). */
 const MR = 'Метачетене', MT = 'Метатийн', MW = 'Метаписане', NW = 'Нова Жена', I4 = 'И4';
-const DEPOSIT_TWO = 'Едно капаро до 23 декември пази мястото и в двата избрани курса; използвате ги до края на 2027 г.';   /* his word 18.12 „YEs, they can use the courses till end of 2027“ */
+const DEPOSIT_TWO = 'Едно капаро пази мястото и в двата избрани курса; използвате ги до края на 2027 г.';   /* his word 18.12 „YEs, they can use the courses till end of 2027“ */
 const JAN = '29 януари – 2 февруари 2027', FEB = '10–14 февруари 2027';
 /* r5 (20.12, his word „one page with different versions, different packages that the user is selecting“): the four packages. `k` = the key the programme page already reads.
    Names: maitapp.com/new-woman/retreat/nov2026/ and maitapp.com/i4/programa/. */
@@ -52,7 +52,7 @@ const PARENT = {
     frame: '<b>Метачетене за Вас, Метатийн за детето:</b> пет дни заедно, всеки със своята група. Води Димитър Караманчев.',
     brand: MR,
     nav: '· 29 януари – 2 февруари · <span data-място></span> · родител и дете',
-    lead: 'Заявка → среща „Индивидуално внимание“ за родител и дете → капаро до 23 декември 2026. Заявката не Ви задължава да купувате.',
+    lead: 'Заявка → среща „Индивидуално внимание“ за родител и дете → капаро. Заявката не Ви задължава да купувате.',
     invite: 'Пет дни, дванайсет места, един път за двамата.',
     ph: 'Вашата цел, името и възрастта на детето или въпрос',
     courses: [C_MR, C_MT],

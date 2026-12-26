@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" class="evening-off">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Метачетене · Цели за цялата година · 29 декември · Димитър Караманчев</title>
-<meta name="description" content="Идвате с една цел за новата година и излизате с нея, написана за всеки месец. Вторник, 29 декември · 19:00–20:00 · Zoom.">
+<title>Метачетене · Цели за цялата година · Димитър Караманчев</title>
+<meta name="description" content="Вечерта „Метачетене“ на 29 декември няма да се състои.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Метачетене · Цели за цялата година · 29 декември · Димитър Караманчев">
-<meta property="og:description" content="Идвате с една цел за новата година и излизате с нея, написана за всеки месец. Вторник, 29 декември · 19:00–20:00 · Zoom.">
+<meta property="og:title" content="Метачетене · Цели за цялата година · Димитър Караманчев">
+<meta property="og:description" content="Вечерта „Метачетене“ на 29 декември няма да се състои.">
 <meta property="og:image" content="https://maitapp.com/christmas/img/mc/geographer.webp">
 <link rel="preload" as="image" href="/christmas/img/mc/geographer.webp" imagesrcset="/christmas/img/mc/geographer.webp 800w, /christmas/img/mc/geographer.webp 1178w" imagesizes="(min-width:900px) 66vw, 100vw" fetchpriority="high">
 <meta property="og:url" content="https://maitapp.com/celi-2912/">
@@ -1285,6 +1285,9 @@ body.mrpg-popup-open {
 #bar .brand,#bar .brand *,.hud,.hud *,#toast,#toast *,.tap,.tap *,.mmc-cur,.mmc-cur *,.mmc-ln span,.mmc-ln span *,.stlab,.stlab *,.dayc .steps span,.dayc .steps span *,.mo .back .cue,.mo .back .cue *,.seals .seal span,.seals .seal span *,.sp .num,.sp .num *,.ladder li .pts,.ladder li .pts *,.dialword .step,.dialword .step *,.sc-q b,.sc-q b *,.digi .ch-h .tag,.digi .ch-h .tag *,.pcard .au,.pcard .au *,.pcard .eu,.pcard .eu *,#fab .cta,#fab .cta *,.quest,.quest *,#pathpin.st .st-lab,#pathpin.st .st-lab *{white-space:nowrap!important}
 </style>
 <style>
+/* MET-3498 · 26.12 · the evening of 29.12 is off: only the opening screen stays, with one note and one button; the sign-up form is out of the page */
+html.evening-off :is(#nzp-main>section:not(#hero),#nzp-main~section,.mmwrap,#bar .ev-pts,#fab,#album,#cards,.butterflyslot){display:none!important}
+#nzp #hero .evening-off-note{font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink);margin:14px 0 18px}
 /* MET-3498 · passed evening */
 .evening-passed-note{display:none;font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink);text-align:center}
 .evening-passed-note a{display:inline-block;padding:8px 4px;min-height:44px}
@@ -1624,9 +1627,8 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
 <div id="bar">
   <div class="row">
     
-    <a class="brand" href="#top">Метачетене<small>29 декември · Zoom</small></a>
+    <a class="brand" href="#top">Метачетене</a>
     <div class="ev-pts"><div class="hud l" id="hud-light" title="Метта · светлина"><i class="ico">✧</i><b id="hud-l">0</b><span>светлина</span></div><div class="hud g" id="hud-gold" title="Мета · злато"><i class="ico">◆</i><b id="hud-g">0</b><span>злато</span></div></div>
-    <a class="cta ev-go" href="#form">Запазете място</a>
     
   </div>
 </div>
@@ -1656,10 +1658,8 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
   <figure class="paint" id="paint-hero"><div class="pf"><img src="/christmas/img/mc/geographer.webp" srcset="/christmas/img/mc/geographer.webp 800w, /christmas/img/mc/geographer.webp 1178w" sizes="(min-width:900px) 66vw, 100vw" width="896" height="1195" alt="Johannes Vermeer · The Geographer · 1669" fetchpriority="high" decoding="async"></div></figure>
   <div class="ev-open">
     <h1><span>Искате ли да се събудите?</span><span>Метачетене<small>Цели за цялата година</small></span></h1>
-    <p class="when"><b>Вторник, 29 декември</b> · 19:00–20:00 · Zoom</p>
-    <p class="mission">Идвате с една цел за новата година и излизате с нея, написана за всеки месец.</p><ul class="ev-facts"><li><b>29 декември</b>вторник</li><li><b>19:00–20:00</b>на живо в Zoom</li><li><b>Безплатно</b>с камера и активно участие</li></ul>
-    <p class="evening-passed-note">Тази среща вече мина. <a href="https://maitapp.com/">Вижте какво следва на maitapp.com</a></p>
-    <div class="ctarow"><a class="cta big" href="#form">Да, запазвам мястото си ✦</a><a class="ev-play" href="#s-hero" data-to="#s-hero">Изберете целта си ↓</a></div>
+    <p class="evening-off-note">Вечерта „Метачетене“ на 29 декември няма да се състои. Благодаря Ви за интереса.</p>
+    <div class="ctarow"><a class="cta big" href="https://maitapp.com/">Вижте какво следва</a></div>
   </div>
 </section>
 <section class="ev" id="s-hero">
@@ -1700,56 +1700,6 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
     <div class="fcard" id="fcard" data-reveal>
       <h3>Запазете мястото си</h3>
         <p class="fdate"><span data-mrpg-event-text="form-date-and-time"></span> на живо в Zoom</p>
-        <form class="mrpg__form" id="mrpgForm" novalidate>
-          <div class="mrpg__field">
-            <label class="mrpg__label" for="mrpg-first-name">Име</label>
-            <input class="mrpg__input" type="text" id="mrpg-first-name" autocomplete="given-name" name="firstName" placeholder="Вашето име" required>
-            <div class="mrpg__error" data-mrpg-error-for="firstName"></div>
-          </div>
-
-          <div class="mrpg__field">
-            <label class="mrpg__label" for="mrpg-last-name">Фамилия</label>
-            <input class="mrpg__input" type="text" id="mrpg-last-name" autocomplete="family-name" name="lastName" placeholder="Вашата фамилия" required>
-            <div class="mrpg__error" data-mrpg-error-for="lastName"></div>
-          </div>
-
-          <div class="mrpg__field">
-            <label class="mrpg__label" for="mrpg-email">Имейл</label>
-            <input class="mrpg__input" type="email" id="mrpg-email" autocomplete="email" name="email" placeholder="example@example.com" required>
-            <div class="mrpg__error" data-mrpg-error-for="email"></div>
-          </div>
-
-          <div class="mrpg__field">
-            <label class="mrpg__label" for="mrpg-phone">Телефон</label>
-            <input class="mrpg__input" type="tel" id="mrpg-phone" autocomplete="tel" name="phone" placeholder="0888 123 456" required>
-            <div class="mrpg__error" data-mrpg-error-for="phone"></div>
-          </div>
-
-          <div class="mrpg__field" role="radiogroup" aria-label="Участие във вечерта">   <!-- MET-1658 · същият избор като на тенк-ю · думите същите · класовете на съгласието -->
-            <div class="mrpg__checkbox">
-              <input type="radio" id="mrpg-kamera-da" name="kamera" value="da" checked>
-              <label for="mrpg-kamera-da">Участвам с камера — безплатно</label>
-            </div>
-            <div class="mrpg__checkbox">
-              <input type="radio" id="mrpg-kamera-ne" name="kamera" value="ne">
-              <label for="mrpg-kamera-ne">Само гледам</label>
-            </div>
-          </div>
-
-          <div class="mrpg__checkbox">
-            <input type="checkbox" id="mrpg-consent" name="consent" required>
-            <label for="mrpg-consent">
-              Съгласявам се данните ми и отговорите ми в Картите да бъдат използвани за връзка относно уебинара и свързани ресурси и за персонализиране на програмата ми в Maitapp.
-            </label>
-          </div>
-          <div class="mrpg__error" data-mrpg-error-for="consent"></div>
-
-          <button class="mrpg__button cta" type="submit">
-            Да, запазвам мястото си ✦
-          </button>
-
-          <div class="mrpg__status" id="mrpgStatus" aria-live="polite"></div>
-        </form>
     </div></div></div>
   <div class="ev-b"><p class="facts" data-reveal>Безплатно · 4 полета</p>
     <p class="facts" data-reveal>Срещата свършва в 20:00. След това остават само членовете на нашата кооперация.</p></div>
@@ -1992,7 +1942,7 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
 
     const mrpgStatusEl = document.getElementById('mrpgStatus');
     const mrpgSubmitBtn = mrpgFormEl.querySelector('button[type="submit"]');
-    const mrpgWebhookUrl = 'https://primary-production-110e3.up.railway.app/webhook/newwoman';
+    const mrpgWebhookUrl = '';   /* 26.12: the evening is off, nothing is sent */
     const mrpgPopupEl = document.querySelector('[data-mrpg-popup]');
     if (mrpgPopupEl && mrpgPopupEl.parentNode !== document.body) {
       document.body.appendChild(mrpgPopupEl);
@@ -4311,14 +4261,6 @@ html.evening-passed #nzp #sheet .ev-b,html.evening-passed #nzp #hero .ev-play{di
   });
   var card=document.getElementById('fcard');   /* the card pill steps aside while the form is on screen */
   if(card&&window.IntersectionObserver) new IntersectionObserver(function(es){ document.documentElement.classList.toggle('at-form',es[0].isIntersecting); }).observe(card);
-})();
-</script>
-<script>/* MET-3498 · 2 hours after the start (startIso carries the Sofia offset) the form closes */
-(function(){
-  var closeAt=MRPG_EVENT.startAt.getTime()+2*60*60*1000;
-  function check(){ var passed=Date.now()>=closeAt; document.documentElement.classList.toggle('evening-passed',passed); return passed; }
-  check(); setInterval(check,30000); document.addEventListener('visibilitychange',check); addEventListener('pageshow',check);
-  document.addEventListener('submit',function(e){ if(e.target.id==='mrpgForm'&&check()){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
 })();
 </script>
 <script>/* MET-3498 · joins of the visual layer: the reel, the hero on the form, the three faces, the swipe rail. The form and its script are not touched. */

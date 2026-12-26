@@ -26,11 +26,11 @@ const CFG = {
     { id: 'set-5', accent: '#B8962E', heroes: [{ id: 'man', name: 'Мъж', cls: 'МеттаМъж',
       production: 'FrAIday · пт 08.01 | пт 15.01', img: 'nw-nw-n08.jpg', pos: '50% 40%', credit: 'Caspar David Friedrich · Wanderer above the Sea of Fog · c. 1818' }] },
     { id: 'set-6', accent: '#5F8A3A', heroes: [{ id: 'reader', name: 'Читател', cls: 'Метачетене',
-      production: 'Метачетене · вт 29.12@20 | вт 12.01', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
+      production: 'Метачетене · вт 12.01', img: 'nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669' }] },
     { id: 'set-7', accent: '#4B4FA8', heroes: [{ id: 'storyteller', name: 'Разказвач', cls: 'ТРИП',
-      production: 'Метачетене · вт 29.12@20 | вт 12.01', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
+      production: 'Метачетене · вт 12.01', img: 'hero-fibonachko-durer.jpg', pos: '50% 36%', credit: 'Albrecht Dürer · Self-Portrait · 1500' }] },
     { id: 'set-8', accent: '#8E44AD', heroes: [{ id: 'writer', name: 'Писател', cls: 'Метаписане',
-      production: 'Метачетене · вт 29.12@20 | вт 12.01', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
+      production: 'Метачетене · вт 12.01', img: 'hero-tvoreya-vermeer-art-of-painting.jpg', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668' }] },
   ],
 };
 

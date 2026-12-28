@@ -386,7 +386,7 @@ footer p{max-width:46em;margin:6px auto 0;line-height:1.7}
 .scene.in .paint img{filter:none;transform:none}
 .no{font:600 1.15rem/1 var(--serif);color:var(--light);margin-top:20px;font-variant-numeric:lining-nums}
 .credit{font:italic 500 .9rem/1.3 var(--serif);color:var(--mute);margin-top:8px}
-#act{position:fixed;inset:0;z-index:60;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 50%,rgba(13,10,8,.86),rgba(13,10,8,.35))}
+#act{position:fixed;inset:0;z-index:60;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 50%,rgba(13,10,8,.97) 55%,rgba(13,10,8,.72))}
 #act b{font:600 4.2rem/1 var(--serif);color:var(--light);text-shadow:0 0 44px rgba(232,199,126,.9);font-variant-numeric:lining-nums}
 #act i{display:block;height:2px;width:0;margin:16px auto 0;background:var(--gold);box-shadow:0 0 18px var(--gold)}
 #act.go{animation:act 1.9s ease both}#act.go i{animation:actl 1.3s ease both}
@@ -420,7 +420,20 @@ footer p{max-width:46em;margin:6px auto 0;line-height:1.7}
 #list b{white-space:pre-line}
 .panel{min-height:0}.nw,.panel .nw{display:inline;margin:0;color:inherit}.wheelbox{margin-top:0;height:clamp(420px,58svh,560px)}
 .hrt-line{display:none}
-@media(min-width:1000px){.paint{max-width:1000px}.paint img{max-height:none}.film{height:min(80svh,760px)}.lead{font-size:1.55rem}.do{font-size:2rem}#act b{font-size:7rem}}
+.scene .kicker{font-size:2.9rem;margin-top:4px}.ttl{font:600 1.5rem/1.15 var(--serif);color:var(--light);padding:0 18px;margin-top:4px;text-wrap:balance}
+.hall{font:500 1rem/1.4 var(--sans);color:var(--ink2);max-width:22em;margin:12px auto 0;padding:0 18px;text-wrap:balance}
+.hint{font:italic 500 1.2rem/1.3 var(--serif);color:var(--light);margin:34px auto 6px;padding:0 20px;max-width:24em;text-wrap:balance}
+.q{margin:56px auto 0;padding-top:4px;scroll-margin-top:70px}.q .do{margin-top:12px;color:var(--light);font-size:1.75rem}
+.qn{display:inline-block;background:var(--gold);color:#2a1908;font:700 1.1rem/1 var(--serif);padding:9px 20px 10px;border-radius:999px;font-variant-numeric:lining-nums;box-shadow:0 0 26px rgba(232,199,126,.4)}
+.seal{display:none;width:fit-content;max-width:88%;margin:16px auto 0;padding:9px 18px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font:600 1.15rem/1.2 var(--serif);background:rgba(232,199,126,.08);font-variant-numeric:lining-nums}.seal.on{display:block}
+.fact{min-height:86px}.ted{display:inline-flex;align-items:center;text-decoration:none;color:#2a1908}.who{visibility:hidden;max-height:0;overflow:hidden;padding-top:0}.who.on{visibility:visible;max-height:none;padding-top:12px}.who .hint{margin-top:10px}
+.seals{display:grid;grid-template-columns:repeat(4,58px);gap:16px 20px;justify-content:center;margin-top:20px}
+#list{border:0;margin-top:20px}#list.seals a{grid-template-columns:none;gap:0;min-height:0;padding:0;align-items:center}#list.seals a.on{color:#2a1908}#list.seals a:not(.on){color:var(--gold)}
+.seals a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(232,199,126,.55);color:var(--gold);font:600 1.5rem/1 var(--serif);text-decoration:none;font-variant-numeric:lining-nums}
+.seals a.on{background:radial-gradient(circle at 35% 30%,#fff1c8,#E8C77E 45%,#a87b34);color:#2a1908;box-shadow:0 0 22px rgba(232,199,126,.5)}
+.see{min-height:44px;margin-top:14px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}[hidden]{display:none!important}
+#act small{font:600 1.5rem/1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}#act em{font:600 1.4rem/1.2 var(--serif);color:var(--light);margin-top:14px;font-style:normal;padding:0 20px}#act b{margin-top:8px;font-size:3.1rem!important;padding:0 10px}
+@media(min-width:1000px){.seals{grid-template-columns:repeat(8,58px)}.paint{max-width:1000px}.paint img{max-height:none}.film{height:min(80svh,760px)}.lead{font-size:1.55rem}.do{font-size:2rem}#act b{font-size:7rem}}
 @media(prefers-reduced-motion:reduce){.paint img{transition:none}#act{display:none}.pulse path{animation:none}}
 </style>
 <script> 
@@ -29839,7 +29852,7 @@ function sampleArt(src, n, rand, { floor = .07, gamma = 1.25, boost = 1.25 } = {
   return { uv, col };
 }
 function heroPoster(id) { const a = ART.byHero[id], W = 720, H = a ? Math.round(W / a.aspect) + 0 : 960; return canvas2d(W, H, (x, w, h) => { const m = Math.round(w * .06); gildedFrame(x, 0, 0, w, h, m); if (a) { drawCover(x, a.img, m, m, w - 2 * m, h - 2 * m); varnish(x, m, m, w - 2 * m, h - 2 * m, .7); } }); }   
-return{ART,preloadArt,clamp,lerp,smooth,rgba,canvas2d,tokens,drawCover,wrapText,fitFont,tone,luma,gildedFrame,varnish,sampleArt,heroPoster};})();<\/script><script>const config={"ui": {"stage": "Осемте сцени на нощта", "sets": "Сцени", "heroes": "Изберете сцена", "back": "Назад", "hint": "Докоснете картина и влезте в сцената", "picked": "Сцена"}, "sets": [{"id": "set-1", "accent": "#4A7FA8", "heroes": [{"id": "s1", "name": "Вашият герой", "cls": "", "production": "", "img": "s1", "pos": "50% 45%", "credit": "Фридрих · Странник над морето от мъгла · 1818"}]}, {"id": "set-2", "accent": "#7B5EA8", "heroes": [{"id": "s2", "name": "Какво Ви спира", "cls": "", "production": "", "img": "s2", "pos": "45% 40%", "credit": "Врубел · Седнал демон · 1890"}]}, {"id": "set-3", "accent": "#2F6DB5", "heroes": [{"id": "s3", "name": "Вдъхноводещ", "cls": "", "production": "", "img": "s3", "pos": "55% 45%", "credit": "Вермеер · Астрономът · 1668"}]}, {"id": "set-4", "accent": "#B8962E", "heroes": [{"id": "s4", "name": "Островърха шапка", "cls": "", "production": "", "img": "s4", "pos": "60% 35%", "credit": "Рембранд · Аристотел с бюста на Омир · 1653"}]}, {"id": "set-5", "accent": "#C8502B", "heroes": [{"id": "s5", "name": "Старо и ново", "cls": "", "production": "", "img": "s5", "pos": "50% 45%", "credit": "Фридрих · Жена пред изгряващото слънце · 1818"}]}, {"id": "set-6", "accent": "#5F8A3A", "heroes": [{"id": "s6", "name": "Приказна история", "cls": "", "production": "", "img": "s6", "pos": "45% 45%", "credit": "Ангвисола · Партия шах · 1555"}]}, {"id": "set-7", "accent": "#2E8B6F", "heroes": [{"id": "s7", "name": "Листчета", "cls": "", "production": "", "img": "s7", "pos": "58% 45%", "credit": "Вермеер · Изкуството на живописта · 1668"}]}, {"id": "set-8", "accent": "#D6537F", "heroes": [{"id": "s8", "name": "Вашата история", "cls": "", "production": "", "img": "s8", "pos": "50% 36%", "credit": "Уотърхаус · Душата на розата · 1908"}]}]};<\/script><script>const mount=(function(){
+return{ART,preloadArt,clamp,lerp,smooth,rgba,canvas2d,tokens,drawCover,wrapText,fitFont,tone,luma,gildedFrame,varnish,sampleArt,heroPoster};})();<\/script><script>const config={"ui": {"stage": "Осемте сцени на нощта", "sets": "Сцени", "heroes": "Изберете сцена", "back": "Назад", "hint": "Докоснете картина и влезте в сцената", "picked": "Сцена"}, "sets": [{"id": "set-1", "accent": "#4A7FA8", "heroes": [{"id": "s1", "name": "Различност", "cls": "", "production": "", "img": "s1", "pos": "50% 45%", "credit": "Ражда се Вашият герой"}]}, {"id": "set-2", "accent": "#7B5EA8", "heroes": [{"id": "s2", "name": "ЧудоВище", "cls": "", "production": "", "img": "s2", "pos": "45% 40%", "credit": "Осем маски, осем капана"}]}, {"id": "set-3", "accent": "#2F6DB5", "heroes": [{"id": "s3", "name": "Вдъхноводещ", "cls": "", "production": "", "img": "s3", "pos": "55% 45%", "credit": "Кой ще Ви вдъхнови?"}]}, {"id": "set-4", "accent": "#B8962E", "heroes": [{"id": "s4", "name": "План", "cls": "", "production": "", "img": "s4", "pos": "60% 35%", "credit": "Островърхата шапка"}]}, {"id": "set-5", "accent": "#C8502B", "heroes": [{"id": "s5", "name": "Призив за действие", "cls": "", "production": "", "img": "s5", "pos": "50% 45%", "credit": "Старо и ново"}]}, {"id": "set-6", "accent": "#5F8A3A", "heroes": [{"id": "s6", "name": "Изпитание", "cls": "", "production": "", "img": "s6", "pos": "45% 45%", "credit": "Приказката, която помни"}]}, {"id": "set-7", "accent": "#2E8B6F", "heroes": [{"id": "s7", "name": "Съкровище", "cls": "", "production": "", "img": "s7", "pos": "58% 45%", "credit": "Най-доброто от всяка маса"}]}, {"id": "set-8", "accent": "#D6537F", "heroes": [{"id": "s8", "name": "Еликсир", "cls": "", "production": "", "img": "s8", "pos": "50% 36%", "credit": "Вашата история"}]}]};<\/script><script>const mount=(function(){
 function mount({ decor }) {
 const F = { t: 0, dt: 0, rot: 0, all: 0, shots: 0 };     
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -30640,7 +30653,7 @@ body[data-summit-standalone]{margin:0;background:#0d0a08}
     A:[['Влизане','Избирате роля и една своя задача.'],['Целеполагане','Избирате пет цели и намирате визията.'],['Метамозъкът','Срещате метамозъка: защо, кой, как, какво.'],['Прилагане','Правите собствена мисловна карта за първия си агент.']],
     B:[['Мисия','Разбирате защо героят с мисия учи по-добре.'],['Ролева игра','Влизате в игра, която намалява стреса при учене.'],['Мисловни карти','Организирате знанието с карти и визуални инструменти.'],['Вкъщи','Отнасяте съвети и техники за прилагане вкъщи.']],
     C:[['Посока','Избирате целта и въпросите към текста.'],['Четене','Виждате цялото и хващате главното.'],['Памет','Правите карта и проверявате какво помните.'],['Еликсирът','Мога: четете с радост.']],
-    D:[['Героят','Кой иска какво.'],['Чудовището','Какво му пречи.'],['Водачът','Въпрос вместо готов отговор.'],['Еликсирът','Прочитате първите си изречения.']]    
+    D:[['Героят','Кой иска какво.'],['Чудовището','Какво му пречи.'],['Вдъхноводещият','Въпрос вместо готов отговор.'],['Еликсирът','Прочитате първите си изречения.']]    
   };
   const GROUP={woman:'A',man:'A',director:'A',teen:'B',mother:'B',reader:'C',writer:'D',storyteller:'com','':'com'};    
   window.__pathGroupOf=function(role){ var g=GROUP[role||'']||'com', l=GS[g].map(function(x){ return x.slice(); }); if(role==='woman'||role==='man') l[3]=['Еликсирът','Показвате какво е готово: мога.']; return {key:g,stops:l}; };
@@ -34188,36 +34201,22 @@ Object.assign(ControlLook.files,{"_look/tile.webp": "data:image/webp;base64,UklG
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nw=s=>s.replace(/[а-яА-Я\d]+-[а-я]+/g,'<span class="nw" style="white-space:nowrap">$&</span>');
+const HY='<span class="nw">';
 const SC=[
- ['23:03','Ражда се Вашият герой','Не Ви е кеф от нещо? Пробвайте да го правите като друг герой.','Фридрих · Странник над морето от мъгла · 1818',[
-  ['1b','Име на Героя','Прилагателно и животно: „Смелият Таралеж“. И една мисия за новата година.',0,'c12'],
-  ['1c','Живата статуя','Показвате героя си с поза за 5 секунди. Масата познава сферата.',1,'frame']]],
- ['23:08','Какво Ви спира?','Осем маски. Всяка има свой капан.','Врубел · Седнал демон · 1890',[
-  ['2a','Познайте маската','Вдъхноводещият изиграва капан без думи. Залата познава.',1,'w-uma'],
-  ['2c','Нахранете чудовището','Пишете оправданието си на листче, мачкате го и го хвърляте в кошницата.',1,'w-emo']]],
- ['23:13','Вдъхноводещ','От него масата печели 1 умение и 1 артефакт.','Вермеер · Астрономът · 1668',[
-  ['3a','Бърза загадка','Вдъхноводещият дава загадка. Масата печели умението и артефакта.',0,'lantern'],
-  ['3b','Жезълът на масата','Който държи жезъла, говори. Предава го с комплимент.',1,'staff'],
-  ['3c','Огледалото','По двойки: единият води с движения, другият повтаря. После смяна. Концентрация със смях.',1,'frame']]],
- ['23:17','Островърхата шапка','Първо въображението, после приказната история.','Рембранд · Аристотел с бюста на Омир · 1653',[
-  ['4b','Приказна история','Масата връзва 5 думи в най-смешната история. Колкото по-луда, толкова по-добре се помни.',0,'c10'],
-  ['4c','Листчета на сцената','Всяка маса пише идеи за новата година и ги носи на сцената.',1,'plan']]],
- ['23:24','Старо и ново','Нещо старо си тръгва. Нещо ново идва.','Фридрих · Жена пред изгряващото слънце · 1818',[
-  ['5a','1 минута креативност','Колко неща можете да направите от „Старо“? Рими, рисунки, нови употреби.',1,'clapper'],
-  ['5b','Старо ↔ Ново','На едно листче е старото, което оставяте. На другото е новото. Старото се къса.',1,'c11']]],
- ['23:27','Приказката, която помни','Залата се изненадва от себе си.','Ангвисола · Партия шах · 1555',[
-  ['6a','Приказна история с 20 думи','Чувате 20 думи само веднъж. После ги връщате с история.',0,'c10'],
-  ['6b','Лото на паметта','Всяка маса има карта с думи. Думите идват скрити в приказка. Първата пълна карта взима награда: малък приз от домакина.',0,'c8'],
-  ['6c','20 картинки','Същото, но с картинки. За гости и деца с малко български.',1,'c2']]],
- ['23:35','Листчетата излизат на сцената','Един човек от всяка маса чете най-забавното.','Вермеер · Изкуството на живописта · 1668',[
-  ['7a','Листчета по масите','Представителят обяснява 3 от най-интересните листчета и чете 1 история или най-забавното.',0,'c10'],
-  ['7b','Покажи без думи','Представителят изиграва листчето. Залата познава.',1,'horn']]],
- ['23:43','Вашата история','Променили сте се, ако правите с радост нещо, което преди Ви е тежало.','Уотърхаус · Душата на розата · 1908',[
-  ['8a','Историята с 20-те думи','Тръгвате си с приказна история от 20-те думи. Спомен от вечерта.',0,'c11'],
-  ['8b','Писмо до догодина','Една картичка до себе си: герой, чудовище, едно действие.',0,'c10'],
-  ['8c','Тост на Героя','Една-две маси разказват историята си. После вдигаме общ тост за Героите.',0,'c8']]]
+ ['23:03','Различност','Ражда се Вашият герой','Всеки става герой с име и мисия.','Фридрих · Странник над морето от мъгла · 1818','През новата година в коя област искате да се разширявате?'],
+ ['23:08','ЧудоВище','Осем маски, осем капана','Вдъхноводещият играе маските без думи. Залата познава.','Врубел · Седнал демон · 1890','Коя маска Ви спира най-често?'],
+ ['23:13','Вдъхноводещ','Кой ще Ви вдъхнови тази нощ?','Бърза загадка. Масата печели 1 умение и 1 артефакт.','Вермеер · Астрономът · 1668','Кое умение и кой артефакт да спечели Вашата маса?'],
+ ['23:17','План','Островърхата шапка','Първо шапката, после приказната история и листчетата.','Рембранд · Аристотел с бюста на Омир · 1653','Какво искате най-много за Вашата маса?'],
+ ['23:24','Призив за действие','Старо и ново','1 минута креативност с думата „Старо“.','Фридрих · Жена пред изгряващото слънце · 1818','Какво да направят гостите със „Старо“?',[
+  ['5a','1 минута креативност','Рими, рисунки, нови употреби.','clapper'],['5b','Старо ↔ Ново','На едно листче е старото, на друго новото. Старото се къса.','c11']]],
+ ['23:27','Изпитание','Приказката, която помни','20 думи в приказка и Лото на паметта с малки награди.','Ангвисола · Партия шах · 1555','Как се чувствате, когато трябва да помните?'],
+ ['23:35','Съкровище','Най-доброто от всяка маса','Един човек от всяка маса чете най-забавното листче.','Вермеер · Изкуството на живописта · 1668','Как да излязат листчетата на сцената?',[
+  ['7a','Чете ги','Представителят обяснява 3 листчета и чете най-забавното.','c10'],['7b','Без думи','Представителят изиграва листчето. Залата познава.','horn']]],
+ ['23:43','Еликсир','Вашата история','Концентрация без стрес, после разказ и тост.','Уотърхаус · Душата на розата · 1908','С какъв спомен да си тръгнат гостите Ви?',[
+  ['8a','Приказната история','Историята с 20-те думи от вечерта.','c11'],['8b','Писмо до догодина','Една картичка до себе си: герой, чудовище, едно действие.','c10'],['8c','Тост на Героя','Масите разказват историята си. После вдигаме общ тост.','c8']]]
 ];
-const BEST=['1b','2a','3b','4b','5a','6b','7a','8c'], FREE='оставяме на Вдъхноводещия';
+const FREE='оставяме на Вдъхноводещия';
+const FACTS=[['Метачетене','Създател на системата Метачетене: бързо четене, памет и концентрация.'],['Опит','15 години преподаване<br>200+ курса<br>2000+ курсисти'],['Учител','Учи сугестопедия в последната група на проф. д-р Георги Лозанов.'],['За един час','Всеки гост става герой.<br>Залата помни 20 думи от една приказка.<br>Най-забавното излиза на сцената.']];
 const KEYS=['ego','bega','emo','nema','umcho','uma','stanka','baron'];
 const MASK={ego:'speaker',bega:'sleeper',emo:'weeper',nema:'calm',umcho:'wolf',uma:'cat',stanka:'glasses',baron:'crown'};
 const TRAP={ego:'Обсъждане',bega:'Отлагане',emo:'Оплакване',nema:'Обясняване',umcho:'Осъждане',uma:'Обмисляне',stanka:'Оценяване',baron:'Прегаряне'};
@@ -34231,74 +34230,68 @@ const P3={bega:['стрес и яд','натрупване, крайни сро�
  stanka:['страх от оценката','изпити, бележки, сравнения','струвам ли толкова, колкото оценката ми']};
 const WORDS='шапка жезъл кристал врата таралеж балон ключ луна кон ябълка книга мост китара сняг часовник лодка перо фенер корона звезда'.split(' ');
 window.__parts.objects(new Proxy({},{get:(_,k)=>PIC['o-'+k]})); window.__objects={};
-let A={}; try{A=JSON.parse(localStorage.getItem('gw5')||'{}')}catch(e){}
-const put=(k,v)=>{if(v===''||v==null)delete A[k];else A[k]=v;try{localStorage.setItem('gw5',JSON.stringify(A))}catch(e){}draw()};
+let A={}; try{A=JSON.parse(localStorage.getItem('gw5b')||'{}')}catch(e){}
+const put=(k,v)=>{if(v===''||v==null)delete A[k];else A[k]=v;try{localStorage.setItem('gw5b',JSON.stringify(A))}catch(e){}draw()};
+const q=(i,body)=>`<div class="q" id="q${i+1}"><p class="qn">Въпрос ${i+1}</p><h3 class="do">${nw(SC[i][5])}</h3>${body}<p class="seal" id="a${i}" aria-live="polite"></p></div>`;
+const btns=i=>`<div class="games" data-games="${i}" style="--n:${SC[i][6].length}"></div><div class="panel" id="p${i}" aria-live="polite"></div>`;
 const PLAY=[
-`<h3 class="do">Старата година изтича. Докоснете часовника.</h3>
+`<p class="hint">Старата година изтича. Докоснете часовника.</p>
  <iframe class="figbox" id="fig1" title="Пясъчен часовник, който става крилата жена"></iframe>
  <div class="pills" id="era"><button class="pill" type="button" data-v="0">Старата година</button><button class="pill" type="button" data-v="1">Новата година</button></div>
  <svg class="pulse" id="pulse" viewBox="0 0 520 70" aria-hidden="true"><path/></svg>
- <p class="lead" id="pulset" aria-live="polite"></p>
- <h3 class="do">През новата година в коя област искате да се разширявате?</h3><div class="mmbox" id="mm"></div><p class="tell" id="sphere" aria-live="polite"></p>`,
-`<h3 class="do">Коя маска Ви спира <span class="nw" style="white-space:nowrap">най-често</span>? Докоснете я.</h3><div class="wheelbox" id="wheel"></div>
- <div class="ctl"><div class="m5"><div class="m5-stage three"><div class="mfig" id="fig-monster" aria-hidden="true"></div></div><div class="m5-row">${['Отвътре','Отвън','Защо изобщо'].map((n,i)=>`<button type="button" class="m5-c" data-face="${i}" aria-pressed="false"><b>${n}</b><q></q></button>`).join('')}</div></div></div>`,
-`<h3 class="do">Кой ще Ви вдъхнови тази нощ?</h3><button class="reveal" id="reveal" type="button" aria-expanded="false"><img data-pic="photo" alt=""><span>Докоснете</span></button>
- <p class="who" id="who" aria-live="polite"><b>Димитър Караманчев</b><span>TEDxSofia „Мета: Ускеф“ (успех с кеф)</span></p>
- <h3 class="do">1 умение за Вашата маса</h3><div class="games" data-pick="skill" style="--n:3"></div>
- <h3 class="do">1 артефакт за Вашата маса</h3><div class="games" data-pick="art" style="--n:3"></div>`,
-`<h3 class="do" id="hatdo">Докоснете шапката 5 пъти.</h3><button class="hat" id="hat" type="button" aria-label="Островърхата шапка"><img src="${PIC.hat}" alt=""></button>
- <div class="words" id="words" aria-live="polite"></div><p class="lead" id="hatsay"></p>
- <h3 class="do">Какво искате <span class="nw" style="white-space:nowrap">най-много</span> за Вашата маса?</h3><div class="pack heartbox" id="heart"></div>`,
-`<h3 class="do">Колко неща можете да направите от „Старо“?</h3><iframe class="figbox" id="fig5" title="Пясъчен часовник за една минута"></iframe>
- <p class="lead" id="min" aria-live="polite">1 минута. Всяка идея е едно докосване.</p><div class="pills"><button class="pill solid" id="idea" type="button">Започнете</button></div>`,
-`<h3 class="do">Чуйте приказката. Колко думи ще върнете?</h3><div class="tale" id="tale" aria-live="polite"></div><div class="pills" id="chips"></div><div class="pills"><button class="pill solid" id="taleb" type="button">Започнете приказката</button></div>
- <h3 class="do">Как се чувствате с тези 5 неща? Оценете всяко от −2 до +2.</h3><div class="pack attbox" id="att"></div>`,
-`<h3 class="do">Напишете Вашето листче: една идея за новата година.</h3><textarea class="slip" id="slip" maxlength="140" placeholder="През новата година…" aria-label="Вашето листче"></textarea>
- <p class="lead" id="slipsay" aria-live="polite"></p>`,
-`<h3 class="do">Това беше Вашият път тази нощ. Докоснете звезда.</h3><iframe class="pathbox" id="path" title="Пътят през нощта"></iframe>
- <p class="lead">Начинът, по който правим едно нещо, е начинът, по който правим всичко.</p>
- <p class="lead">Разкажете историята си от тази вечер на някого. Така се учи най-добре.</p>`];
+ <p class="lead" id="pulset" aria-live="polite"></p>`+q(0,`<div class="mmbox" id="mm"></div>`),
+q(1,`<div class="wheelbox" id="wheel"></div>`)+`<div class="ctl"><div class="m5"><div class="m5-stage three"><div class="mfig" id="fig-monster" aria-hidden="true"></div></div><div class="m5-row">${['Отвътре','Отвън','Защо изобщо'].map((n,i)=>`<button type="button" class="m5-c" data-face="${i}" aria-pressed="false"><b>${n}</b><q></q></button>`).join('')}</div></div></div>`,
+`<button class="reveal" id="reveal" type="button" aria-expanded="false"><img data-pic="photo" alt=""><span>Докоснете</span></button>
+ <div class="who" id="who"><b>Димитър Караманчев</b>
+ <div class="pills" id="facts">${FACTS.map((f,i)=>`<button class="pill" type="button" data-f="${i}" aria-pressed="false">${f[0]}</button>`).join('')}</div><p class="lead fact" id="fact" aria-live="polite"></p>
+ <a class="pill solid ted" href="https://www.youtube.com/watch?v=nEx9G_6_YKs" target="_blank" rel="noopener">▶ TEDxSofia „Мета: Ускеф“</a><p class="hint">Ускеф = успех с кеф</p></div>`
+ +q(2,`<div class="games" data-pick="skill" style="--n:3"></div><div style="height:12px"></div><div class="games" data-pick="art" style="--n:3"></div>`),
+`<p class="hint">Докоснете шапката 5 пъти.</p><button class="hat" id="hat" type="button" aria-label="Островърхата шапка"><img src="${PIC.hat}" alt=""></button>
+ <div class="words" id="words" aria-live="polite"></div><p class="lead" id="hatsay"></p>`+q(3,`<div class="pack heartbox" id="heart"></div>`),
+`<p class="hint">Колко неща можете да направите от „Старо“?</p><iframe class="figbox" id="fig5" title="Пясъчен часовник за една минута"></iframe>
+ <p class="lead" id="min" aria-live="polite">Всяка идея е едно докосване.</p><div class="pills"><button class="pill solid" id="idea" type="button">Започнете</button></div>`+q(4,btns(4)),
+`<p class="hint">Чуйте приказката. Колко думи ще върнете?</p><div class="tale" id="tale" aria-live="polite"></div><div class="pills" id="chips"></div><div class="pills"><button class="pill solid" id="taleb" type="button">Започнете приказката</button></div>`
+ +q(5,`<div class="pack attbox" id="att"></div>`),
+`<p class="hint">Вашето листче: една идея за новата година.</p><textarea class="slip" id="slip" maxlength="140" placeholder="През новата година…" aria-label="Вашето листче"></textarea>`+q(6,btns(6)),
+`<p class="hint">Това беше Вашият път тази нощ. Докоснете звезда.</p><iframe class="pathbox" id="path" title="Пътят през нощта"></iframe>
+ <p class="lead">Променили сте се, ако правите с радост нещо, което преди Ви е тежало.</p><p class="hint">Начинът, по който правим едно нещо, е начинът, по който правим всичко.</p>`+q(7,btns(7))];
 $('#main').innerHTML=
 `<section class="scr" id="top"><div class="film"><img src="${PIC.poster}" alt="Галерия с класически картини"><video id="film" muted playsinline autoplay preload="auto"></video></div>
  <p class="kick">Greenwood · 31 декември · 23:00</p><h1>Новогодишният Герой</h1>
- <p class="lead">Един час игри за паметта, въображението и смеха. За големи и деца, на масите.</p>
- <h3 class="do">Нощта има 8 сцени. Влезте в първата.</h3>
+ <p class="lead">Един час игри за паметта, въображението и смеха. За големи и деца.</p>
+ <h3 class="do">8 сцени. 8 въпроса. Влезте в първата.</h3>
  <iframe class="reel" id="reel" title="Осемте сцени на нощта"></iframe></section>`
-+SC.map((s,i)=>`<section class="scr step scene" id="s${i+1}" data-i="${i}"><figure class="paint"><img data-pic="s${i+1}" alt="${s[3]}" decoding="async"></figure>
- <p class="credit">${s[3]}</p><p class="no">Сцена ${i+1} · ${s[0]}</p><h2 class="kicker">${s[1]}</h2><p class="lead">${nw(s[2])}</p>${PLAY[i]}
- <h3 class="do">Какво да играят Вашите гости?</h3><div class="games" data-games="${i}" style="--n:${s[4].length}"></div><div class="panel" id="p${i}" aria-live="polite"></div></section>`).join('')
++SC.map((s,i)=>`<section class="scr step scene" id="s${i+1}" data-i="${i}"><figure class="paint"><img data-pic="s${i+1}" alt="${s[4]}" decoding="async"></figure>
+ <p class="credit">${s[4]}</p><p class="no">Сцена ${i+1} · ${s[0]}</p><h2 class="kicker">${s[1]}</h2><p class="ttl">${s[2]}</p><p class="hall">${nw(s[3])}</p>${PLAY[i]}</section>`).join('')
 +`<section class="scr" id="night"><button class="ten" id="ten" type="button" aria-label="Пуснете обратното броене">23:58</button>
  <p class="lead">Играта свършва в 23:48. Има време за чаши, якета и фойерверки.</p></section>
-<section class="scr" id="end"><div class="wrap"><h2 class="kicker">Вашата нощ</h2><ol id="list"></ol>
- <p class="alt"><button class="best" type="button">Изберете нашата препоръка</button></p>
+<section class="scr" id="end"><div class="wrap"><div class="seals" id="list"></div><p class="kicker" id="sum" role="status"></p>
  <input class="mail" id="mail" type="email" inputmode="email" autocomplete="email" placeholder="Вашият имейл" aria-label="Вашият имейл">
  <button class="cta" id="ok" type="button">Потвърди</button><button class="cta ghost" id="copy" type="button">Копирайте за WhatsApp</button>
- <p class="said" id="said" role="status"></p><textarea id="ta" readonly spellcheck="false" aria-label="Вашият избор като текст"></textarea></div></section>`;
+ <p class="said" id="said" role="status"></p><button class="see" id="see" type="button" aria-expanded="false">Вижте текста</button><textarea id="ta" hidden readonly spellcheck="false" aria-label="Вашите отговори като текст"></textarea></div></section>`;
 $$('[data-pic]').forEach(i=>i.src=PIC[i.dataset.pic]);
-/* the film: the first five seconds, from memory, so it plays from one file on a phone */
 {const v=$('#film'),b=atob(PIC.film.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  v.muted=true;v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));if(!CALM)v.play().catch(()=>{});$('.film').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{})})}
-/* answers */
-const gname=i=>{const g=SC[i][4].find(g=>g[0]===A['g'+i]);return g?g[1]:''};
-const extra=i=>[[A.sphere&&'Област: '+A.sphere],[A.trap&&'Спира ни: '+A.trap],[A.skill&&'Умение: '+A.skill,A.art&&'Артефакт: '+A.art],[A.want&&'Най-много искаме: '+A.want,A.words&&'Думи: '+A.words],[A.ideas&&'Идеи от „Старо“: '+A.ideas],[A.recall&&'Върнати думи: '+A.recall,A.rate&&'Оценка: '+A.rate],[A.slip&&'Листче: '+A.slip],[]][i].filter(Boolean);
-const message=()=>'Здравейте! Избрахме за Новогодишния час в Greenwood:\n\n'+SC.map((s,i)=>[`${i+1}. ${s[1]}: ${gname(i)||FREE}`,...extra(i).map(x=>'   '+x)].join('\n')).join('\n')+(A.mail?'\n\nИмейл: '+A.mail:'');
+const gname=i=>{const g=SC[i][6].find(g=>g[0]===A['g'+i]);return g?g[1]:''};
+const ans=i=>[A.sphere,A.trap,[A.skill,A.art].filter(Boolean).join(' и '),A.want,gname(4),A.rate,gname(6),gname(7)][i]||'';
+const message=()=>'Здравейте! Отговорите ни за Новогодишния час в Greenwood:\n\n'+SC.map((s,i)=>`${i+1}. ${s[1]}: ${ans(i)||FREE}`).join('\n')+(A.slip?'\n\nНашето листче: '+A.slip:'')+(A.mail?'\n\nИмейл: '+A.mail:'');
 function draw(){
  $$('[data-g]').forEach(b=>b.setAttribute('aria-pressed',A['g'+b.dataset.step]===b.dataset.g));
  $$('[data-x]').forEach(b=>b.setAttribute('aria-pressed',A[b.dataset.x]===b.dataset.v));
- SC.forEach((s,i)=>{const g=s[4].find(g=>g[0]===A['g'+i]);$('#p'+i).innerHTML=g?`<b>${nw(g[1])}</b><span>${nw(g[2])}</span>${g[3]?'<span class="few">и за гости с малко български</span>':''}`:''});
- $('#list').innerHTML=SC.map((s,i)=>`<li class="${gname(i)?'':'no'}"><a href="#s${i+1}"><time>${s[0]}</time><span>Сцена ${i+1} · ${s[1]}</span><b></b></a></li>`).join('');
- $$('#list b').forEach((b,i)=>b.textContent=[gname(i)||FREE,...extra(i)].join('\n'));
- const t=$('#ta');t.value=message();t.style.height='auto';t.style.height=t.scrollHeight+4+'px';
- const n=SC.filter((s,i)=>A['g'+i]).length;$('#count').textContent=n?n+' от 8 · Избор':'Избор';
- $$('#trail i').forEach((d,i)=>d.classList.toggle('done',!!A['g'+i]));
+ let n=0;SC.forEach((s,i)=>{const a=ans(i);if(a)n++;const e=$('#a'+i);e.textContent=a?'✓ избрано: '+a:'';e.classList.toggle('on',!!a);
+  if(s[6]){const g=s[6].find(g=>g[0]===A['g'+i]);$('#p'+i).innerHTML=g?`<span>${nw(g[2])}</span>`:''}});
+ $('#list').innerHTML=SC.map((s,i)=>`<a href="#q${i+1}" class="${ans(i)?'on':''}" aria-label="Въпрос ${i+1}: ${s[1]}">${i+1}</a>`).join('');
+ $('#sum').textContent=n+' от 8 отговора';$('#ta').value=message();fit();$('#count').textContent=n+' от 8';
+ $$('#trail i').forEach((d,i)=>d.classList.toggle('done',!!ans(i)));
 }
+const fit=()=>{const t=$('#ta');if(t.hidden)return;t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+$('#see').addEventListener('click',()=>{const t=$('#ta');t.hidden=!t.hidden;$('#see').textContent=t.hidden?'Вижте текста':'Скрийте текста';$('#see').setAttribute('aria-expanded',!t.hidden);fit()});
 function burst(x,y){if(CALM)return;for(let i=0;i<18;i++){const s=document.createElement('i'),a=Math.random()*6.28,d=30+Math.random()*80;s.className='hit';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
 const pop=el=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)};
 $('#trail').innerHTML=SC.map(()=>'<i></i>').join('');
-$$('[data-games]').forEach(box=>{const i=+box.dataset.games;SC[i][4].forEach(g=>{const b=window.__parts.button({obj:g[4],label:g[1]});b.dataset.step=i;b.dataset.g=g[0];box.appendChild(b);b.addEventListener('click',()=>{const on=A['g'+i]===g[0];put('g'+i,on?'':g[0]);if(!on)pop(b)})})});
+$$('[data-games]').forEach(box=>{const i=+box.dataset.games;SC[i][6].forEach(g=>{const b=window.__parts.button({obj:g[3],label:g[1]});b.dataset.step=i;b.dataset.g=g[0];box.appendChild(b);b.addEventListener('click',()=>{const on=A['g'+i]===g[0];put('g'+i,on?'':g[0]);if(!on)pop(b)})})});
 const EXTRA={skill:[['памет','c3'],['концентрация','goal'],['въображение','c9']],art:[['островърхата шапка','hat'],['жезълът','staff'],['кристалът','crystal']]};
 $$('[data-pick]').forEach(box=>{const k=box.dataset.pick;EXTRA[k].forEach(([l,o])=>{const b=window.__parts.button({obj:o,label:l});b.dataset.x=k;b.dataset.v=l;box.appendChild(b);b.addEventListener('click',()=>{put(k,A[k]===l?'':l);pop(b)})})});
-$$('.best').forEach(b=>b.addEventListener('click',()=>{BEST.forEach((g,i)=>A['g'+i]=g);put('_',1)}));
 const near=(el,f,m)=>{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();try{f()}catch(e){console.warn(el.id+': '+e.message)}}},{rootMargin:m||'90% 0px'});io.observe(el)};
 function frame(el,name,ready){near(el,()=>{let vis=false;const tell=()=>el.contentWindow.postMessage({type:'sleep',on:!vis},'*');
  el.addEventListener('load',()=>{tell();if(ready)ready(el.contentWindow)});
@@ -34311,7 +34304,7 @@ const setFig=(id,v)=>{const m=figs[id]&&figs[id].__мфиг;if(m&&m.задай)m
 let era=0;
 function setEra(v){era=v;setFig('fig1',v);$$('#era button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
  $('#pulse').classList.toggle('calm',!!v);const w=v?130:52,h=v?14:30;let d='M-140 35';for(let x=-140;x<660;x+=w)d+=v?` q${w/4} -${h} ${w/2} 0 t${w/2} 0`:` l${w*.4} 0 l${w*.1} -${h} l${w*.15} ${h*1.8} l${w*.1} -${h*.8} l${w*.25} 0`;$('#pulse path').setAttribute('d',d);
- $('#pulset').textContent=v?'В нас живеят много личности и това е нормално. С друг герой се променят и дишането, и пулсът.':''}
+ $('#pulset').textContent=v?'В нас живеят много личности и това е нормално. С друг герой се променят и дишането, и пулсът.':'Не Ви е кеф от нещо? Пробвайте да го правите като друг герой.'}
 $$('#era button').forEach(b=>b.addEventListener('click',()=>setEra(+b.dataset.v)));
 frame($('#fig1'),'fig',w=>{figs.fig1=w;setEra(era);w.document.addEventListener('click',()=>setEra(era?0:1))});
 frame($('#fig5'),'fig',w=>{figs.fig5=w;setFig('fig5',0)});
@@ -34320,7 +34313,7 @@ const place=(id,label,relief)=>({id,label,relief});
 near($('#mm'),()=>window.mountMettamer($('#mm'),{lang:'bg',title:'',say:{back:'Обратно',choose:'Навътре или навън',won:'Вашите области'},won:[],level:'rest',spheres:[
  {id:'metta',name:'Навътре',line:'4 области',places:[place('12','ВИЗИЯ','eye'),place('1','ЗДРАВЕ','staff'),place('9','ПРИЗВАНИЕ','mountain'),place('4','ХАРАКТЕР','sword')]},
  {id:'meta',name:'Навън',line:'8 области',places:[place('3','УМ','labyrinth'),place('8','ФИНАНСИ','lily'),place('6','РОД','wheat'),place('11','МЪДРОСТ','nautilus'),place('2','ЕМОЦИИ','wave'),place('10','ТВОРЧЕСТВО','feather'),place('7','СРЕДА','people'),place('5','ЛЮБОВ','lyre')]}]},{}));
-$('#mm').addEventListener('control:pick',e=>{const l=e.detail.label;if(!l)return;$('#sphere').innerHTML=`<b>${l}</b>`;put('sphere',l)});
+$('#mm').addEventListener('control:pick',e=>{const l=e.detail.label;if(l)put('sphere',l[0]+l.slice(1).toLowerCase())});
 let people=null;
 const face=i=>{$$('.m5-c').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});if(people)people.light(i)};
 function mask(k,save){$$('.m5-c q').forEach((q,i)=>q.textContent=P3[k][i]);if(people)people.mask(KEYS.indexOf(k));if(save)put('trap',TRAP[k])}
@@ -34329,7 +34322,9 @@ $$('.m5-c').forEach((b,i)=>b.addEventListener('click',()=>face(i)));
 near($('#wheel'),()=>window.mountWheel($('#wheel'),{lang:'bg',title:'',hint:'',note:'',say:{wheel:'Осемте маски',rows:'Осемте по ред'},top:'',items:KEYS.map(k=>({id:k,label:TRAP[k],name:TRAP[k],mask:MASK[k]}))},{}));
 $('#wheel').addEventListener('control:pick',e=>{if(TRAP[e.detail.id])mask(e.detail.id,true)});
 mask(KEYS.find(k=>TRAP[k]===A.trap)||'bega');
-$('#reveal').addEventListener('click',()=>{$('#reveal').setAttribute('aria-expanded','true');$('#who').classList.add('on');pop($('#reveal'))});
+function fact(i){$$('#facts .pill').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#fact').innerHTML=FACTS[i][1]}
+$$('#facts .pill').forEach((b,i)=>b.addEventListener('click',()=>fact(i)));
+$('#reveal').addEventListener('click',()=>{$('#reveal').setAttribute('aria-expanded','true');$('#who').classList.add('on');if(!$('#fact').innerHTML)fact(0);pop($('#reveal'))});
 let bag=[];
 $('#hat').addEventListener('click',()=>{if(bag.length>=5)bag=[];const left=WORDS.filter(w=>w!=='шапка'&&!bag.includes(w));bag.push(left[Math.floor(Math.random()*left.length)]);pop($('#hat'));
  $('#words').innerHTML=bag.map((w,i)=>`<b${i<bag.length-1?' style="animation:none"':''}>${w}</b>`).join('');
@@ -34338,9 +34333,9 @@ const WANT=[['goal','I','Концентрация','goal'],['monster','II','См
 near($('#heart'),()=>window.mountHeart($('#heart'),{lang:'bg',say:{control:'Какво искате най-много за Вашата маса',steps:'Пет избора'},steps:WANT.map(([id,mark,label,sign],i)=>({id,mark,label,line:'',value:i+1,sign}))},{auto:false}));
 $('#heart').addEventListener('control:pick',e=>{const w=WANT.find(x=>x[0]===e.detail.id);if(w)put('want',w[2])});
 let t5=0,n5=0,left5=0;
-$('#idea').addEventListener('click',()=>{const b=$('#idea');if(!t5){n5=0;left5=60;setFig('fig5',0);b.textContent='Още една идея';const say=()=>$('#min').textContent=`${left5} сек · ${n5} идеи`;say();
-  t5=setInterval(()=>{left5--;if(left5>0)return say();clearInterval(t5);t5=0;b.textContent='Още веднъж';$('#min').textContent=`${n5} идеи от нещо старо.`;setFig('fig5',1);put('ideas',n5)},1000)}
- else{n5++;$('#min').textContent=`${left5} сек · ${n5} идеи`;pop(b)}});
+$('#idea').addEventListener('click',()=>{const b=$('#idea');if(!t5){n5=0;left5=60;setFig('fig5',0);b.textContent='Още една идея';const say=()=>$('#min').textContent=`${left5} сек · ${n5} ${n5===1?"идея":"идеи"}`;say();
+  t5=setInterval(()=>{left5--;if(left5>0)return say();clearInterval(t5);t5=0;b.textContent='Още веднъж';$('#min').textContent=`${n5} ${n5===1?"идея":"идеи"} от нещо старо.`;setFig('fig5',1);put('ideas',n5)},1000)}
+ else{n5++;$('#min').textContent=`${left5} сек · ${n5} ${n5===1?"идея":"идеи"}`;pop(b)}});
 const TALE=['Героят сложи <b>шапка</b> и взе <b>жезъл</b>, а на върха му светеше <b>кристал</b>.','Пред него имаше <b>врата</b>. На прага спеше <b>таралеж</b> с червен <b>балон</b>','и пазеше <b>ключ</b>, голям колкото <b>луната</b>.'];
 const IN=WORDS.slice(0,8), OUT_=['китара','мост','лодка','звезда'];let k6=-1,got=[];
 $('#taleb').addEventListener('click',()=>{const b=$('#taleb');k6++;if(k6<TALE.length){$('#chips').innerHTML='';$('#tale').innerHTML=`<p>${TALE[k6]}</p>`;b.textContent=k6<TALE.length-1?'И после?':'Помня';b.hidden=false;return}
@@ -34350,14 +34345,14 @@ $('#chips').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if
  got.push(w);c.setAttribute('aria-pressed','true');pop(c);$('#tale').innerHTML=`<p style="animation:none"><b>${got.length} от 8</b></p>`;
  if(got.length===8){$('#tale').innerHTML='<p><b>8 от 8.</b> През нощта думите са 20.</p>';$('#taleb').hidden=false;put('recall','8 от 8')}});
 const L5=['Побърква ме да ','Дразни ме да ','Приемам да ','Радва ме да ','Вдъхновява ме да '];
-const ACT=[['mem','Памет','goal','помня'],['ima','Въображение','monster','си измислям'],['con','Внимание','guide','се съсредоточавам'],['tel','Разказ','path','разказвам'],['stg','Сцена','climb','излизам на сцената']];
+const ACT=[['nam','Имена','goal','помня имена'],['fac','Лица','monster','помня лица'],['dat','Дати','guide','помня дати'],['wor','Думи','path','помня думи'],['sto','Истории','climb','помня истории']];
 near($('#att'),()=>window.mountAttentiometer($('#att'),{lang:'bg',kicker:'',ask:'Сега оценявате: {name}',say:{stop:'Докоснете: спира',next:'Следващо',how:'Докоснете число от −2 до +2.',save:'Запазете оценката',change:'Променете оценката',count:'{n} от {total}'},
  levels:[-2,-1,0,1,2].map((value,i)=>({value,long:['Тежко ми е.','Уморява ме.','Спокойно ми е.','Радва ме.','Вдъхновява ме.'][i]})),
  actions:ACT.map(([id,name,scene,verb],i)=>({id,n:['I','II','III','IV','V'][i],name,scene:scene||'act',say:L5.map(l=>l+verb)}))},{}));
 const RT=JSON.parse(A._r||'{}');
 $('#att').addEventListener('control:pick',e=>{const a=ACT.find(x=>x[0]===e.detail.id);if(!a)return;RT[a[1]]=(e.detail.value>0?'+':'')+e.detail.value;A._r=JSON.stringify(RT);put('rate',Object.entries(RT).map(x=>x.join(' ')).join(', '))});
-$('#slip').value=A.slip||'';$('#slip').addEventListener('input',e=>{put('slip',e.target.value.trim());$('#slipsay').textContent=e.target.value.trim()?'Запазено. Ще го намерите накрая.':''});
-const STARS=[['Вашият герой','една мисия за новата година'],['Маската','и нейният капан'],['Вдъхноводещ','1 умение и 1 артефакт'],['Приказката','20 думи, чути само веднъж'],['Вие сте тук','разкажете историята си']];
+$('#slip').value=A.slip||'';$('#slip').addEventListener('input',e=>{put('slip',e.target.value.trim());});
+const STARS=[['Различност','ражда се Вашият герой'],['ЧудоВище','осем маски, осем капана'],['Изпитание','20 думи в приказка'],['Съкровище','най-доброто от всяка маса'],['Еликсир','разкажете историята си']];
 frame($('#path'),'path',w=>{if(w.__pathStops)w.__pathStops(STARS);
  let k=0,mine=false,stop=false;w.document.addEventListener('click',()=>{if(!mine)stop=true},true);
  near($('#path'),()=>{const step=()=>{const l=w.document.querySelectorAll('.st-lab');if(stop||k>=l.length)return;mine=true;l[k++].click();mine=false;setTimeout(step,2400)};setTimeout(step,900)},'-30% 0px')});
@@ -34366,14 +34361,14 @@ $('#mail').value=A.mail||'';$('#mail').addEventListener('input',e=>put('mail',e.
 window.mailLink=()=>'mailto:?subject='+encodeURIComponent('Greenwood · Новогодишният Герой · нашият избор')+'&body='+encodeURIComponent(message().replace(/\n/g,'\r\n'));
 $('#ok').addEventListener('click',()=>{const m=$('#mail');if(!m.value.trim()||!m.checkValidity()){$('#said').textContent='Напишете имейла си, за да потвърдите.';m.focus();return}
  draw();$('#said').textContent='Отваря се готово писмо. Остава да го изпратите.';const a=document.createElement('a');a.href=window.mailLink();a.click()});
-$('#copy').addEventListener('click',async()=>{const t=$('#ta');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(x){}}
+$('#copy').addEventListener('click',async()=>{const t=$('#ta');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){if(t.hidden)$('#see').click();try{t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(x){}}
  $('#said').textContent=ok?'Копирано. Поставете го в WhatsApp.':'Маркирайте текста долу и го копирайте.'});
 let cur=-1,tick=0;
 function where(){const mid=innerHeight*.55;let k=-1;$$('.step').forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)k=i;if(r.top<innerHeight*.8)s.classList.add('in')});
  $('#clock').textContent=k>=0?SC[k][0]:($('#night').getBoundingClientRect().top<mid?'23:48':'23:00');$$('#trail i').forEach((d,i)=>d.classList.toggle('now',i===k));
- if(k!==cur){cur=k;if(k>=0){const a=$('#act');a.firstElementChild.textContent='Сцена '+(k+1);a.classList.remove('go');void a.offsetWidth;a.classList.add('go')}}}
+ if(k!==cur){cur=k;if(k>=0){const a=$('#act');a.innerHTML=`<small>Сцена ${k+1}</small><b>${SC[k][1]}</b><i></i><em>${SC[k][2]}</em>`;a.classList.remove('go');void a.offsetWidth;a.classList.add('go')}}}
 addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;where()})}},{passive:true});
-$('#credits').innerHTML=SC.map(s=>s[3]).join('<br>');
+$('#credits').innerHTML=SC.map(s=>s[4]).join('<br>');
 draw();where();
 
 </script>

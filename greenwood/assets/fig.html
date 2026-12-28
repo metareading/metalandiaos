@@ -1,0 +1,1038 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0d0a08}.mfig{position:relative;width:100%;height:100%!important;overflow:hidden}.mfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.poster[hidden]{display:none}</style><script>(function(){var raf=window.requestAnimationFrame.bind(window),q=[],z=false;window.__frames=0;
+window.requestAnimationFrame=function(cb){if(z){q.push(cb);return 0}return raf(function(t){window.__frames++;cb(t)})};
+addEventListener('message',function(e){if(e.data&&e.data.type==='sleep'){z=!!e.data.on;if(!z)q.splice(0).forEach(function(c){window.requestAnimationFrame(c)})}})})();</script></head><body><div class="mfig" data-bleed="none" data-tap><canvas data-фигура="hero" role="img" aria-label="Пясъчен часовник, който става крилата жена с искра"></canvas><img class="poster" hidden alt="" src="fig.webp"></div><script> 
+(function () {
+  'use strict';
+  var сцени = [].slice.call(document.querySelectorAll('.mfig canvas[data-фигура]'));
+  if (!сцени.length) return;
+  var TAU = Math.PI * 2;
+  var СТЕСНЕН = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]reduced=1/.test(location.search);
+  var БЕЗGL = /[?&]nogl=1/.test(location.search);
+  var ТЕЛЕФОН = window.matchMedia('(max-width: 899px)').matches;
+  var СЛАБ = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
+  var БРОЙ = ТЕЛЕФОН ? (СЛАБ ? 12000 : 22000) : (СЛАБ ? 22000 : 30000);
+  var ГЪСТОТА = Math.min(window.devicePixelRatio || 1, ТЕЛЕФОН ? 2 : 1.75);
+  var ПАЛИТРА = ['#E8C77E', '#D4895E', '#4A7FA8', '#6FB59A', '#E89556', '#8B5E3C', '#E8C77E', '#7B5EA8'];
+  var КОСТ = '#efe7d3', СЯНКА = '#5A4A6B';
+  function постер(c) {
+    var p = c.parentNode.querySelector('.poster');
+    if (p) p.hidden = false;
+    c.hidden = true;
+    var cap = c.parentNode.querySelector('.cap'); if (cap) cap.hidden = true;
+    var tap = c.parentNode.querySelector('.tap'); if (tap) tap.hidden = true;
+  }
+  if (СТЕСНЕН || БЕЗGL) { сцени.forEach(постер); window.__мфиг = { режим: 'постер', фигури: [] }; return; }
+  function цвят(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map(function (c) {
+      return c < 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+  }
+  var ПАЛ = [];
+  ПАЛИТРА.forEach(function (h) { ПАЛ = ПАЛ.concat(цвят(h)); });
+  var КОСТ3 = цвят(КОСТ), СЯНКА3 = цвят(СЯНКА);
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function профилПоДъга(profile, n, rand) {
+    var segs = [], total = 0, i;
+    for (i = 0; i < profile.length - 1; i++) {
+      var r0 = profile[i][0], y0 = profile[i][1], r1 = profile[i + 1][0], y1 = profile[i + 1][1];
+      var len = Math.hypot(r1 - r0, y1 - y0) * Math.max(0.05, (r0 + r1) / 2);
+      segs.push({ r0: r0, y0: y0, r1: r1, y1: y1, len: len, acc: total });
+      total += len;
+    }
+    var out = [];
+    for (var k = 0; k < n; k++) {
+      var d = rand() * total, s = segs[0];
+      for (i = 0; i < segs.length; i++) { if (segs[i].acc <= d) s = segs[i]; else break; }
+      var f = s.len > 0 ? (d - s.acc) / s.len : 0;
+      out.push({ r: s.r0 + (s.r1 - s.r0) * f, y: s.y0 + (s.y1 - s.y0) * f, t: d / total });
+    }
+    return out;
+  }
+  function лате(profile, n, rand, home, cls, data, i0, clsVal, jitter, scale, dx, dy, dz, плоско) {
+    var prof = профилПоДъга(profile, n, rand), пл = плоско || 0;
+    for (var k = 0; k < n; k++) {
+      var p = prof[k], th = rand() * TAU, r = (p.r + (rand() - 0.5) * jitter) * scale, i = i0 + k;
+      if (rand() < пл) th = (rand() < 0.5 ? 0 : Math.PI) + (rand() - 0.5) * 0.30;
+      home[i * 3] = r * Math.cos(th) + dx;
+      home[i * 3 + 1] = p.y * scale + dy;
+      home[i * 3 + 2] = r * Math.sin(th) + dz;
+      cls[i] = clsVal; data[i] = p.t;
+    }
+    return i0 + n;
+  }
+  function интерп(табл, y) {  
+    if (y <= табл[0][0]) return табл[0][1];
+    for (var i = 0; i < табл.length - 1; i++) {
+      if (y <= табл[i + 1][0]) { var f = (y - табл[i][0]) / (табл[i + 1][0] - табл[i][0]); return табл[i][1] + (табл[i + 1][1] - табл[i][1]) * f; }
+    }
+    return табл[табл.length - 1][1];
+  }
+  function часовникПрофил() {
+    return [[0.00, -1.00], [0.58, -1.00], [0.64, -0.94], [0.62, -0.80], [0.50, -0.55], [0.28, -0.28],
+      [0.10, -0.08], [0.06, 0.00], [0.10, 0.08], [0.28, 0.28], [0.50, 0.55], [0.62, 0.80], [0.64, 0.94],
+      [0.58, 1.00], [0.00, 1.00]];
+  }
+  var ЧАС_ВЪТРЕ = [[-0.94, 0.58], [-0.80, 0.60], [-0.55, 0.48], [-0.28, 0.26], [-0.08, 0.09], [0.00, 0.05],
+    [0.08, 0.09], [0.28, 0.26], [0.55, 0.48], [0.80, 0.60], [0.94, 0.58]];
+  function качулкаПрофил() {
+    return [[0.00, -1.00], [0.30, -1.00], [0.30, -0.62], [0.26, -0.20], [0.22, 0.20], [0.20, 0.44],
+      [0.26, 0.60], [0.22, 0.74], [0.14, 0.86], [0.00, 0.96]];
+  }
+  var КАЧУЛКИ = [[-0.98, -0.22, -0.55], [0.00, -0.06, -0.95], [0.98, -0.22, -0.55]];  
+  var СЕНКИ = [[-0.82, 0.0, -0.15], [0.0, 0.0, 0.10], [0.82, 0.0, -0.15]], СЕНКИ_МАЩАБ = [0.80, 0.94, 0.80], СЕНКИ_НАКЛОН = [0.16, -0.05, -0.15];
+  function робаПрофил() {  
+    return [[0.00, -1.00], [0.42, -1.00], [0.44, -0.90], [0.40, -0.66], [0.33, -0.40], [0.28, -0.16], [0.27, 0.06],
+      [0.30, 0.24], [0.38, 0.38], [0.44, 0.46], [0.42, 0.52], [0.30, 0.56], [0.16, 0.60], [0.00, 0.62]];
+  }
+  function качулкаКупол() {  
+    var p = [], n = 14;
+    for (var k = 0; k <= n; k++) { var u = k / n, ang = u * Math.PI / 2; p.push([0.27 * Math.cos(ang), 0.52 + 0.48 * Math.sin(ang)]); }
+    return p;
+  }
+  function безие(a, b, c, u) { var v = 1 - u; return [v * v * a[0] + 2 * v * u * b[0] + u * u * c[0], v * v * a[1] + 2 * v * u * b[1] + u * u * c[1], v * v * a[2] + 2 * v * u * b[2] + u * u * c[2]]; }
+  function genMonster(home, cls, data, N, rand) {
+    var nТела = Math.floor(N * 0.70), nЖар = Math.floor(N * 0.22), i = 0, k, s;
+    var дял = [0.31, 0.38, 0.31];
+    for (s = 0; s < 3; s++) {
+      var n = Math.floor(nТела * дял[s]), i0 = i, sc = СЕНКИ_МАЩАБ[s], o = СЕНКИ[s], нак = СЕНКИ_НАКЛОН[s];
+      var nРоба = Math.floor(n * 0.60), nКач = Math.floor(n * 0.24), nРък = n - nРоба - nКач;
+      i = лате(робаПрофил(), nРоба, rand, home, cls, data, i, 0, 0.010, sc, o[0], o[1], o[2], 0.50);
+      var iК = i;
+      i = лате(качулкаКупол(), nКач, rand, home, cls, data, i, 0, 0.008, sc, o[0], o[1], o[2], 0.50);
+      for (k = iК; k < i; k++) {  
+        var lx = (home[k * 3] - o[0]) / sc, ly = (home[k * 3 + 1] - o[1]) / sc, lz = home[k * 3 + 2] - o[2];
+        if (ly > 0.64 && lz > 0.03) lz = -lz;
+        var cs = Math.cos(нак), sn = Math.sin(нак), dy = ly - 0.56;
+        home[k * 3] = o[0] + (lx * cs - dy * sn) * sc; home[k * 3 + 1] = o[1] + (0.56 + lx * sn + dy * cs) * sc; home[k * 3 + 2] = o[2] + lz;
+      }
+      for (k = 0; k < nРък; k++, i++) {  
+        var side = k % 2 ? 1 : -1, u = rand();
+        var q = безие([side * 0.40, 0.42, 0.0], [side * 0.50, 0.02, 0.20], [side * 0.06, -0.14, 0.36], u);
+        var th = rand() * TAU, rr = 0.075 * (rand() < 0.5 ? 1 : Math.sqrt(rand()));
+        home[i * 3] = o[0] + (q[0] + rr * Math.cos(th)) * sc; home[i * 3 + 1] = o[1] + (q[1] + rr * Math.sin(th) * 0.8) * sc; home[i * 3 + 2] = o[2] + q[2] + rr * Math.sin(th) * 0.5;
+        cls[i] = 0; data[i] = 0;
+      }
+      for (k = i0; k < i; k++) data[k] = s / 2;
+    }
+    for (k = 0; k < nЖар; k++, i++) {
+      home[i * 3] = (rand() * 2 - 1) * 1.30; home[i * 3 + 1] = -1.0; home[i * 3 + 2] = (rand() - 0.5) * 0.6;
+      cls[i] = 1; data[i] = rand();
+    }
+    for (; i < N; i++) {
+      home[i * 3] = (rand() * 2 - 1) * 1.45; home[i * 3 + 1] = -1.03 + (rand() - 0.5) * 0.03; home[i * 3 + 2] = (rand() - 0.5) * 0.4;
+      cls[i] = 2; data[i] = rand();
+    }
+  }
+  function genHourglass(сенки) {
+    return function (home, cls, data, N, rand) {
+      var nСенки = сенки ? Math.floor(N * 0.20) : 0;
+      var nОст = N - nСенки;
+      var nСтъкло = Math.floor(nОст * 0.40), nРамка = Math.floor(nОст * 0.12), nГоре = Math.floor(nОст * 0.18);
+      var nПоток = Math.floor(nОст * 0.08), nКупч = nОст - nСтъкло - nРамка - nГоре - nПоток;
+      var i = 0, k, th, r, y;
+      i = лате(часовникПрофил(), nСтъкло, rand, home, cls, data, i, 0, 0.008, 1, 0, 0, 0, 0.45);
+      var nКол = Math.floor(nРамка * 0.6), nПр = nРамка - nКол;
+      for (k = 0; k < nКол; k++, i++) {
+        var кол = Math.floor(rand() * 3) * TAU / 3 + Math.PI / 6;
+        r = 0.72 + (rand() - 0.5) * 0.03; y = -1.0 + rand() * 2.0;
+        home[i * 3] = r * Math.cos(кол) + (rand() - 0.5) * 0.02; home[i * 3 + 1] = y; home[i * 3 + 2] = r * Math.sin(кол) + (rand() - 0.5) * 0.02;
+        cls[i] = 1; data[i] = (y + 1) / 2;
+      }
+      for (k = 0; k < nПр; k++, i++) {
+        th = rand() * TAU; r = 0.66 + rand() * 0.08; y = rand() < 0.5 ? -1.03 : 1.03;
+        home[i * 3] = r * Math.cos(th); home[i * 3 + 1] = y + (rand() - 0.5) * 0.02; home[i * 3 + 2] = r * Math.sin(th);
+        cls[i] = 1; data[i] = 0.5;
+      }
+      for (k = 0; k < nГоре; k++, i++) {
+        y = 0.10 + 0.50 * Math.pow(rand(), 0.75);
+        r = интерп(ЧАС_ВЪТРЕ, y) * 0.92 * Math.sqrt(rand()); th = rand() * TAU;
+        home[i * 3] = r * Math.cos(th); home[i * 3 + 1] = y; home[i * 3 + 2] = r * Math.sin(th);
+        cls[i] = 4; data[i] = 1 - (y - 0.10) / 0.50;
+      }
+      for (k = 0; k < nПоток; k++, i++) {
+        r = 0.028 * Math.sqrt(rand()); th = rand() * TAU; var ph = rand();
+        home[i * 3] = r * Math.cos(th); home[i * 3 + 1] = 0.06 - ph * 0.92; home[i * 3 + 2] = r * Math.sin(th);
+        cls[i] = 2; data[i] = ph;
+      }
+      for (k = 0; k < nКупч; k++, i++) {
+        var hn = 1 - Math.cbrt(1 - rand());
+        y = -0.94 + 0.46 * hn; r = 0.56 * (1 - hn) * Math.sqrt(rand()); th = rand() * TAU;
+        home[i * 3] = r * Math.cos(th); home[i * 3 + 1] = y; home[i * 3 + 2] = r * Math.sin(th);
+        cls[i] = 3; data[i] = hn;
+      }
+      if (сенки) {
+        var наСянка = Math.floor(nСенки / 3);
+        for (var s = 0; s < 3; s++) {
+          var n = s === 2 ? (N - i) : наСянка;
+          var i1 = лате(качулкаПрофил(), n, rand, home, cls, data, i, 5, 0.02, 0.55, КАЧУЛКИ[s][0], КАЧУЛКИ[s][1], КАЧУЛКИ[s][2]);
+          for (var m = i; m < i1; m++) data[m] = s / 2;
+          i = i1;
+        }
+      }
+      while (i < N) { home[i * 3] = 0; home[i * 3 + 1] = 0; home[i * 3 + 2] = 0; cls[i] = 0; data[i] = 0; i++; }
+    };
+  }
+  function женаПрофил() {  
+    return [[0.00, -1.06], [0.50, -1.06], [0.49, -1.00], [0.44, -0.82], [0.36, -0.60], [0.28, -0.38], [0.22, -0.18],
+      [0.19, -0.02], [0.21, 0.10], [0.26, 0.22], [0.28, 0.34], [0.27, 0.44], [0.22, 0.50], [0.10, 0.545],
+      [0.058, 0.575], [0.055, 0.635], [0.10, 0.675], [0.16, 0.73], [0.185, 0.82], [0.17, 0.91], [0.12, 0.975],
+      [0.05, 1.01], [0.00, 1.02]];
+  }
+  function крило(side, rand) {  
+    var u = rand(), v = rand();
+    var span = 1.05, sweepY = 0.40, lobes = 6.0;
+    var envelope = Math.sin(Math.min(1, u) * Math.PI * 0.92);
+    var scallop = 0.86 + 0.14 * Math.sin(u * lobes * Math.PI + v * 1.4);
+    var chord = 0.78 * envelope * scallop;
+    return [side * (0.08 + u * span), sweepY * (1.0 - u * 0.55) - v * chord,
+      (v - 0.42) * 0.10 * (1.0 - 0.6 * u) + (rand() - 0.5) * 0.008, u];
+  }
+  var ИСКРА = [0.0, 0.30, 0.30];
+  function genWoman(home, cls, data, N, rand) {
+    var nТяло = Math.floor(N * 0.56), nИскра = Math.floor(N * 0.045), nКоса = Math.floor(N * 0.07), nКрило = Math.floor((N - nТяло - nИскра - nКоса) / 2);
+    var i = лате(женаПрофил(), nТяло, rand, home, cls, data, 0, 0, 0.009, 1, 0, 0, 0, 0.42), k, q;
+    for (var side = -1; side <= 1; side += 2) {
+      for (k = 0; k < nКрило; k++, i++) {
+        q = крило(side, rand);
+        home[i * 3] = q[0] * 0.88; home[i * 3 + 1] = q[1] * 0.88 + 0.14; home[i * 3 + 2] = q[2] - 0.14;
+        cls[i] = 1; data[i] = q[3];
+      }
+    }
+    for (k = 0; k < nКоса; k++, i++) {
+      var u = Math.pow(rand(), 0.85), hy = 0.98 - u * 0.95;
+      var hx = 0.05 + 0.30 * Math.sin(u * 1.35) + 0.05 * Math.sin(u * 12.0) + (rand() - 0.5) * 0.07;
+      home[i * 3] = hx; home[i * 3 + 1] = hy + (rand() - 0.5) * 0.03; home[i * 3 + 2] = 0.12 * Math.cos(u * 1.6) + (rand() - 0.5) * 0.08 - 0.02;
+      cls[i] = 3; data[i] = u;
+    }
+    for (; i < N; i++) {
+      var r = 0.075 * Math.cbrt(rand()), th = rand() * TAU, ph = Math.acos(2 * rand() - 1);
+      home[i * 3] = ИСКРА[0] + r * Math.sin(ph) * Math.cos(th);
+      home[i * 3 + 1] = ИСКРА[1] + r * Math.sin(ph) * Math.sin(th);
+      home[i * 3 + 2] = ИСКРА[2] + r * Math.cos(ph);
+      cls[i] = 2; data[i] = r / 0.075;
+    }
+  }
+  function път(t) { return [0.80 * Math.sin(Math.PI * (1.5 * t - 0.5)), 0.86 - 1.72 * t, 0.06 * Math.sin(t * 9.0)]; }   
+  var ВЪЗЛИ_N = 5;   var ВЪЗЛИ = []; for (var вк = 0; вк < ВЪЗЛИ_N; вк++) ВЪЗЛИ.push(път(вк / (ВЪЗЛИ_N - 1)));
+  function genConstellation(home, cls, data, N, rand) {
+    var ЯДРО = 34, ОРЕОЛ = 110, nЛента = Math.floor(N * 0.22), nИскри = Math.floor(N * 0.06), nОпашка = Math.floor(N * 0.05);   
+    var nПоле = N - ВЪЗЛИ_N * (ЯДРО + ОРЕОЛ) - nЛента - nИскри - nОпашка, i = 0, k, m, a, r, q;
+    for (k = 0; k < ВЪЗЛИ_N; k++) {
+      var v = ВЪЗЛИ[k];
+      for (m = 0; m < ЯДРО; m++, i++) {
+        r = 0.016 * Math.sqrt(rand()); a = rand() * TAU;
+        home[i * 3] = v[0] + r * Math.cos(a); home[i * 3 + 1] = v[1] + r * Math.sin(a); home[i * 3 + 2] = v[2];
+        cls[i] = 0; data[i] = k / (ВЪЗЛИ_N - 1);
+      }
+      for (m = 0; m < ОРЕОЛ; m++, i++) {
+        if (m < 60) {  
+          var лъч = m % 4, d = 0.02 + 0.11 * Math.pow(rand(), 1.6);
+          var ax = (лъч < 2) ? (лъч ? -d : d) : (rand() - 0.5) * 0.006, ay = (лъч < 2) ? (rand() - 0.5) * 0.006 : (лъч === 2 ? d : -d);
+          home[i * 3] = v[0] + ax; home[i * 3 + 1] = v[1] + ay; home[i * 3 + 2] = v[2];
+        } else {  
+          r = 0.03 + 0.07 * Math.pow(rand(), 0.7); a = rand() * TAU;
+          home[i * 3] = v[0] + r * Math.cos(a); home[i * 3 + 1] = v[1] + r * Math.sin(a); home[i * 3 + 2] = v[2] + (rand() - 0.5) * 0.03;
+        }
+        cls[i] = 4; data[i] = k / (ВЪЗЛИ_N - 1);
+      }
+    }
+    for (m = 0; m < nЛента; m++, i++) {
+      var t = rand(); q = път(t);
+      home[i * 3] = q[0] + (rand() - 0.5) * 0.045; home[i * 3 + 1] = q[1] + (rand() - 0.5) * 0.03; home[i * 3 + 2] = q[2] + (rand() - 0.5) * 0.03;
+      cls[i] = 2; data[i] = t;
+    }
+    for (m = 0; m < nИскри; m++, i++) {
+      var t2 = rand(); q = път(t2);
+      home[i * 3] = q[0] + (rand() - 0.5) * 0.12; home[i * 3 + 1] = q[1]; home[i * 3 + 2] = q[2];
+      cls[i] = 3; data[i] = t2;
+    }
+    for (m = 0; m < nОпашка; m++, i++) {  
+      var s = rand() < 0.18 ? 0.955 + 0.045 * rand() : Math.pow(rand(), 0.85);
+      home[i * 3] = s; home[i * 3 + 1] = rand() - 0.5; home[i * 3 + 2] = rand() - 0.5;
+      cls[i] = 5; data[i] = s;
+    }
+    for (k = 0; k < nПоле; k++, i++) {  
+      home[i * 3] = (rand() * 2 - 1) * 0.92; home[i * 3 + 1] = -0.95 + Math.pow(rand(), 1.8) * 1.9; home[i * 3 + 2] = (rand() - 0.5) * 0.6;
+      cls[i] = 1; data[i] = rand();
+    }
+  }
+  function genDial(home, cls, data, N, rand) {
+    var nПр = Math.floor(N * 0.30), nИскри = Math.floor(N * 0.10), nПрах = Math.floor(N * 0.30), nСтр = Math.floor(N * 0.10), i = 0, k, a, r;
+    for (k = 0; k < nПр; k++, i++) {
+      var u = rand(); a = Math.PI - u * TAU; r = 1.0 + (rand() - 0.5) * 0.022;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = (rand() - 0.5) * 0.03;
+      cls[i] = 0; data[i] = u;
+    }
+    for (k = 0; k < nИскри; k++, i++) {  
+      home[i * 3] = rand(); home[i * 3 + 1] = rand(); home[i * 3 + 2] = rand();
+      cls[i] = 1; data[i] = rand();
+    }
+    for (k = 0; k < nПрах; k++, i++) {  
+      a = rand() * TAU; r = 0.45 + 0.55 * Math.sqrt(rand()); var y = r * Math.sin(a);
+      if (y > 0 && rand() < 0.6) y = -y;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = y; home[i * 3 + 2] = (rand() - 0.5) * 0.4;
+      cls[i] = 2; data[i] = rand();
+    }
+    for (k = 0; k < nСтр; k++, i++) {  
+      var t = 1 - Math.pow(rand(), 1.6); r = 0.20 + 0.76 * t;
+      home[i * 3] = r; home[i * 3 + 1] = (rand() - 0.5) * 0.06 * (1 - t * 0.7); home[i * 3 + 2] = (rand() - 0.5) * 0.03;
+      cls[i] = 3; data[i] = t;
+    }
+    for (; i < N; i++) {  
+      var sk = Math.floor(rand() * 5); a = Math.PI - (sk + rand()) * (Math.PI / 5); r = 0.78 + 0.22 * rand();
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = 0;
+      cls[i] = 4; data[i] = sk / 4;
+    }
+  }
+  function genClock(home, cls, data, N, rand) {
+    var nОр = Math.floor(N * 0.26), nЗ = Math.floor(N * 0.08), nИ = Math.floor(N * 0.12), nКр = Math.floor(N * 0.22), nЛ = Math.floor(N * 0.08), i = 0, k, a, r;
+    for (k = 0; k < nОр; k++, i++) {
+      var u = rand(); a = Math.PI / 2 - u * TAU; r = 1.0 + (rand() - 0.5) * 0.05;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = (rand() - 0.5) * 0.03;
+      cls[i] = 0; data[i] = u;
+    }
+    for (k = 0; k < nЗ; k++, i++) { home[i * 3] = rand(); home[i * 3 + 1] = rand(); home[i * 3 + 2] = rand(); cls[i] = 1; data[i] = rand(); }
+    for (k = 0; k < nИ; k++, i++) { home[i * 3] = rand(); home[i * 3 + 1] = rand(); home[i * 3 + 2] = rand(); cls[i] = 2; data[i] = rand(); }
+    for (k = 0; k < nКр; k++, i++) {
+      var кр = Math.floor(rand() * 3); r = [0.34, 0.50, 0.64][кр] + (rand() - 0.5) * 0.012; a = rand() * TAU;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = 0;
+      cls[i] = 3; data[i] = кр / 2;
+    }
+    for (k = 0; k < nЛ; k++, i++) {
+      var л = Math.floor(rand() * 12); a = (л + 0.5) * TAU / 12 + (rand() - 0.5) * 0.05; var t = rand(); r = 0.06 + t * 0.18;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = 0;
+      cls[i] = 4; data[i] = t;
+    }
+    for (; i < N; i++) {
+      a = rand() * TAU; r = 0.80 + 0.20 * rand();
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = (rand() - 0.5) * 0.5;
+      cls[i] = 5; data[i] = rand();
+    }
+  }
+  function genThread(home, cls, data, N, rand) {
+    var nН = Math.floor(N * 0.34), nСл = Math.floor(N * 0.16), nЛ = Math.floor(N * 0.08), nВ = Math.floor(N * 0.14), nИ = Math.floor(N * 0.10), i = 0, k, a, r;
+    for (k = 0; k < nН; k++, i++) { home[i * 3] = -0.05 + rand() * 1.10; home[i * 3 + 1] = (rand() - 0.5); home[i * 3 + 2] = (rand() - 0.5) * 0.03; cls[i] = 0; data[i] = rand(); }
+    for (k = 0; k < nСл; k++, i++) {
+      a = rand() * TAU; r = 0.14 * Math.sqrt(rand());
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = (rand() - 0.5) * 0.05;
+      cls[i] = 1; data[i] = r / 0.14;
+    }
+    for (k = 0; k < nЛ; k++, i++) {
+      var л = Math.floor(rand() * 12); a = (л + 0.5) * TAU / 12 + (rand() - 0.5) * 0.04; var t = rand(); r = 0.17 + t * 0.14;
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = 0;
+      cls[i] = 2; data[i] = t;
+    }
+    for (k = 0; k < nВ; k++, i++) {
+      a = rand() * TAU; r = 0.05 * Math.sqrt(rand());
+      home[i * 3] = r * Math.cos(a); home[i * 3 + 1] = r * Math.sin(a); home[i * 3 + 2] = 0;
+      cls[i] = 3; data[i] = Math.floor(rand() * 5) / 4;
+    }
+    for (k = 0; k < nИ; k++, i++) { home[i * 3] = rand(); home[i * 3 + 1] = rand(); home[i * 3 + 2] = rand(); cls[i] = 4; data[i] = rand(); }
+    for (; i < N; i++) { home[i * 3] = (rand() * 2 - 1); home[i * 3 + 1] = (rand() * 2 - 1); home[i * 3 + 2] = (rand() - 0.5) * 0.6; cls[i] = 5; data[i] = rand(); }
+  }
+  function genSpark(home, cls, data, N, rand) {
+    var nЕдри = Math.floor(N * 0.03), i = 0, k;
+    for (k = 0; k < N - nЕдри; k++, i++) { home[i * 3] = rand() * 2 - 1; home[i * 3 + 1] = rand() * 2 - 1; home[i * 3 + 2] = (rand() - 0.5) * 0.5; cls[i] = 0; data[i] = rand(); }
+    for (; i < N; i++) { home[i * 3] = rand() * 2 - 1; home[i * 3 + 1] = rand() * 2 - 1; home[i * 3 + 2] = 0; cls[i] = 1; data[i] = rand(); }
+  }
+  var HEART_SCALE = 0.0760633694313386, HEART_YOFF = 0.19307728033275595;
+  var ПЕЧАТИ = [[0.5, 1.40], [0.7, 1.50], [0.9, 1.50], [0.1, 1.50], [0.3, 1.50]].map(function (p) {
+    var a = Math.PI / 2 - (p[0] - 0.5) * TAU; return [p[1] * Math.cos(a), p[1] * Math.sin(a), p[0]];
+  });
+  function heartRaw(t) {
+    return [16 * Math.pow(Math.sin(t), 3), 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)];
+  }
+  function heartTangent(t) {
+    return [48 * Math.sin(t) * Math.sin(t) * Math.cos(t), -13 * Math.sin(t) + 10 * Math.sin(2 * t) + 6 * Math.sin(3 * t) + 4 * Math.sin(4 * t)];
+  }
+  function heartArcTable(M) {
+    var pts = [], total = 0, prev = heartRaw(0), i, t, p, len;
+    for (i = 0; i <= M; i++) {
+      t = (i / M) * TAU; p = heartRaw(t);
+      len = i === 0 ? 0 : Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      total += len; pts.push({ t: t, acc: total }); prev = p;
+    }
+    return { pts: pts, total: total };
+  }
+  function arcLookup(pts, d) {  
+    var lo = 0, hi = pts.length - 1, mid;
+    while (lo < hi) { mid = (lo + hi) >> 1; if (pts[mid].acc < d) lo = mid + 1; else hi = mid; }
+    return pts[lo];
+  }
+  function genHeart(home, cls, data, N, rand) {
+    var nОбв = Math.floor(N * 0.68), nП1 = Math.floor(N * 0.11), nП2 = Math.floor(N * 0.10), nП3 = Math.floor(N * 0.09);
+    var nСтр = N - nОбв - nП1 - nП2 - nП3;    
+    var table = heartArcTable(500), WALL_JITTER = 0.028, Z_DEPTH = 0.22, i = 0, k;
+    for (k = 0; k < nОбв; k++, i++) {
+      var seg = arcLookup(table.pts, rand() * table.total), t = seg.t, p0 = heartRaw(t), tg = heartTangent(t);
+      var tl = Math.hypot(tg[0], tg[1]) || 1, nx = -tg[1] / tl, ny = tg[0] / tl;
+      var shell = (rand() - 0.5) * (WALL_JITTER * 4.0 / HEART_SCALE);
+      var inward = -Math.pow(rand(), 2.1) * (0.52 / HEART_SCALE);
+      var j = shell + (rand() < 0.55 ? inward : 0);
+      home[i * 3] = (p0[0] + nx * j) * HEART_SCALE;
+      home[i * 3 + 1] = (p0[1] + ny * j) * HEART_SCALE + HEART_YOFF;
+      var zu = rand();  
+      home[i * 3 + 2] = zu < 0.72 ? (rand() < 0.5 ? -1 : 1) * Z_DEPTH * (0.30 + 0.20 * rand()) : (rand() - 0.5) * Z_DEPTH;
+      cls[i] = 0; data[i] = t / TAU;
+    }
+    function пръстен(n, clsVal, R0, зъби, kk) {
+      for (var m = 0; m < n; m++, i++) {
+        var phi = rand() * TAU, r = R0 * (1 - kk * Math.abs(Math.sin(phi * зъби))) + (rand() - 0.5) * 0.03;
+        home[i * 3] = r * Math.cos(phi); home[i * 3 + 1] = r * Math.sin(phi); home[i * 3 + 2] = (rand() - 0.5) * 0.03;
+        cls[i] = clsVal; data[i] = r / R0;
+      }
+    }
+    пръстен(nП1, 1, 0.40, 9, 0.22);  
+    пръстен(nП2, 2, 0.58, 7, 0.16);  
+    пръстен(nП3, 3, 0.74, 5, 0.12);  
+    for (; i < N; i++) {  
+      var u = rand(), r = 0.05 + (1.02 - 0.05) * u;
+      home[i * 3] = r; home[i * 3 + 1] = (rand() - 0.5) * 0.010; home[i * 3 + 2] = (rand() - 0.5) * 0.010;
+      cls[i] = 4; data[i] = u;
+    }
+  }
+  var ГЕРОИНЯ_GLSL = [
+    '  float mm = smoothstep(0.0, 1.0, clamp((uProgress - seedv * 0.30) / 0.70, 0.0, 1.0));',
+    '  float mid = 1.0 - abs(2.0 * mm - 1.0);',                         
+    '  vec3 src = position;',
+    '  if (clsv > 1.5 && clsv < 2.5) { src.y = 0.06 - mod(datv + uTime * 0.22, 1.0) * 0.92; }',
+    '  vec3 tg = aTarget;',
+    '  if (cls2 > 0.5 && cls2 < 1.5) { float fl = sin(uTime * 1.15 + dat2 * 2.4) * 0.07 * dat2; tg.z += fl * 1.6; tg.y += fl * 0.5; }',
+    '  if (cls2 > 1.5 && cls2 < 2.5) { float pu = 1.0 + 0.35 * sin(uTime * 2.4) + uFocus * 0.9; tg = (tg - vec3(0.0, 0.30, 0.30)) * pu + vec3(0.0, 0.30, 0.30); }',
+    '  if (cls2 > 2.5) { tg.x += sin(uTime * 1.1 + dat2 * 4.0) * 0.025 * dat2; tg.z += cos(uTime * 0.9 + dat2 * 3.0) * 0.02 * dat2; }',
+    '  hp = mix(src, tg, mm);',
+    '  hp += mid * 0.5 * vec3(cos(uTime * 1.6 + seedv * 21.0), sin(uTime * 1.3 + seedv * 17.0) * 0.8, sin(uTime * 1.9 + seedv * 9.0));',
+    '  a = asm2(uAssembly, seedv, 0.0);',
+    '  vec3 colA = (clsv < 0.5) ? mix(uShadow * 0.7, uShadow * 1.45, datv)',
+    '            : (clsv < 1.5) ? uBone * 0.45',
+    '            : (clsv < 3.5) ? mix(uPal[1] * 0.8, uPal[1] * 1.5, datv)',
+    '            : mix(uShadow * 0.9, uPal[1] * 0.7, datv);',
+    '  vec3 colB = (cls2 < 0.5) ? mix(uPal[0] * 0.85, uBone * 1.15, dat2)',
+    '            : (cls2 < 1.5) ? mix(uPal[0] * 0.85, uPal[0] * 1.35, dat2)',
+    '            : (cls2 < 2.5) ? mix(uPal[3] * 1.2, uPal[0] * 1.25, dat2 * dat2)',
+    '            : mix(uPal[5] * 1.1, uPal[0] * 1.0, dat2 * dat2);',
+    '  col = mix(colA, colB, mm) + uPal[0] * mid * 0.55;',
+    '  float szA = (clsv > 1.5 && clsv < 3.5) ? 1.3 : 1.0;',
+    '  float szB = (cls2 > 1.5 && cls2 < 2.5) ? 1.5 : ((cls2 > 0.5 && cls2 < 1.5) ? 1.15 : 1.0);',
+    '  sizeF = mix(szA, szB, mm) * (1.0 + mid * 0.5);',
+    '  alphaF = mix(0.9, (cls2 > 1.5 && cls2 < 2.5) ? 1.0 : 0.9, mm);'
+  ].join('\n');
+  var СЪЗВЕЗДИЕ_GLSL = [
+    '  float up = min(uProgress * (1.0 / 0.86), 1.0), tp = clamp((uProgress - 0.86) * (1.0 / 0.14), 0.0, 1.0);',   
+    '  float litN = up * ' + (ВЪЗЛИ_N - 1).toFixed(1) + ';',                                         
+    '  if (clsv < 0.5 || (clsv > 3.5 && clsv < 4.5)) {',                
+    '    float kk = datv * ' + (ВЪЗЛИ_N - 1).toFixed(1) + ';',
+    '    float lit = 1.0 - smoothstep(litN + 0.2, litN + 0.7, kk);',      
+    '    float cur = exp(-(kk - litN) * (kk - litN) * 4.0);',             
+    '    float pulse = 0.5 + 0.5 * sin(uTime * 2.2 + kk * 1.7);',
+    '    bool core = clsv < 0.5;',
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    vec2 toPtr = hp.xy - uPointer.xy; float near = exp(-dot(toPtr, toPtr) * 3.2) * ptrAct;',
+    '    vec3 base = mix(uBone * 0.55, uPal[0] * 1.6, lit);',
+    '    col = base + uPal[1] * cur * (0.5 + 0.4 * pulse) + uPal[0] * near * 0.5;',
+    '    sizeF = (core ? (mix(1.6, 2.8, lit) + cur * (1.2 + 0.6 * pulse)) : (mix(0.7, 1.2, lit) + cur * 0.8)) + near;',
+    '    alphaF = core ? 1.0 : (mix(0.25, 0.75, lit) + cur * 0.25);',
+    '  } else if (clsv < 1.5) {',                                         
+    '    a = asm2(uAssembly, seedv, 0.12 + datv * 0.10);',
+    '    col = mix(uPal[5] * 0.35, uPal[0] * 0.30, datv); alphaF = 0.30; sizeF = mix(0.9, 1.5, datv);',
+    '  } else if (clsv < 2.5) {',                                         
+    '    float lit = 1.0 - smoothstep(up - 0.01, up + 0.02, datv);',
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float dcur = datv - up;',
+    '    float comet = exp(-dcur * dcur * 900.0) + 0.6 * exp(-max(0.0, -dcur) * 14.0) * step(0.0, -dcur);',
+    '    float shimmer = 0.6 + 0.4 * sin(uTime * 2.4 - datv * 50.0);',
+    '    col = mix(uBone * 0.32, uPal[0] * (0.9 + 0.5 * shimmer), lit) + uPal[1] * comet * 1.8;',
+    '    alphaF = mix(0.28, 0.85, lit) + comet * 0.3; sizeF = mix(0.75, 1.2, lit) + comet * 2.2;',
+    '  } else if (clsv > 4.5) {',                                      
+    '    float s = datv;',
+    '    vec2 A = vec2(0.0, -0.86), B = vec2(uNodes[0], uNodes[1]);',
+    '    vec2 AB = B - A; vec2 nrm = normalize(vec2(-AB.y, AB.x) + 1e-5);',
+    '    vec2 C = A + AB * 0.5 + nrm * 0.16 * length(AB);',
+    '    float s1 = 1.0 - s; vec2 P = A * s1 * s1 + C * 2.0 * s1 * s + B * s * s;',
+    '    float heart = smoothstep(0.94, 1.0, s);',
+    '    float sway = (1.0 - heart) * 0.035 + heart * 0.06;',
+    '    P += nrm * hp.y * sway + AB * 0.02 * hp.z;',
+    '    hp = vec3(P, hp.z * 0.03);',
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float lit = 1.0 - smoothstep(tp - 0.01, tp + 0.03, s);',
+    '    float dcur = s - tp;',
+    '    float comet = exp(-dcur * dcur * 700.0) * step(0.001, tp) * (1.0 - step(0.999, tp));',
+    '    float pulse = 0.5 + 0.5 * sin(uTime * 2.6 + seedv * 5.0);',
+    '    float arrived = step(0.999, tp) * heart;',
+    '    col = mix(uBone * 0.22, uPal[0] * (1.0 + 0.4 * pulse), lit) + uPal[1] * comet * 1.8 + uPal[0] * arrived * (0.6 + 0.6 * pulse);',
+    '    alphaF = mix(0.16, 0.85, lit) + comet * 0.3; sizeF = mix(0.6, 1.15, lit) + comet * 2.2 + arrived * (0.8 + 0.6 * pulse);',
+    '  } else {',                                                         
+    '    float lit = step(datv, up);',
+    '    a = asm2(uAssembly, seedv, 0.1);',
+    '    float ph = fract(uTime * 0.16 + seedv * 3.0);',
+    '    hp.y += ph * 0.35; hp.x += sin(uTime * 1.5 + seedv * 20.0) * 0.03;',
+    '    col = uPal[0] * 1.3 * lit; sizeF = 1.0; alphaF = (1.0 - ph) * 0.9 * lit;',
+    '  }'
+  ].join('\n');
+  var ЧУДОВИЩЕ_GLSL = [
+    '  float ember = 0.75 + 0.25 * sin(uTime * 3.1 + seedv * 40.0);',
+    '  float b = clamp(uAux.y, 0.0, 1.0);',                                         
+    '  float eb = smoothstep(0.0, 1.0, b);',
+    '  float trans = step(0.01, abs(uAux.x - uProgress)) * (1.0 - step(0.999, b));',  
+    '  if (clsv < 0.5) {',                                                           
+    '    vec3 mine = shade3(datv);',
+    '    float isNew = 1.0 - smoothstep(0.08, 0.30, abs(datv - uProgress));',
+    '    float isOld = (1.0 - smoothstep(0.08, 0.30, abs(datv - uAux.x))) * trans;',
+    '    float d = (datv < 0.25) ? 0.14 : ((datv < 0.75) ? 0.0 : 0.20);',
+    '    a = asm2(uAssembly, seedv, d);',
+    '    vec3 scatter = vec3(sin(seedv * 40.0), 0.6 + fract(seedv * 7.0), cos(seedv * 23.0)) * 0.9;',
+    '    if (isNew > 0.5 && trans > 0.5) {',                                         
+    '      vec3 fromOld = shade3(uAux.x) + (hp - mine);',
+    '      hp = mix(fromOld + scatter * sin(eb * 3.14159), hp, eb);',
+    '      col = mix(uPal[1] * 1.8, mix(uShadow * 1.5, uPal[1] * 0.9, ember * 0.35), eb);',
+    '      sizeF = 1.6 - 0.5 * eb; alphaF = mix(0.55, 1.0, eb);',
+    '    } else if (isOld > 0.5) {',                                                 
+    '      hp += scatter * eb * 1.3 + vec3(0.0, eb * 0.9, 0.0);',
+    '      col = uPal[1] * (1.6 + 0.6 * ember); sizeF = 1.5; alphaF = (1.0 - eb) * 1.0;',
+    '    } else {',
+    '      float breath = 1.0 + 0.02 * sin(uTime * 1.3) * isNew;',
+    '      hp = mine + (hp - mine) * breath;',
+    '      vec2 toPtr = hp.xy - uPointer.xy; float near = exp(-dot(toPtr, toPtr) * 2.0) * ptrAct;',
+    '      col = mix(uShadow * 0.55, mix(uShadow * 1.55, uPal[1] * 1.1, 0.25 + 0.15 * ember), isNew) + uPal[0] * near * 0.5;',
+    '      sizeF = mix(0.9, 1.25, isNew); alphaF = mix(0.55, 1.0, isNew);',
+    '    }',
+    '  } else if (clsv < 1.5) {',                                                    
+    '    a = asm2(uAssembly, seedv, 0.3);',
+    '    float ph = fract(uTime * 0.10 * (0.6 + datv) + seedv);',
+    '    hp.y = -1.0 + ph * 1.5; hp.x += sin(uTime * 0.8 + seedv * 30.0) * 0.06 * ph;',
+    '    float nearSel = exp(-pow(hp.x - shade3(uProgress).x, 2.0) * 2.5);',
+    '    float flare = 1.0 + (1.0 - eb) * trans * 1.5;',
+    '    col = uPal[1] * (1.1 + 0.6 * ember) * flare; sizeF = 1.0 + 0.4 * nearSel; alphaF = (1.0 - ph) * (0.25 + 0.75 * nearSel) * 0.9;',
+    '  } else {',                                                                    
+    '    a = asm2(uAssembly, seedv, 0.05); col = uBone * 0.35; sizeF = 0.8; alphaF = 0.55;',
+    '  }'
+  ].join('\n');
+  var ЦИФЕРБЛАТ_GLSL = [
+    '  float b = clamp(uAux.y, 0.0, 1.0); float eb = smoothstep(0.0, 1.0, b);',
+    '  float trans = step(0.01, abs(uAux.x - uProgress)) * (1.0 - step(0.999, b));',        
+    '  float pp = mix(uAux.x, uProgress, eb);',                                               
+    '  float th = 2.8274334 - 2.5132741 * pp;',                                               
+    '  float uCur = 0.05 + 0.40 * pp, uOld = 0.05 + 0.40 * uAux.x, uNew = 0.05 + 0.40 * uProgress;',  
+    '  float glow = 0.5 + 0.5 * sin(uTime * 2.0 + seedv * 30.0);',
+    '  if (clsv < 0.5) {',                                                                    
+    '    float upper = 1.0 - step(0.5, datv);',
+    '    float lit = (1.0 - smoothstep(uCur, uCur + 0.02, datv)) * upper;',
+    '    float near = exp(-pow((datv - uCur) * 40.0, 2.0)) * upper;',
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    hp.xy *= 1.0 + 0.012 * sin(uTime * 1.5 + datv * 25.0);',
+    '    col = mix(uBone * 0.35, uPal[0] * (1.0 + 0.5 * glow), lit) + uPal[1] * near * 1.2;',
+    '    sizeF = mix(0.75, 1.15, lit) + near * 1.2; alphaF = mix(0.35, 0.9, lit) + near * 0.2;',
+    '  } else if (clsv < 1.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float f = clamp((eb - position.x * 0.35) / 0.65, 0.0, 1.0);',
+    '    float uu = mix(uOld, uNew, f); float rr = 1.18 + (position.y - 0.5) * 0.22 + 0.06 * sin(uTime * 3.0 + seedv * 20.0);',
+    '    if (trans < 0.5) { uu = uCur + (position.y - 0.5) * 0.05 * (0.5 + 0.5 * sin(uTime * 0.7 + seedv * 9.0)); rr = 1.08 + position.z * 0.28 + 0.03 * sin(uTime * 2.0 + seedv * 40.0); }',
+    '    float ang = 3.14159265 - uu * 6.2831853;',
+    '    hp = vec3(rr * cos(ang), rr * sin(ang), 0.0);',
+    '    float fly = trans * (1.0 - eb);',
+    '    col = uPal[0] * (1.2 + 0.8 * glow) + uPal[1] * fly * 1.5;',
+    '    sizeF = 1.1 + fly * 1.4 + glow * 0.3; alphaF = (0.55 + 0.45 * glow) * (0.35 + 0.65 * max(fly, 1.0 - trans));',
+    '  } else if (clsv < 2.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.10 + datv * 0.10);',
+    '    float storm = 1.0 - pp;',
+    '    vec2 sh = vec2(sin(uTime * 2.4 + seedv * 31.0), cos(uTime * 1.9 + seedv * 23.0) * 0.6) * 0.06 * storm;',
+    '    float rise = fract(uTime * 0.05 * (0.5 + datv) + seedv);',
+    '    hp.xy = hp.xy * 1.32 + sh; hp.y += (rise - 0.5) * 0.25 * pp - storm * 0.30 * fract(uTime * 0.25 + seedv * 3.0);',
+    '    col = mix(mix(uShadow * 0.8, uPal[2] * 0.9, datv), mix(uPal[0] * 0.9, uPal[1] * 0.8, datv), pp);',
+    '    sizeF = mix(0.9, 1.1, pp); alphaF = mix(0.55, 0.45, pp) * (0.5 + 0.5 * glow);',
+    '  } else if (clsv < 3.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    float c = cos(th), s = sin(th);',
+    '    vec2 q = vec2(hp.x, hp.y * (1.0 + 0.8 * trans * (1.0 - eb)));',
+    '    hp.xy = mat2(c, s, -s, c) * q;',
+    '    float tip = smoothstep(0.6, 1.0, datv);',
+    '    col = mix(uPal[0] * 0.9, uPal[1] * 1.6, tip) + uPal[0] * glow * 0.3;',
+    '    sizeF = mix(0.8, 1.6, tip) + trans * 0.4; alphaF = mix(0.55, 1.0, tip);',
+    '  } else {',                                                                             
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float cur = 1.0 - smoothstep(0.08, 0.20, abs(datv - pp));',
+    '    hp.xy *= 1.32;',
+    '    col = mix(uBone * 0.28, uPal[0] * (0.9 + 0.5 * glow), cur);',
+    '    sizeF = mix(0.7, 1.1, cur); alphaF = mix(0.22, 0.75, cur);',
+    '  }'
+  ].join('\n');
+  var ЧАСОВНИК_GLSL = [
+    '  float b = clamp(uAux.y, 0.0, 1.0); float eb = smoothstep(0.0, 1.0, b);',
+    '  float trans = step(0.001, abs(uAux.x - uProgress)) * (1.0 - step(0.999, b));',
+    '  float dU = fract(uProgress - uAux.x + 0.5) - 0.5;',                                    
+    '  float uNow = fract(uAux.x + dU * eb);',                                                
+    '  float glow = 0.5 + 0.5 * sin(uTime * 2.2 + seedv * 25.0);',
+    '  if (clsv < 0.5) {',                                                                    
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    float dd = abs(fract(datv - uNow + 0.5) - 0.5);',
+    '    float near = exp(-dd * dd * 300.0);',
+    '    hp.xy *= 1.0 + 0.012 * sin(uTime * 1.3 + datv * 30.0);',
+    '    col = uPal[0] * (0.45 + 0.25 * glow) + uPal[1] * near * 1.2;',
+    '    sizeF = 0.85 + near * 1.0; alphaF = 0.45 + near * 0.4;',
+    '  } else if (clsv < 1.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.02);',
+    '    float f = clamp((eb - position.x * 0.4) / 0.6, 0.0, 1.0);',
+    '    float uu = fract(uAux.x + dU * f);',
+    '    float rr = 1.0 + (position.y - 0.5) * 0.10 * (1.0 + trans);',
+    '    float ang = 1.5707963 - uu * 6.2831853;',
+    '    hp = vec3(rr * cos(ang), rr * sin(ang), 0.0);',
+    '    float fly = trans * (1.0 - eb);',
+    '    col = uPal[0] * (1.1 + 0.6 * glow) + uPal[1] * fly * 1.6;',
+    '    sizeF = 1.2 + fly * 1.5; alphaF = 0.6 + 0.4 * glow;',
+    '  } else if (clsv < 2.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.08);',
+    '    float ph = fract(uTime * 0.18 + seedv * 5.0);',
+    '    float uu = uNow + (datv - 0.5) * 0.10;',
+    '    float ang = 1.5707963 - uu * 6.2831853;',
+    '    float rr = 1.0 + ph * 0.28;',
+    '    hp = vec3(rr * cos(ang) + sin(uTime * 2.0 + seedv * 30.0) * 0.02, rr * sin(ang), 0.0);',
+    '    col = uPal[0] * 1.3; sizeF = 0.9; alphaF = (1.0 - ph) * 0.8;',
+    '  } else if (clsv < 3.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.04);',
+    '    float rot = uTime * 0.06 * (datv < 0.34 ? 1.0 : (datv < 0.67 ? -0.7 : 0.5));',
+    '    float c = cos(rot), s = sin(rot); hp.xy = mat2(c, s, -s, c) * hp.xy;',
+    '    float sh = 0.5 + 0.5 * sin(uTime * 1.6 + seedv * 60.0);',
+    '    col = uPal[0] * (0.5 + 0.5 * sh); sizeF = 0.7; alphaF = 0.35 + 0.3 * sh;',
+    '  } else if (clsv < 4.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float ang = 1.5707963 - uNow * 6.2831853;',
+    '    float rot = uTime * 0.2; float c = cos(rot), s = sin(rot);',
+    '    hp.xy = vec2(cos(ang), sin(ang)) + mat2(c, s, -s, c) * hp.xy;',
+    '    col = uPal[0] * (0.6 + 0.5 * (0.5 + 0.5 * sin(uTime * 1.6 - datv * 7.0))); sizeF = 0.85; alphaF = 0.6;',
+    '  } else {',                                                                             
+    '    a = asm2(uAssembly, seedv, 0.12);',
+    '    hp.xy *= 1.30; col = uBone * 0.3; sizeF = 0.8; alphaF = 0.35;',
+    '  }'
+  ].join('\n');
+  var НИШКА_GLSL = [
+    '  float yT = uNodes[5], yB = uNodes[6], rx = uNodes[7];',
+    '  float glow = 0.5 + 0.5 * sin(uTime * 2.0 + seedv * 30.0);',
+    '  float ySun = mix(yT, yB, uProgress);',
+    '  if (clsv < 0.5) {',                                                                    
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    float t = position.x;',
+    '    float lit = 1.0 - smoothstep(uProgress, uProgress + 0.015, t);',
+    '    hp = vec3(rx + position.y * 0.05 + 0.01 * sin(uTime * 1.5 + t * 40.0), mix(yT, yB, t), 0.0);',
+    '    col = mix(uBone * 0.30, uPal[0] * (0.9 + 0.5 * glow), lit);',
+    '    sizeF = mix(0.7, 1.1, lit); alphaF = mix(0.30, 0.85, lit);',
+    '  } else if (clsv < 1.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    hp.xy = hp.xy * (1.0 + 0.05 * sin(uTime * 1.4)) + vec2(rx, ySun);',
+    '    col = mix(uPal[0] * 1.6, uPal[1] * 1.5, datv); sizeF = 1.5; alphaF = 1.0;',
+    '  } else if (clsv < 2.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.05);',
+    '    float rot = uTime * 0.25; float c = cos(rot), s = sin(rot);',
+    '    hp.xy = mat2(c, s, -s, c) * hp.xy + vec2(rx, ySun);',
+    '    col = uPal[0] * (0.6 + 0.5 * (0.5 + 0.5 * sin(uTime * 1.6 - datv * 7.0))); sizeF = 0.9; alphaF = 0.7;',
+    '  } else if (clsv < 3.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.06);',
+    '    float tk = uNodes[int(datv * 4.0 + 0.5)];',
+    '    float lit = smoothstep(tk - 0.02, tk + 0.01, uProgress);',
+    '    float cur = exp(-pow((uProgress - tk) * 12.0, 2.0));',
+    '    hp.xy += vec2(rx, mix(yT, yB, tk));',
+    '    col = mix(uBone * 0.45, uPal[0] * 1.5, lit) + uPal[1] * cur; sizeF = mix(1.0, 1.7, lit) + cur * 0.6; alphaF = 0.9;',
+    '  } else if (clsv < 4.5) {',                                                             
+    '    a = asm2(uAssembly, seedv, 0.10);',
+    '    float ph = fract(uTime * 0.22 + seedv * 7.0);',
+    '    hp = vec3(rx + ph * 1.6 * (0.5 + datv), ySun + (position.y - 0.5) * 0.12 + sin(uTime * 3.0 + seedv * 40.0) * 0.02, 0.0);',
+    '    col = uPal[0] * 1.2; sizeF = 0.9; alphaF = (1.0 - ph) * 0.7;',
+    '  } else {',                                                                             
+    '    a = asm2(uAssembly, seedv, 0.12); hp.xy = vec2(hp.x * abs(rx) * 2.0, mix(yT, yB, hp.y * 0.5 + 0.5)); col = uBone * 0.3; sizeF = 0.8; alphaF = 0.3;',
+    '  }'
+  ].join('\n');
+  var ИСКРА_GLSL = [
+    '  float glow = 0.5 + 0.5 * sin(uTime * 1.8 + seedv * 40.0);',
+    '  vec2 fp = vec2(uNodes[0], uNodes[1]);',                                               
+    '  float hw = uNodes[2], hh = uNodes[3], cy = uNodes[4];',                               
+    '  float yT = uNodes[5], yB = uNodes[6], xH = uNodes[7];',
+    '  vec2 base = vec2(position.x * xH, mix(yT, yB, position.y * 0.5 + 0.5));',
+    '  base += vec2(0.06 * sin(uTime * 0.3 + seedv * 20.0), 0.05 * sin(uTime * 0.4 + seedv * 13.0));',
+    '  vec2 rel = base - vec2(0.0, cy);',
+    '  vec2 q = clamp(rel, vec2(-hw, -hh), vec2(hw, hh));',                                  
+    '  if (abs(rel.x) < hw && abs(rel.y) < hh) { vec2 dd = vec2(hw - abs(rel.x), hh - abs(rel.y)); q = (dd.x < dd.y) ? vec2(sign(rel.x) * hw, rel.y) : vec2(rel.x, sign(rel.y) * hh); }',
+    '  vec2 frame = q + vec2(0.0, cy);',
+    '  float dy = abs(base.y - fp.y);',
+    '  float w = uProgress * exp(-dy * dy * 1.4);',                                          
+    '  hp = vec3(mix(base, frame, w * (0.8 + 0.2 * seedv)), 0.0);',
+    '  float near = w * exp(-pow(length(hp.xy - frame) * 5.0, 2.0));',
+    '  a = asm2(uAssembly, seedv, 0.05);',
+    '  if (clsv < 0.5) { col = uPal[0] * (0.35 + 0.35 * glow) + uPal[1] * near * 1.3; sizeF = 0.75 + near * 1.3; alphaF = 0.28 + 0.6 * near + 0.1 * glow; }',
+    '  else { float orb = uTime * 0.5 + seedv * 6.28; hp.xy += vec2(cos(orb), sin(orb)) * 0.05 * uProgress; col = uPal[0] * (1.0 + 0.5 * glow) + uPal[1] * near; sizeF = 1.2 + near; alphaF = 0.5 + 0.5 * glow; }'  ].join('\n');
+  var СЪРЦЕ_GLSL = [
+    '  float breathe = 1.0 + 0.028 * sin(uTime * 0.55);',                                       
+    '  float tr = uNodes[1];',                                                                 
+    '  float thSpin = fract(uNodes[2] * uNodes[6] + uNodes[3]);',                              
+    '  float thFrom = uNodes[5] > 0.5 ? thSpin : uAux.x;',
+    '  float eb = 1.0 - pow(1.0 - clamp(uAux.y, 0.0, 1.0), 3.0);',                             
+    '  float dU = fract(uProgress - thFrom + 0.5) - 0.5;',                                     
+    '  float th = uNodes[4] > 0.5 ? thSpin : fract(thFrom + dU * eb);',
+    '  float ang = 1.5707963 - (th - 0.5) * 6.2831853;',                                       
+    '  float glow = 0.5 + 0.5 * sin(uTime * 2.0 + seedv * 30.0);',
+    '  if (clsv < 0.5) {',                                                                     
+    '    a = asm2(uAssembly, seedv, 0.0);',
+    '    float thetaP = atan(hp.y, hp.x);',
+    '    float dAng = thetaP - ang; dAng = atan(sin(dAng), cos(dAng));',
+    '    float sigma = mix(0.35, 0.9, uFocus);',
+    '    float gauss = exp(-(dAng * dAng) / (2.0 * sigma * sigma));',
+    '    float gearAmp = 1.0 - 0.22 * abs(sin(thetaP * 9.0 - tr * 1.6));',
+    '    float waveAmp = min(gauss * gearAmp * 0.42, 0.22 * max(length(hp.xy), 1e-4));',       
+    '    vec2 dir = hp.xy / max(length(hp.xy), 1e-4);',
+    '    hp.xy += dir * waveAmp; hp *= breathe;',
+    '    col = mix(uPal[1] * 0.60, uPal[1] * 1.05, datv * 0.5 + waveAmp * 1.1);',
+    '    col = mix(col, uPal[0] * 1.45, smoothstep(0.05, 0.30, waveAmp));',                    
+    '    alphaF = 0.85; sizeF = 1.0 + waveAmp * 0.6;',
+    '  } else if (clsv < 3.5) {',                                                              
+    '    float ring = floor(clsv + 0.5);',
+    '    a = asm2(uAssembly, seedv, 0.05 + 0.04 * ring);',
+    '    float w = ring < 1.5 ? 1.6 : (ring < 2.5 ? 0.85 : 0.42);',
+    '    float rc = cos(tr * w), rs = sin(tr * w); hp.xy = mat2(rc, rs, -rs, rc) * hp.xy; hp *= breathe;',
+    '    float lo = ring < 1.5 ? 0.55 : (ring < 2.5 ? 0.38 : 0.24);',
+    '    float hi = ring < 1.5 ? 0.85 : (ring < 2.5 ? 0.60 : 0.40);',
+    '    col = uPal[1] * mix(lo, hi, datv); sizeF = ring < 1.5 ? 1.05 : (ring < 2.5 ? 1.0 : 0.95); alphaF = 0.9;',
+    '  } else {',                                                                              
+    '    a = asm2(uAssembly, seedv, 0.18);',
+    '    float c = cos(ang), s = sin(ang); hp.xy = mat2(c, s, -s, c) * hp.xy; hp *= breathe;',
+    '    col = mix(uPal[1] * 1.2, uPal[0] * 1.6, datv) + uPal[0] * glow * 0.25 * datv;',
+    '    sizeF = mix(1.8, 2.6, datv); alphaF = 1.0;',
+    '  }'
+  ].join('\n');
+  function върхов() {
+    var верига = [ГЕРОИНЯ_GLSL, СЪЗВЕЗДИЕ_GLSL, ЧУДОВИЩЕ_GLSL, ЦИФЕРБЛАТ_GLSL, ЧАСОВНИК_GLSL, НИШКА_GLSL, ИСКРА_GLSL, СЪРЦЕ_GLSL].map(function (тяло, i) {
+      return (i ? 'else ' : '') + 'if (uExhibit < ' + i + '.5) {\n' + тяло + '\n}';
+    }).join('\n    ');
+    return [
+      'precision highp float;',
+      'attribute vec3 position;',
+      'attribute vec3 aTarget;',
+      'attribute vec3 aDust;',
+      'attribute float aSeed;',
+      'attribute float aClass;',
+      'attribute float aClass2;',
+      'attribute float aData;',
+      'attribute float aData2;',
+      'uniform mat4 modelViewMatrix, projectionMatrix;',
+      'uniform float uTime, uAssembly, uProgress, uFocus, uSwirl, uExhibit, uReduced, uSizeBase, uPx, uScale;',
+      'uniform vec3 uOffset, uPointer, uBone, uShadow;',
+      'uniform vec3 uPal[8];',
+      'uniform vec4 uAux;',
+      'uniform float uNodes[8];',    
+      'varying vec3 vColor;',
+      'varying float vAlpha;',
+      '',
+      'float asm2(float u, float s, float d) {',
+      '  return smoothstep(0.0, 1.0, u * (1.35 + d) - (s * 0.35 + d));',
+      '}',
+      'vec3 shade3(float f) {',    
+      '  return f < 0.25 ? vec3(-0.82, 0.0, -0.15) : (f < 0.75 ? vec3(0.0, 0.0, 0.10) : vec3(0.82, 0.0, -0.15));',
+      '}',
+      '',
+      'void main() {',
+      '  float seedv = aSeed, clsv = aClass, datv = aData, cls2 = aClass2, dat2 = aData2;',
+      '  vec3 dp = aDust;',
+      '  float tt = uTime * (1.0 - uReduced * 0.94);',
+      '  dp.x += 0.55 * sin(tt * 0.11 + aDust.y * 0.70 + seedv * 6.28) + 0.20 * sin(tt * 0.23 + aDust.z * 1.30 + seedv * 12.6) + 0.09 * sin(tt * 0.37 + aDust.x * 2.10 + seedv * 3.3);',
+      '  dp.y += 0.42 * sin(tt * 0.13 + aDust.z * 0.80 + seedv * 4.71) + 0.16 * sin(tt * 0.19 + aDust.x * 1.10 + seedv * 8.1) + 0.08 * sin(tt * 0.31 + aDust.y * 1.90 + seedv * 5.7);',
+      '  dp.z += 0.50 * sin(tt * 0.09 + aDust.x * 0.60 + seedv * 9.42) + 0.18 * sin(tt * 0.21 + aDust.y * 1.20 + seedv * 7.3) + 0.08 * sin(tt * 0.33 + aDust.z * 2.00 + seedv * 11.1);',
+      '',
+      '  vec3 hp = position;',
+      '  float a = 0.0;',
+      '  vec3 col = uBone;',
+      '  float sizeF = 1.0, alphaF = 1.0;',
+      '  float ptrAct = clamp(uSwirl * 2.0 + uFocus, 0.0, 1.0);',
+      '',
+      '  ' + верига,
+      '',
+      '  vec3 p = mix(dp, hp, a);',
+      '  vec2 toP = p.xy - uPointer.xy;',
+      '  float d2 = dot(toP, toP);',
+      '  float g = exp(-d2 * 0.9) * uSwirl;',
+      '  vec2 tang = normalize(vec2(-toP.y, toP.x) + vec2(1e-4));',
+      '  p.xy += tang * g * mix(0.9, 0.14, a);',
+      '  sizeF *= 1.0 + g * 1.4;',
+      '',
+      '  p = p * uScale + uOffset;',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+      '  float ps = uSizeBase * mix(0.55, 1.35, seedv) * sizeF * mix(0.55, 1.15, a) * (uPx * 16.0 / max(1.0, -mv.z));',
+      '  gl_PointSize = clamp(ps, 0.75, 7.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '',
+      '  vColor = min(col, vec3(1.7));',
+      '  float dustA = 0.05 + 0.30 * smoothstep(0.72, 1.0, seedv);',
+      '  vAlpha = alphaF * mix(dustA, 0.22, a);',
+      '}'
+    ].join('\n');
+  }
+  var ЦВЕТЕН = [
+    'precision highp float;',
+    'varying vec3 vColor;',
+    'varying float vAlpha;',
+    'void main() {',
+    '  vec2 uv = gl_PointCoord - 0.5;',
+    '  float m = smoothstep(0.5, 0.10, length(uv));',
+    '  if (m < 0.01) discard;',
+    '  vec3 c = mix(vColor * 12.92, 1.055 * pow(max(vColor, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, vColor));',
+    '  float a = vAlpha * m;',
+    '  gl_FragColor = vec4(c * a, a);',
+    '}'
+  ].join('\n');
+  var скрито = document.createElement('canvas');
+  var gl = null;
+  try {
+    gl = скрито.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
+      || скрито.getContext('experimental-webgl');
+  } catch (e) { gl = null; }
+  if (!gl) { сцени.forEach(постер); window.__мфиг = { режим: 'постер·без-webgl', фигури: [] }; return; }
+  function компилирай(вид, код) {
+    var ш = gl.createShader(вид);
+    gl.shaderSource(ш, код); gl.compileShader(ш);
+    if (!gl.getShaderParameter(ш, gl.COMPILE_STATUS)) { if (window.console) console.warn('мета-фигура · шейдър:', gl.getShaderInfoLog(ш)); return null; }
+    return ш;
+  }
+  var прогр = gl.createProgram();
+  var шв = компилирай(gl.VERTEX_SHADER, върхов()), шц = компилирай(gl.FRAGMENT_SHADER, ЦВЕТЕН);
+  if (!шв || !шц) { сцени.forEach(постер); window.__мфиг = { режим: 'постер·шейдър', фигури: [] }; return; }
+  gl.attachShader(прогр, шв); gl.attachShader(прогр, шц); gl.linkProgram(прогр);
+  if (!gl.getProgramParameter(прогр, gl.LINK_STATUS)) {
+    if (window.console) console.warn('мета-фигура · линк:', gl.getProgramInfoLog(прогр));
+    сцени.forEach(постер); window.__мфиг = { режим: 'постер·линк', фигури: [] }; return;
+  }
+  gl.useProgram(прогр);
+  var A = {}, U = {};
+  ['position', 'aTarget', 'aDust', 'aSeed', 'aClass', 'aClass2', 'aData', 'aData2'].forEach(function (n) { A[n] = gl.getAttribLocation(прогр, n); });
+  ['modelViewMatrix', 'projectionMatrix', 'uTime', 'uAssembly', 'uProgress', 'uFocus', 'uSwirl', 'uExhibit', 'uReduced',
+    'uSizeBase', 'uPx', 'uScale', 'uOffset', 'uPointer', 'uBone', 'uShadow', 'uPal[0]', 'uAux', 'uNodes[0]'].forEach(function (n) { U[n] = gl.getUniformLocation(прогр, n); });
+  gl.disable(gl.DEPTH_TEST);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE);
+  gl.clearColor(0, 0, 0, 0);
+  var прах = new Float32Array(БРОЙ * 3), семе = new Float32Array(БРОЙ);
+  (function () {
+    var r = mulberry32(20260712);
+    for (var i = 0; i < БРОЙ; i++) {
+      var rad = 2.0 + r() * 2.8, th = r() * TAU, ph = Math.acos(2 * r() - 1);
+      прах[i * 3] = rad * Math.sin(ph) * Math.cos(th);
+      прах[i * 3 + 1] = rad * Math.sin(ph) * Math.sin(th) * 0.72;
+      прах[i * 3 + 2] = rad * Math.cos(ph) * 0.8;
+      семе[i] = r();
+    }
+  })();
+  function вбо(данни) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, данни, gl.STATIC_DRAW); return b; }
+  var прахВБО = вбо(прах), семеВБО = вбо(семе);
+  var РЕЦЕПТИ = {
+    hero:    { индекс: 0, семе: 20260912, ген: genHourglass(false), ген2: genWoman, драйвер: 'авто', скорост: 1.3,
+               височина: ТЕЛЕФОН ? [0.34, 0.42] : [0.60, 0.88] },
+    path:    { индекс: 1, семе: 20260828, ген: genConstellation, драйвер: 'външен', скорост: 2.6, височина: [0.42, 0.64] },
+    monster: { индекс: 2, семе: 20260913, ген: genMonster, драйвер: 'външен', скорост: 3.0, дискретен: true, сглобяване: 'скрол', бум: 1.15, височина: [0.50, 0.78] },
+    dial:    { индекс: 3, семе: 20260914, ген: genDial, драйвер: 'външен', скорост: 2.2, дискретен: true, бум: 1.0, височина: [0.52, 0.80] },
+    clock:   { индекс: 4, семе: 20260916, ген: genClock, драйвер: 'външен', скорост: 3.0, дискретен: true, бум: 0.9, височина: ТЕЛЕФОН ? [0.30, 0.44] : [0.36, 0.50] },
+    thread:  { индекс: 5, семе: 20260917, ген: genThread, драйвер: 'външен', скорост: 4.0, височина: 'auto' },
+    spark:   { индекс: 6, семе: 20260918, ген: genSpark, драйвер: 'външен', скорост: 3.0, височина: 'auto' },
+    heart:   { индекс: 7, семе: 20260919, ген: genHeart, драйвер: 'авто', скорост: 3.0, дискретен: true, бум: 0.9, височина: ТЕЛЕФОН ? [0.46, 0.60] : [0.52, 0.72] }
+  };
+  function сглоби(ген, семеЧисло) {
+    var home = new Float32Array(БРОЙ * 3), cls = new Float32Array(БРОЙ), data = new Float32Array(БРОЙ);
+    ген(home, cls, data, БРОЙ, mulberry32(семеЧисло));
+    var mx = 0, my = 0;
+    for (var i = 0; i < БРОЙ; i++) {
+      var ax = Math.abs(home[i * 3]), ay = Math.abs(home[i * 3 + 1]);
+      if (ax > mx) mx = ax; if (ay > my) my = ay;
+    }
+    return { поз: вбо(home), кл: вбо(cls), дан: вбо(data), mx: mx, my: my };
+  }
+  function роди(ф) {
+    var р = РЕЦЕПТИ[ф.вид];
+    ф.формаА = сглоби(р.ген, р.семе);
+    ф.формаБ = р.ген2 ? сглоби(р.ген2, р.семе + 1) : ф.формаА;
+    ф.mx = Math.max(ф.формаА.mx, ф.формаБ.mx); ф.my = Math.max(ф.формаА.my, ф.формаБ.my);
+    ф.роден = true;
+  }
+  var ФОВ = 50 * Math.PI / 180, ТАН = Math.tan(ФОВ / 2);
+  var фигури = сцени.map(function (платно) {
+    var вид = платно.getAttribute('data-фигура');
+    if (!РЕЦЕПТИ[вид]) return null;
+    return { платно: платно, дъска: платно.getContext('2d'), вид: вид, сцена: платно.parentNode,
+      роден: false, буден: false, време: 0, сглоб: 0, сглобЦел: 0, ръст: 0, цел: 0, предиЦел: 0, aux0: 0, бум: 1, ръчно: false, авто: 0,
+      фокус: 0, вихър: 0, пкх: 0, пкy: 0, ш: 0, в: 0, държи: false, камZ: 3.2, слуш: [], пар: new Float32Array(8) };
+  }).filter(Boolean);
+  if (!фигури.length) return;
+  var ширинаПреди = -1;
+  function разпъни() {
+    var W = document.documentElement.clientWidth;
+    if (W === ширинаПреди) return;
+    ширинаПреди = W;
+    for (var k = 0; k < фигури.length; k++) {
+      var сцена = фигури[k].сцена, режим = сцена.getAttribute('data-bleed') || 'always';
+      if (режим === 'always' || (режим === 'mobile' && ТЕЛЕФОН)) {
+        сцена.style.marginLeft = '0px'; сцена.style.width = 'auto';
+        var ляво = сцена.getBoundingClientRect().left;
+        сцена.style.width = W + 'px'; сцена.style.marginLeft = (-ляво) + 'px';
+      } else { сцена.style.marginLeft = ''; сцена.style.width = ''; }
+    }
+  }
+  function премери(ф) {
+    var сцена = ф.сцена, екранВ = window.innerHeight || document.documentElement.clientHeight, дял = РЕЦЕПТИ[ф.вид].височина;
+    if (дял !== 'auto' && ф.mx > 0 && екранВ > 0) {  
+      var идеал = сцена.getBoundingClientRect().width * (ф.my / ф.mx);
+      var H = Math.round(Math.max(дял[0] * екранВ, Math.min(дял[1] * екранВ, идеал)));
+      if (сцена.style.height !== H + 'px') сцена.style.height = H + 'px';
+    }
+    var r = сцена.getBoundingClientRect();
+    var ш = Math.max(1, Math.round(r.width * ГЪСТОТА)), в = Math.max(1, Math.round(r.height * ГЪСТОТА));
+    if (ш === ф.ш && в === ф.в) return;
+    ф.ш = ш; ф.в = в; ф.платно.width = ш; ф.платно.height = в;
+    if (скрито.width < ш) скрито.width = ш;
+    if (скрито.height < в) скрито.height = в;
+  }
+  var ЗАПАС_ПАЛИ = 300, ЗАПАС_ГАСИ = 900;
+  function провери() {
+    var H = window.innerHeight || document.documentElement.clientHeight, някой = false;
+    for (var k = 0; k < фигури.length; k++) {
+      var ф = фигури[k], r = ф.сцена.getBoundingClientRect(), з = ф.буден ? ЗАПАС_ГАСИ : ЗАПАС_ПАЛИ;
+      var близо = r.bottom > -з && r.top < H + з;
+      if (близо && !ф.буден) {
+        if (!ф.роден) роди(ф);
+        ф.буден = true; ф.сглоб = 0;
+        if (РЕЦЕПТИ[ф.вид].драйвер === 'авто') { ф.ръст = 0; ф.авто = 0; if (!ф.ръчно) ф.цел = 0; }
+      } else if (!близо && ф.буден) ф.буден = false;
+      if (ф.буден) някой = true;
+    }
+    if (някой) пусни();
+  }
+  var чака = 0;
+  function поискай() { if (чака) return; чака = setTimeout(function () { чака = 0; разпъни(); провери(); }, 100); }
+  фигури.forEach(function (ф) {
+    var сцена = ф.сцена;
+    function накъде(e) {
+      var r = сцена.getBoundingClientRect(), t = (e.touches && e.touches[0]) || e;
+      var nx = ((t.clientX - r.left) / Math.max(1, r.width)) * 2 - 1, ny = -(((t.clientY - r.top) / Math.max(1, r.height)) * 2 - 1);
+      var z = ф.камZ || 3.2, аспект = r.width / Math.max(1, r.height);
+      ф.пкх = nx * ТАН * аспект * z; ф.пкy = ny * ТАН * z;
+      ф.вихър = Math.min(1, ф.вихър + 0.34);
+    }
+    сцена.addEventListener('mousemove', накъде);
+    сцена.addEventListener('touchmove', накъде, { passive: true });
+    сцена.addEventListener('mousedown', function () { ф.държи = true; });
+    сцена.addEventListener('touchstart', function (e) { ф.държи = true; накъде(e); }, { passive: true });
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(function (n) { сцена.addEventListener(n, function () { ф.държи = false; }); });
+  });
+  var мв = new Float32Array(16), пр = new Float32Array(16), последен = 0, живо = false, кадри = 0;
+  function перспектива(out, аспект) {
+    var f = 1 / ТАН, near = 0.1, far = 60;
+    out[0] = f / аспект; out[1] = 0; out[2] = 0; out[3] = 0; out[4] = 0; out[5] = f; out[6] = 0; out[7] = 0;
+    out[8] = 0; out[9] = 0; out[10] = (far + near) / (near - far); out[11] = -1; out[12] = 0; out[13] = 0; out[14] = 2 * far * near / (near - far); out[15] = 0;
+  }
+  function поглед(out, z) {
+    out[0] = 1; out[1] = 0; out[2] = 0; out[3] = 0; out[4] = 0; out[5] = 1; out[6] = 0; out[7] = 0;
+    out[8] = 0; out[9] = 0; out[10] = 1; out[11] = 0; out[12] = 0; out[13] = 0; out[14] = -z; out[15] = 1;
+  }
+  function вържи(б, място, размер) { if (място < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, б); gl.enableVertexAttribArray(място); gl.vertexAttribPointer(място, размер, gl.FLOAT, false, 0, 0); }
+  function рисувай(dt) {
+    живо = false;
+    for (var k = 0; k < фигури.length; k++) {
+      var ф = фигури[k], р = РЕЦЕПТИ[ф.вид];
+      if (!ф.буден || !ф.роден) continue;
+      живо = true;
+      премери(ф);
+      if (ф.ш < 40 || ф.в < 40) continue;
+      ф.време += dt;
+      if (р.сглобяване === 'скрол') ф.сглоб += (ф.сглобЦел - ф.сглоб) * (1 - Math.exp(-dt * 3.0));   
+      else ф.сглоб += (1 - ф.сглоб) * (1 - Math.exp(-dt * 2.2));
+      ф.фокус += ((ф.държи ? 1 : 0) - ф.фокус) * (1 - Math.exp(-dt * 3.4));
+      ф.вихър *= Math.exp(-dt * 2.6);
+      if (р.драйвер === 'авто' && !ф.ръчно && ф.сглоб > 0.9) { ф.авто += dt; if (ф.авто > 1.1) ф.цел = 1; }
+      if (р.дискретен) {  
+        if (ф.цел !== ф.предиЦел) { ф.aux0 = ф.предиЦел; ф.бум = 0; ф.предиЦел = ф.цел; }
+        ф.бум = Math.min(1, ф.бум + dt / (р.бум || 1)); ф.ръст = ф.цел;
+      } else ф.ръст += (ф.цел - ф.ръст) * (1 - Math.exp(-dt * р.скорост));
+      for (var s = 0; s < ф.слуш.length; s++) ф.слуш[s](ф);
+      var аспект = ф.ш / Math.max(1, ф.в);
+      ф.камZ = Math.max(ф.my * 1.40 / ТАН, ф.mx * 1.40 / (ТАН * аспект), 1.2);
+      gl.viewport(0, 0, ф.ш, ф.в); gl.scissor(0, 0, ф.ш, ф.в); gl.clear(gl.COLOR_BUFFER_BIT);
+      перспектива(пр, аспект); поглед(мв, ф.камZ);
+      gl.uniformMatrix4fv(U.projectionMatrix, false, пр);
+      gl.uniformMatrix4fv(U.modelViewMatrix, false, мв);
+      gl.uniform1f(U.uTime, ф.време);
+      gl.uniform1f(U.uAssembly, ф.сглоб);
+      gl.uniform1f(U.uProgress, ф.ръст);
+      gl.uniform1f(U.uFocus, ф.фокус);
+      gl.uniform1f(U.uSwirl, ф.вихър);
+      gl.uniform1f(U.uExhibit, р.индекс);
+      gl.uniform1f(U.uReduced, 0);
+      gl.uniform1f(U.uSizeBase, (ТЕЛЕФОН ? 0.9 : 0.95) * (ф.камZ / 7.2));
+      gl.uniform1f(U.uPx, ГЪСТОТА);
+      gl.uniform1f(U.uScale, 1);
+      gl.uniform3f(U.uOffset, 0, 0, 0);
+      gl.uniform3f(U.uPointer, ф.пкх, ф.пкy, 0);
+      gl.uniform3f(U.uBone, КОСТ3[0], КОСТ3[1], КОСТ3[2]);
+      gl.uniform3f(U.uShadow, СЯНКА3[0], СЯНКА3[1], СЯНКА3[2]);
+      gl.uniform3fv(U['uPal[0]'], ПАЛ);
+      gl.uniform4f(U.uAux, ф.aux0, ф.бум, 0, 0);
+      gl.uniform1fv(U['uNodes[0]'], ф.пар);
+      вържи(ф.формаА.поз, A.position, 3);
+      вържи(ф.формаБ.поз, A.aTarget, 3);
+      вържи(прахВБО, A.aDust, 3);
+      вържи(семеВБО, A.aSeed, 1);
+      вържи(ф.формаА.кл, A.aClass, 1);
+      вържи(ф.формаБ.кл, A.aClass2, 1);
+      вържи(ф.формаА.дан, A.aData, 1);
+      вържи(ф.формаБ.дан, A.aData2, 1);
+      gl.drawArrays(gl.POINTS, 0, БРОЙ);
+      ф.дъска.clearRect(0, 0, ф.ш, ф.в);
+      ф.дъска.drawImage(скрито, 0, Math.max(0, скрито.height - ф.в), ф.ш, ф.в, 0, 0, ф.ш, ф.в);
+    }
+  }
+  function кадър(сега) {
+    var dt = последен ? Math.min(0.05, (сега - последен) / 1000) : 0.016;
+    последен = сега; кадри++;
+    рисувай(dt);
+    if (живо) requestAnimationFrame(кадър); else последен = 0;
+  }
+  function пусни() { if (!живо) { живо = true; последен = 0; requestAnimationFrame(кадър); } }
+  function намери(вид) { for (var k = 0; k < фигури.length; k++) if (фигури[k].вид === вид) return фигури[k]; return null; }
+  window.__мфиг = {
+    режим: 'webgl', фигури: фигури, брой: БРОЙ, възли: ВЪЗЛИ, качулки: СЕНКИ, печати: ПЕЧАТИ, намери: намери, версия: '2.3',
+    задай: function (вид, цел, ръчно, наново) {  
+      var ф = намери(вид); if (!ф) return; ф.цел = Math.max(0, Math.min(1, цел)); if (ръчно) ф.ръчно = true; if (наново) ф.предиЦел = -1; пусни();
+    },
+    сглоби: function (вид, u) { var ф = намери(вид); if (!ф) return; ф.сглобЦел = Math.max(0, Math.min(1, u)); пусни(); },
+    параметри: function (вид, arr) {  
+      var ф = намери(вид); if (!ф) return; for (var i = 0; i < 8; i++) ф.пар[i] = +arr[i] || 0; пусни();
+    },
+    обратно: function (вид, px, py) {   
+      var ф = намери(вид); if (!ф) return null;
+      var r = ф.сцена.getBoundingClientRect(), asp = ф.ш / Math.max(1, ф.в), z = ф.камZ || 3.2;
+      return { x: ((px / Math.max(1, r.width)) * 2 - 1) * ТАН * asp * z, y: (1 - (py / Math.max(1, r.height)) * 2) * ТАН * z };
+    },
+    слушай: function (вид, fn) { var ф = намери(вид); if (ф) ф.слуш.push(fn); },
+    проектирай: function (вид, x, y) {   
+      var ф = намери(вид); if (!ф) return null;
+      var r = ф.сцена.getBoundingClientRect(), asp = ф.ш / Math.max(1, ф.в), z = ф.камZ || 3.2;
+      return { x: (x / (ТАН * asp * z) * 0.5 + 0.5) * r.width, y: (0.5 - y / (ТАН * z) * 0.5) * r.height };
+    },
+    провери: function () { разпъни(); провери(); },
+    стъпка: function (секунди, стъпки) {
+      var n = стъпки || 60, dt = (секунди || 1) / n;
+      for (var i = 0; i < n; i++) рисувай(dt);
+      return фигури.map(function (ф) { return { вид: ф.вид, буден: ф.буден, сглоб: +ф.сглоб.toFixed(3), ръст: +ф.ръст.toFixed(3), камZ: +(ф.камZ || 0).toFixed(2), платно: ф.ш + 'x' + ф.в }; });
+    },
+    мери: function (ms) {  
+      return new Promise(function (res) { пусни(); var к0 = кадри, t0 = performance.now(); setTimeout(function () { res(+((кадри - к0) / ((performance.now() - t0) / 1000)).toFixed(1)); }, ms || 2000); });
+    }
+  };
+  window.addEventListener('scroll', поискай, { passive: true });
+  window.addEventListener('resize', поискай);
+  window.addEventListener('orientationchange', поискай);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) поискай(); });
+  window.addEventListener('load', поискай);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { разпъни(); провери(); });
+  разпъни(); провери();
+})();</script></body></html>

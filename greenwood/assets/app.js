@@ -69,8 +69,9 @@ q(6,`<textarea class="slip" id="slip" maxlength="140" placeholder="През но
 `<p class="hint">Това беше Вашият път тази нощ. Докоснете звезда.</p><iframe loading="lazy" class="pathbox" id="path" title="Пътят през нощта"></iframe>
  <p class="lead">Концентрация без напрежение, с вдъхновение.</p><p class="hint">Начинът, по който правим едно нещо, е начинът, по който правим всичко.</p>`+q(7,btns(7))];
 const DIM=[[1000,1281],[960,509],[1200,1364],[1200,1257],[960,684],[1200,948],[1178,1400],[720,1107]];
+const FILM=$('#top .film');
 $('#main').innerHTML=
-`<section class="scr" id="top"><div class="film"><img src="${PIC.poster}" alt="Галерия с класически картини"><video id="film" muted playsinline autoplay preload="metadata" poster="${PIC.poster}"></video></div>
+`<section class="scr" id="top"><div class="film"></div>
  <p class="kick">Greenwood · 31 декември · 23:00</p><h1>Новогодишният Герой</h1>
  <p class="lead">Един час игри за паметта, въображението и смеха. За големи и деца.</p>
  <h3 class="do">8 сцени. 8 въпроса. Влезте в първата.</h3>
@@ -84,9 +85,11 @@ $('#main').innerHTML=
  <button class="cta" id="ok" type="button">Потвърди</button><button class="cta ghost" id="copy" type="button">Копирайте за WhatsApp</button>
  <p class="said" id="said" role="status"></p><button class="see" id="see" type="button" aria-expanded="false">Вижте текста</button><textarea id="ta" hidden readonly spellcheck="false" aria-label="Вашите отговори като текст"></textarea></div></section>`;
 $$('[data-pic]').forEach(i=>i.src=PIC[i.dataset.pic]);
-/* the film: the first five seconds, from memory, so it plays from one file on a phone */
-{const v=$('#film');v.muted=true;
- const load=()=>{if(v.src)return;v.src=PIC.film;if(!CALM)v.play().catch(()=>{})};if(document.readyState==='complete')load();else addEventListener('load',load,{once:true});$('.film').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{})})}
+/* the film: the first five seconds; the page's own video is kept, so it does not load twice */
+$('#top .film').replaceWith(FILM);
+{const v=$('#film'),s=$('#snd'),go=()=>v.play().catch(()=>{});v.muted=true;if(!CALM)go();
+ FILM.addEventListener('click',()=>{v.currentTime=0;go()});
+ s.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;s.textContent=v.muted?'🔊 Звук':'🔇';s.setAttribute('aria-label',v.muted?'Пуснете звука':'Спрете звука');if(!v.muted){v.currentTime=0;go()}})}
 /* answers: one per scene */
 const LOTO={'Да':'с Лото на паметта','Не':'без Лото'};
 const gname=i=>{const g=SC[i][6].find(g=>g[0]===A['g'+i]);return g?g[1]:''};

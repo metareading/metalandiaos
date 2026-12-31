@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Коледа 2026 · Метачетене и Метатийн · пълната програма</title>
+<title>Метачетене и Метатийн · пълната програма</title>
 <meta name="description" content="Пълната програма: пет дни в Банско, 29 януари – 2 февруари 2027. Сравнете четирите пътя, отключете артефактите, вижте цените в злато.">
 <!-- ЧЕРНОВА · MET-3512 · дума 18.12 „I didn't want four different pages, but one page“ · заменя четирите страници /christmas/<retreat-12-months|retreat|course-in-person|online>/ (не са пипани).
      Преизползвано: :root токени, HUD светлина/злато, тост, #cardpop, албумът и монетата + pcard от new-woman/retreat/nov2026 (metalandiaos master); текстовете на пакетите от четирите коледни страници; етапите от Notion „Програма (версия 1.0)“.
@@ -22,8 +22,8 @@
   --sans:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;
   --r:18px; --bar:50px;
 }
-@font-face{font-family:'Cormorant Garamond Local';src:url(fonts/CormorantGaramond-VF.ttf) format('truetype');font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:'Cormorant Garamond Local';src:url(fonts/CormorantGaramond-Italic-VF.ttf) format('truetype');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond Local';src:url(../fonts/ny-cormorant.woff) format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond Local';src:url(../fonts/ny-cormorant-italic.woff) format('woff');font-weight:300 700;font-style:italic;font-display:swap}
 *{margin:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 8px)}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
@@ -256,7 +256,8 @@ p{color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .thanks{display:inline-block;margin:0 0 12px;padding:9px 14px;border-radius:12px;border:1px solid rgba(232,199,126,.5);background:rgba(232,199,126,.1);color:var(--light);font-size:.95rem;line-height:1.45}
 .thanks b{color:var(--gold)}
-.thanks[hidden]{display:none}
+.thanks[hidden],.nychosen[hidden]{display:none}
+.nychosen{max-width:460px;margin:0 0 16px;text-align:left}.nychosen>b{color:var(--gold)}.nychosen p{display:flex;gap:12px;margin:0;padding:6px 0;border-bottom:1px solid rgba(232,199,126,.22);color:var(--light);font-size:1rem}.nychosen span{flex:0 0 56px;opacity:.7;font-size:.88rem}
 
 html.pair #compare,html.pair #profile,html.pair #price,html.pair #cards,html.pair .hero .pick{display:none!important}
 #pair .ask{white-space:normal}
@@ -279,6 +280,14 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
 #deposit .fcard b{color:#3a2410}#deposit .fcard .micro a{color:#6b4214}
 #pair .pt .on{background:rgba(232,199,126,.16);color:var(--gold)}
 #pair .or{margin:12px 0 0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--mute);font-size:1.1rem}
+body{font-variant-numeric:lining-nums}.hero .when{font-size:.95rem}.fcard .micro{font-size:.86rem}.fcard .done p{margin-top:10px}.tbl thead th small,.coin .k{font-size:.7rem}
+@media (min-width:900px){   /* MET-3512 · a desk is read from further away: 18 px running text, nothing a visitor reads under 15 */
+  html{font-size:18px}.hero h1{font-size:3rem}.pick .opts{grid-template-columns:1fr 1fr}
+  .hero .when,.big p,.fcard p,.muted,.tbl tr.row th button,#pair .cc .w,.two,#pair .pt tr.d td{font-size:1rem}
+  .pick button span,.pick .hint,.legend,.stg p,.carry,.rv .by,.pcard .nm small,.pcard .eu,.star small,.fcard .micro,.nychosen span,#toast,#pair .tiers small,#pair .cc .pr,#pair .pt th,#pair .pt td,.proof dd,.tbl thead th{font-size:.92rem}
+  .tbl thead th small,.hud,#cards,.art-c,.coin .k,.coin .e,#bar .brand small,.hero .art figcaption,#cardpop b small,.promo-tag{font-size:.84rem;letter-spacing:.03em}
+  .fcard{max-width:640px;padding:28px 30px}
+}
 </style>
 </head>
 <body>
@@ -287,7 +296,7 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
 <div id="bar">
   <div class="row">
     <div class="hud l" id="hud-light" title="Метта · светлина"><i class="ico">✧</i><b id="hud-l">0</b><span>светлина</span></div>
-    <a class="brand" href="#top">Коледа 2026<small>Метачетене · Метатийн</small></a>
+    <a class="brand" href="#top">Програма<small>Метачетене · Метатийн</small></a>
     <div class="hud g" id="hud-gold" title="Мета · злато"><i class="ico">◆</i><b id="hud-g">0</b><span>злато</span></div>
   </div>
 </div>
@@ -299,11 +308,12 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
 <section class="hero" id="top">
   <div class="grid">
     <figure class="art">
-      <img src="img/hero-wide.webp" alt="Конници в светлина над планината" title="John Duncan · The Riders of the Sidhe · 1911" width="1600" height="893" decoding="async">
-      <figcaption>John Duncan · The Riders of the Sidhe · 1911</figcaption>
+      <img src="../img/mc/marks-raleigh.webp" alt="Моряк разказва, а двама слушатели виждат морето във въображението си" title="John Everett Millais · The Boyhood of Raleigh · 1870" width="1200" height="896" decoding="async">
+      <figcaption>John Everett Millais · The Boyhood of Raleigh · 1870</figcaption>
     </figure>
     <div>
       <p class="thanks" id="thanks" hidden><b>Заявката е приета.</b> Ще се свържем с Вас. Ето пълната програма.</p><script>try{if(sessionStorage.getItem('нж-шев'))document.getElementById('thanks').hidden=false}catch(e){}</script>
+      <div class="nychosen" id="ny-chosen" hidden><b>Донесете на срещата</b></div><script>/* what the visitor chose on /christmas/: read from this browser, never sent */try{if(sessionStorage.getItem('нж-шев')){var r=(JSON.parse(localStorage.getItem('ny-choices'))||{}).rows,b=document.getElementById('ny-chosen');if(Array.isArray(r))r.slice(0,7).forEach(function(x){if(!Array.isArray(x)||typeof x[1]!=='string')return;var p=document.createElement('p'),s=document.createElement('span');s.textContent=x[0]||'';p.append(s,x[1]);b.append(p);b.hidden=false})}}catch(e){}</script>
       <p class="troupe">Пет дни в Банско. Един път за двамата.</p>
       <h1>Метачетене за Вас, Метатийн за детето</h1>
       <p class="frame">Сутрин сте заедно, следобед детето е в своята група, вечер Вие сте в своята. Постигайте целите си с ускеф (успех с кеф). Води Димитър Караманчев.</p>
@@ -355,7 +365,7 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
       <div class="im"><img src="img/aristotle-card.webp" alt="" title="Rembrandt · Aristotle with a Bust of Homer · 1653" width="597" height="800" loading="lazy" decoding="async"></div>
       <div>
         <h3 id="big-h">Ключът на Времетрон</h3>
-        <p id="big-p">Отключва се, когато видите цялата картина: и четирите етапа.</p>
+        <p id="big-p">Времетрон краде времето Ви. Ключът се отключва, когато видите и четирите етапа.</p>
         <div class="prog" aria-hidden="true"><i id="big-pg"></i></div>
         <p class="carry" id="carry" hidden></p>
       </div>
@@ -369,7 +379,7 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
   <div class="wrap">
     <h2>Какво казват <em>курсистите</em></h2>
     <dl>
-      <div><dt>13</dt><dd>години преподаване</dd></div>
+      <div><dt>15</dt><dd>години преподаване</dd></div>
       <div><dt>200+</dt><dd>курса</dd></div>
       <div><dt>2000+</dt><dd>курсисти</dd></div>
       <div><dt>400%</dt><dd>средно подобрение</dd></div>
@@ -391,16 +401,7 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
       <div class="coin part" id="coin" role="button" tabindex="0" aria-label="Следващото предложение"><div><div class="g" id="coin-g">–</div><div class="e" id="coin-e">злато</div><div class="k" id="coin-k"></div></div></div>
       <div class="plist" id="plist" role="group" aria-label="Четирите предложения"></div>
     </div>
-    <p class="muted" style="margin-top:10px;position:relative;z-index:3">Всяка цена е за едно място: Вашето и това на детето са две.</p>
-    <div class="ways" id="ways">
-      <h3>Как плащате</h3>
-      <div class="seg" role="group" aria-label="Начин на плащане">
-        <button type="button" data-w="now" class="on"><span class="pct">34%</span><b>Наведнъж</b><span>най-голямата отстъпка, до 34%</span></button>
-        <button type="button" data-w="three"><span class="pct">21%</span><b>Капаро и 3 вноски</b><span>отстъпка 21%</span></button>
-        <button type="button" data-w="year"><span class="pct">13%</span><b>Годишен абонамент</b><span>месечни вноски, отстъпка 13%</span></button>
-      </div>
-      <p class="two">Отстъпката е за <b>двама</b>: родител и дете заедно. Точната сума Ви казваме лично.</p>
-    </div>
+    <p class="muted" id="seat-note" style="margin-top:10px;position:relative;z-index:3">Всяка цена е за едно място: Вашето и това на детето са две.</p>
     <div class="star">
       <p><b>*</b> Не превръщаме желязото в злато, а страданието в съзнание. Затова всичко Мета при нас е в злато, а всичко Метта е в светлина.</p>
       <small id="kurs"></small>
@@ -413,10 +414,11 @@ html.pair:not(.pair-ready) .hero .grid>div{visibility:hidden}
   <div class="wrap">
     <div class="fcard sent" id="fcard">
       <div class="done">
-        <h3>Капаро за Вашето място</h3>
-        <p class="keep2027"><b>Капарото пази мястото Ви; курсовете използвате до края на 2027 г.</b></p>   <!-- his word 18.12 „YEs, they can use the courses till end of 2027“ -->
-        <p>Платете капарото. Участието се потвърждава след срещата „Индивидуално внимание“ и капарото. Срещата е включена в капарото.</p>
+        <h3>Капаро 143,90 €</h3>
+        <p class="keep2027"><b id="dep-seat">Едно капаро пази мястото Ви; курсовете използвате до края на 2027 г.</b></p>   <!-- his word 18.12 „YEs, they can use the courses till end of 2027“ -->
+        <p>Първо е срещата „Индивидуално внимание“, след нея плащате капарото. Срещата е включена в него. Участието се потвърждава след срещата и капарото.</p>
         <a class="cta" href="https://metareading.com/product/metalpolagane30/?utm_source=maitapp&amp;utm_medium=page&amp;utm_campaign=christmas-2026&amp;utm_content=programme" rel="noopener">Капаро 143,90 € ✦</a>
+        <p class="micro">Добре е да знаете: капарото не се връща, ако се откажете.</p>   <!-- his word 27.12 „3 no“, MET-3538 -->
         <p class="micro">Плащането се отваря на metareading.com. Там капарото е записано като „Индивидуална консултация Метаполагане – 30 минути“.</p>
         <p class="micro">Или се обадете: <a href="tel:+359886788857">+359 886 788 857</a> · <a href="mailto:start@metareading.com">start@metareading.com</a></p>
       </div>
@@ -440,7 +442,7 @@ const ПЪТИЩА={
 };
 const РЕД_ЦЕНИ=['full','retreat','course','online'];
 const КОЛОНИ=['online','course','retreat','full'];
-const ПЛАЩАНЕ={now:'наведнъж · до 34%',three:'капаро и 3 вноски · 21%',year:'годишен абонамент · 13%'};
+const ПЛАЩАНЕ={now:'точната сума Ви казваме лично',three:'точната сума Ви казваме лично',year:'точната сума Ви казваме лично'};
 
 /* y = включено · n = не · q = чака потвърждение · ред: онлайн, курс, ритрийт, +12 */
 const ЕТАПИ=[
@@ -557,17 +559,33 @@ function профил(){
   const всичкиРедове=ЕТАПИ.reduce((s,е)=>s+е.редове.length,0), видени=Object.keys(ИГРА.видени).length;
   $('#big-pg').style.width=(100*Math.min(видени,всичкиРедове)/всичкиРедове).toFixed(1)+'%';
   $('#big').classList.toggle('on',!!ИГРА.голям);
-  $('#big-p').textContent=ИГРА.голям?'Отключен. Цялата картина е Ваша: четирите етапа, един път.':`Отключва се, когато видите цялата картина: ${видени} от ${всичкиРедове} реда.`;
+  $('#big-p').textContent=ИГРА.голям?'Отключен. Цялата картина е Ваша: четирите етапа, един път.':`Времетрон краде времето Ви. Ключът се отключва, когато видите цялата картина: ${видени} от ${всичкиРедове} реда.`;
   const c=$('#carry'); if(НЖ.светлина||НЖ.злато){ c.hidden=false; c.innerHTML=`Продължавате от Нова Жена: <i>${НЖ.светлина} ✧</i> и <b>${НЖ.злато} ◆</b> вече са в брояча горе.` }
 }
 cardsBox.addEventListener('click',()=>$('#profile').scrollIntoView({behavior:reduce?'auto':'smooth'}));
 
 /* ══ ИЗБОРЪТ · осветява колоната, избира предложението · никога не скрива другите ══ */
 const picks=$$('#pick button');
+/* MET-3512 · parent and child, or the parent alone online (Метатийн is only in the room): the words at the top, at the price and at the deposit go together. The course heroes have their own words below (html.pair) */
+const ДВАМА={troupe:$('.hero .troupe').innerHTML,h1:$('.hero h1').innerHTML,frame:$('.hero .frame').innerHTML,when:$('.hero .when').innerHTML,note:$('#seat-note').innerHTML,small:$('#bar .brand small').innerHTML};
+const САМ={troupe:'Само курсът, от вкъщи.',h1:'Метачетене за Вас, онлайн',frame:'Фокус, свобода и скоростно четене без напрежение. Метатийн за детето е на живо, в Банско. Води Димитър Караманчев.',when:'<b>29 януари – 2 февруари 2027</b> · онлайн',note:'Цената е за едно място: Вашето. Метатийн е на живо.',small:'Метачетене · онлайн'};
+function заКого(k){
+  if(document.documentElement.classList.contains('pair')) return;
+  const т=k==='online'?САМ:ДВАМА, двама=k!=='online'&&/[?&]hero=(mother|teen)(?:&|$)/.test(location.search);
+  $('.hero .troupe').innerHTML=т.troupe; $('.hero h1').innerHTML=т.h1; $('.hero .frame').innerHTML=т.frame; $('.hero .when').innerHTML=т.when; $('#seat-note').innerHTML=т.note; $('#bar .brand small').innerHTML=т.small;
+  /* online: only the visitor takes part, so the first stage says nothing about the child */
+  const сам=k==='online', цел=ЕТАПИ[0].редове[0], курс=ЕТАПИ[1];
+  tbl.querySelector('tr[data-id="vnimanie-0"] button').textContent=сам?'Личната Ви цел':цел[0];
+  tbl.querySelector('#d-vnimanie-0 p').textContent=сам?'Ученето е резултат, когато нещо ни е интересно. Затова първо намираме това, което Ви вълнува.':цел[2];
+  tbl.querySelector('tbody[data-id="kurs"] .stg p').firstChild.textContent=(сам?'Метачетене за Вас':курс.кратко)+' · ';
+  $('#dep-seat').textContent=двама?'Едно капаро пази и двете места: за Вас и за детето. Курсовете използвате до края на 2027 г.':'Едно капаро пази мястото Ви; курсовете използвате до края на 2027 г.';
+}
+заКого('');
 function избери(k,ръчно){
   const p=picks.find(b=>b.dataset.k===k); if(!p) return;
   picks.forEach(b=>b.classList.toggle('on',b===p)); tbl.dataset.pick=p.dataset.col;
   $('#pick-hint').textContent=`Колоната „${ПЪТИЩА[k].име}“ свети в таблицата. Другите три са до нея за сравнение.`;
+  заКого(k);
   if(ръчно){
     const първи=!ИГРА.път; ИГРА.път=k; предложение(k,false); запази();
     if(първи) точки(1,0,'Вашият избор');
@@ -630,6 +648,7 @@ const PACKAGES = [
 /* price of one seat per package. GRID_A: Метачетене, Метатийн, Нова Жена (his words 13.12 and 18.12 MET-3520; nov2026 page). GRID_B: И4 (live page maitapp.com/i4/programa/, named packages) and Метаписане (the same four sums, staging /metapisane/programa; MET-3520 „price same as given at program“). */
 const GRID_A = { 'retreat-12-months': 1597, retreat: 1321, 'course-in-person': 789, online: 610 };
 const GRID_B = { 'retreat-12-months': 1514, retreat: 1281, 'course-in-person': 990, online: 611 };
+const GRID_I4 = { 'retreat-12-months': 1514, retreat: 1281, 'course-in-person': 990, online: 611 };   /* И4 in gold: written by builder/build.py from builder/gold.json */
 /* tag, bullets: his own pages metareading.com/koledna2026/ (Метачетене, Метаписане, Нова Жена, Метатийн) and maitapp.com/i4/ (И4). pain: live pages of the same course. */
 const PRODUCTIONS = {
   mr: { id: 'mr', name: MR, when: JAN, where: 'Банско или онлайн', seats: '12 места', price: GRID_A, tag: 'фокус, свобода и скоростно четене без напрежение.', pain: 'Четете много. <em>Помните малко.</em>',
@@ -638,7 +657,7 @@ const PRODUCTIONS = {
     bullets: ['Отпушвате писането и преодолявате блокажите', 'Структура за текст: от идея до готово послание', 'Лични истории и вътрешен диалог, с повече лекота'] },
   nw: { id: 'nw', name: NW, when: FEB, where: 'Банско или онлайн', price: GRID_A, tag: 'спокойствие, присъствие и вътрешна опора.', pain: 'Не спя. Не спирам. <em>Не съм си на мястото.</em>',
     bullets: ['Истории, музика и работа с въображението', 'Практики за тялото и вниманието срещу стреса', 'Граници, грижа за себе си, партньорство и роли'] },
-  i4: { id: 'i4', name: I4, when: 'датата Ви казваме лично', where: '', price: GRID_B, tag: 'изкуствен интелект с игри и изкуство.', pain: 'Имате мисия, <em>по-голяма от денонощието.</em>',
+  i4: { id: 'i4', name: I4, when: 'датата Ви казваме лично', where: '', price: GRID_I4, tag: 'изкуствен интелект с игри и изкуство.', pain: 'Имате мисия, <em>по-голяма от денонощието.</em>',
     bullets: ['Виждате коя задача е за асистент и коя за агент', 'Асистентите ги вършат, Вие само проверявате', 'Повече време за творчество и за това, което обичате'] },
 };
 const C_MR = PRODUCTIONS.mr;
@@ -679,18 +698,18 @@ const INTERESTS = [
 ];
 const ME = {
   ask: 'Какво Ви интересува?', askHero: 'Изберете героя си', askProd: 'Изберете една или две програми', max: 'Можете да добавите и втора.',
-  one: 'Две програми заедно получават най-голямата отстъпка.',
-  two: 'Две програми: най-голямата отстъпка. Точната сума Ви казваме лично.',
+  one: 'Изберете програмата, която Ви интересува.',
+  two: 'Две програми: точната сума Ви казваме лично.',
   frameOne: p => '<b>' + p.name + ':</b> ' + p.tag + ' Води Димитър Караманчев.',
   frameTwo: (a, b) => '<b>' + a.name + '</b> и <b>' + b.name + '</b>: два курса, един път към целта Ви. Води Димитър Караманчев.',
   ph: 'Вашата цел или въпрос',
 };
 /* the words of the offer, under the four packages. % only for parent and child (his word 13.12); for two programmes his word 18.12 names „the biggest discount“ and no number */
 const OFFER = {
-  none: 'Всяка цена е за един човек, едно място. Две програми или двама души заедно получават най-голямата отстъпка.',
-  one: 'Цената е за един човек, едно място. Добавите ли втора програма, получавате най-голямата отстъпка.',
-  two: 'Всяка цена е за един човек, едно място. <b>Две програми = най-голямата отстъпка.</b> Точната сума Ви казваме лично.',
-  teen: 'Всяка цена е за едно място, родителят и детето са две. Коледна отстъпка, когато сте заедно: <b>до 34%</b> наведнъж · <b>21%</b> на 3 вноски · <b>13%</b> с годишен абонамент. Точната сума Ви казваме лично.',
+  none: 'Всяка цена е за един човек, едно място.',
+  one: 'Цената е за един човек, едно място.',
+  two: 'Всяка цена е за един човек, едно място. Точната сума Ви казваме лично.',
+  teen: 'Всяка цена е за едно място, родителят и детето са две. Точната сума Ви казваме лично.',
   teenOnline: 'само за родителя: Метатийн е на живо',
 };
 return {
@@ -699,25 +718,25 @@ return {
   sets: [
     { id: 'set-1', accent: '#D4895E', heroes: [
       { id: 'mother', name: 'Майка', production: 'Метачетене', accent: '#D4895E',
-        img: '/christmas/carousel/img/mother-klimt-three-ages.webp', pos: '44% 50%', credit: 'Gustav Klimt · The Three Ages of Woman · 1905', ...PARENT },
+        img: '/christmas/cine/art/mother-letter.webp', pos: '50% 17%', credit: 'Johannes Vermeer · Woman in Blue Reading a Letter · c. 1663', ...PARENT },
       { id: 'teen', name: 'Тийн', production: 'Метатийн', accent: '#D4895E',
-        img: '/christmas/carousel/img/teen-millais-autumn-leaves.webp', pos: '50% 40%', credit: 'John Everett Millais · Autumn Leaves · 1856', ...PARENT } ] },
+        img: '/christmas/cine/art/nw-d01-16.jpg', pos: '50% 40%', credit: 'John Everett Millais · The Boyhood of Raleigh · 1870', ...PARENT } ] },
     { id: 'set-2', accent: '#6FB59A', heroes: [
       { id: 'reader', name: 'Читател', production: 'Метачетене', accent: '#6FB59A',
-        img: '/christmas/carousel/img/reader-lady-with-an-ermine.jpg', pos: '50% 50%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490',
+        img: '/christmas/cine/art/nw-d03-11.jpg', pos: '50% 40%', credit: 'Johannes Vermeer · The Geographer · 1669',
         own: 'mr', land: { brand: MR, ...PROOF_MR },
         prog: { kind: 'pair' } },
       { id: 'writer', name: 'Писателка', production: 'Метаписане', accent: '#6FB59A',
-        img: '/christmas/carousel/img/writer-magic-circle.webp', pos: '50% 50%', credit: 'John William Waterhouse · The Magic Circle · 1886',
+        img: '/christmas/cine/art/hero-tvoreya-vermeer-art-of-painting.webp', pos: '58% 40%', credit: 'Johannes Vermeer · The Art of Painting · c. 1668',
         own: 'mw', land: { brand: MW, ...PROOF_MR },
         prog: { kind: 'pair' } } ] },
     { id: 'set-3', accent: '#E8C77E', heroes: [
       { id: 'woman', name: 'Жена', production: 'Нова Жена', accent: '#E8C77E',
-        img: '/christmas/carousel/img/woman-soul-of-the-rose.webp', pos: '50% 40%', credit: 'John William Waterhouse · The Soul of the Rose · 1908',
+        img: '/christmas/cine/art/hero-lyubka-waterhouse-soul-of-the-rose.webp', pos: '50% 36%', credit: 'John William Waterhouse · The Soul of the Rose · 1908',
         own: 'nw', land: { brand: NW, ...PROOF_MR },
         prog: { kind: 'pair' } },
       { id: 'director', name: 'Режисьор', production: 'И4', accent: '#EFE4C9',
-        img: '/christmas/carousel/img/director-perseus-on-pegasus.webp', pos: '50% 45%', credit: 'Frederic Leighton · Perseus on Pegasus · 1895',
+        img: '/christmas/cine/art/hero-doverka-leonardo-ermine.webp', pos: '52% 40%', credit: 'Leonardo da Vinci · Lady with an Ermine · c. 1490',
         own: 'i4', land: { brand: I4, ...PROOF_MR },
         prog: { kind: 'pair' } } ] },
   ],
@@ -748,7 +767,7 @@ if (h) {
     $('.hero .frame').innerHTML = P.lead;
     $('.hero .when').innerHTML = cs.map(c => '<b>' + c.name + '</b> · ' + when(c)).join('<br>');
     const im = $('.hero .art img'); im.src = U(h.img); im.alt = h.name + ' · ' + h.credit; im.title = h.credit; im.style.objectPosition = h.pos; $('.hero .art figcaption').innerHTML = h.credit;
-    $('#bar .brand small').textContent = P.title; document.title = 'Коледа 2026 · ' + P.title + ' · пълната програма';
+    $('#bar .brand small').textContent = P.title; document.title = P.title + ' · пълната програма';
     const card = c => '<article class="cc" data-course="' + c.name + '"><h3>' + c.name + '</h3><p class="w">' + when(c) + '</p><ul class="bl">' + c.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul><ul>'
       + config.packages.map(p => '<li' + (p.k === k ? ' class="on"' : '') + '><span>' + p.name + (p.k === k ? ' · Вашият избор' : '') + '</span><b>' + c.price[p.id] + ' €</b></li>').join('') + '</ul><p class="pr">Цена за един човек, едно място.</p></article>';
     const cols = config.packages.slice().sort((a, b) => a.col - b.col), row = r => '<tr><th scope="row">' + r.t.replace('{course}', P.title) + '</th>'
@@ -757,6 +776,7 @@ if (h) {
     sec.innerHTML = '<div class="wrap"><h2>Какво <em>получавате</em></h2><table class="pt"><thead><tr><th></th>' + cols.map(p => '<th' + (p.k === k ? ' class="on"' : '') + '>' + p.short + '</th>').join('') + '</tr></thead><tbody>' + config.rows.filter(r => r.only !== 'teen').map(row).join('') + '</tbody></table>'
       + '<h2 style="margin-top:34px">' + (two ? 'Курсовете' : 'Курсът') + ' <em>и цената</em></h2>' + cs.map(card).join('') + '<p class="two" style="margin-top:14px">' + (two ? config.offer.two : config.offer.one) + '</p></div>';
     $('#compare').before(sec);
+    if (two) $('#dep-seat').textContent = config.depositTwo;
     document.documentElement.classList.add('pair-ready');
   }
 }

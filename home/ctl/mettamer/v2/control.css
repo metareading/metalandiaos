@@ -1,0 +1,44 @@
+/* Mettamer · controls/mettamer/v2 · the piece is drawn on one canvas (holo.js); over it lie the places to tap, unseen, where the bodies are. One yellow: #E8C77E over the ground #0D0A08. */
+.mettamer { position: relative; width: 100%; overflow: clip visible; }
+.mettamer *, .mettamer *::before, .mettamer *::after { box-sizing: border-box; }
+.mettamer .mtm { position: absolute; top: 0; left: 0; right: 0; margin: auto; z-index: 4; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y pinch-zoom; }
+
+/* the picture: the live one, or a still of the same piece where there is no WebGL, with the words over it */
+.mettamer .mtm-view { position: absolute; left: 0; top: 0; pointer-events: none; }
+.mettamer .mtm-cv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.mettamer :is(.live .mtm-cv, .mtm-paper) { opacity: 1; }
+.mettamer .mtm-poster { position: absolute; left: 50%; top: 0; width: auto; max-width: none; height: 100%; aspect-ratio: 780 / 1044; transform: translateX(-50%); opacity: 0; }
+.mettamer .mtm-poster.on { opacity: 1; }
+.mettamer .live :is(.mtm-poster, .mtm-paper) { display: none; }
+
+/* the places to tap */
+.mettamer .mtm-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mettamer :is(.mtm-face, .mtm-coin, .mtm-yy, .mtm-heart, .mtm-slot) { position: absolute; left: 0; top: 0; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; background: none; border-radius: 50%; appearance: none; outline: 0; cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.mettamer .mtm-coin::after { content: ""; position: absolute; inset: calc(-1 * var(--pad, 3px)); border-radius: 50%; }
+.mettamer .mtm[data-ring="inner"] .outer .mtm-coin, .mettamer .mtm[data-ring="outer"] .inner .mtm-coin { pointer-events: none; }
+.mettamer .mtm-yy { cursor: default; pointer-events: none; }
+.mettamer .mtm-yy svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mettamer .mtm-half { cursor: pointer; outline: 0; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.mettamer .mtm-half > path { fill: #000; fill-opacity: 0; }
+.mettamer .mtm:not([data-ring=""]) .mtm-half { pointer-events: none; }
+.mettamer .mtm-half:focus-visible > path { stroke: #fff5d6; stroke-width: 2; }
+@media (hover: hover) { .mettamer .mtm[data-ring=""] .mtm-half:hover > path { stroke: #E8C77E; stroke-width: .9; stroke-opacity: .8; } }
+.mettamer .mtm:not(.live) .mtm-coin.at { box-shadow: 0 0 0 2px #E8C77E, 0 0 18px #E8C77Eb3; }   /* over a still picture the picked sign gets its light here */
+.mettamer :is(.mtm-coin, .mtm-heart):focus-visible { outline: 3px solid #fff5d6; outline-offset: 3px; }
+.mettamer .mtm-heart::after { content: ""; position: absolute; inset: calc(-1 * var(--grow, 0px)); border-radius: 50%; }
+.mettamer .mtm-heart::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; border: 2px solid #E8C77E; box-shadow: 0 0 8px #E8C77E80; opacity: 0; }
+.mettamer .mtm-heart.beat::before { animation: mtmbeat 860ms cubic-bezier(.22,.72,.24,1); }
+@keyframes mtmbeat { from { scale: .9; opacity: .9; } to { scale: 2.2; opacity: 0; } }
+.mettamer .turning, .mettamer .turning * { cursor: grabbing; }
+
+/* the choice on the base, and the won coins in the places of the collar */
+.mettamer :is(.mtm-two, .mtm-tray) { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; }
+.mettamer .mtm-tray { z-index: 7; }
+.mettamer .mtm-two button { position: absolute; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; background: none; appearance: none; cursor: pointer; outline: 0; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.mettamer .mtm-two button:focus-visible { outline: 3px solid #E8C77E; }
+.mettamer .mtm-slot:disabled { pointer-events: none; }
+.mettamer .mtm-slot:focus-visible { outline: 2px solid #E8C77E; }
+.mettamer .flat ~ .mtm-tray .mtm-slot:enabled { box-shadow: 0 0 0 2px #E8C77E, 0 0 8px #E8C77E80; }   /* over a still picture a won place is lit here */
+
+.mettamer.stop :is(*, *::before, *::after) { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .mettamer :is(*, *::before, *::after) { animation: none !important; transition: none !important; } }

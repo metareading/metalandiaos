@@ -1,0 +1,176 @@
+/* MET-3456 · /newyear/ only: the home film, the choice of two programs, the calendar, before and after, the gold prices. 31.12: golden dust signs, every tap gives an artifact. */
+.nx-screen{position:relative;min-height:calc(100svh - 56px);overflow:hidden;background:#0d0a08;text-align:center;color:#f7f1e3}
+#nx-film{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:28px}
+#nx-film .g{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1080/1920;max-width:100%;transform:translateX(-50%)}
+#nx-film .g img,#nx-film .g video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#nx-film .g video{opacity:0;transition:opacity .45s}#nx-film .g video.on{opacity:1}
+#nx-film .g::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 52%,#0d0a08f2 86%)}
+@media (min-aspect-ratio:4/5){#nx-film .g{aspect-ratio:2772/1850;max-width:none}#nx-film .g video{left:30.52%;top:-3.784%;width:38.96%;height:103.784%;object-fit:fill}}
+#nx-film .t{position:relative;z-index:1;padding:0 16px;animation:nx-in .8s .4s both}
+@keyframes nx-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#nx-film .t{animation:none}}
+.nx-two{margin:0;font:600 .95rem sans-serif;color:#f0e7d4;text-shadow:0 1px 8px #000}
+.nx-34{display:block;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;color:#f3dc9f}
+.nx-34 i{display:block;position:relative;width:min(300px,80vw);height:96px}
+.nx-34 span{font:500 1.25rem Georgia,serif;text-shadow:0 1px 8px #000}
+.nx-h{font:500 2rem/1.1 'Cormorant Garamond Local','Cormorant Garamond',Georgia,serif;margin:10px 0 4px;text-shadow:0 2px 12px #000}
+.nx-h em{color:#E8C77E}
+.nx-go{display:inline-block;margin-top:12px;padding:15px 28px;border:0;border-radius:32px;background:linear-gradient(180deg,#f3dc9f,#E8C77E);color:#1a120a;font:700 1.05rem sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(232,199,126,.35);cursor:pointer}
+
+/* a screen: title · stage · panel · card. Phone: one column. Wide: the golden section, stage 61.8 · panel 38.2 */
+.ev-open.nx-pick{display:block;height:auto;min-height:0;padding:0;overflow:hidden;background:#0d0a08}
+.ev-open.nx-pick>:not(.nx-s){display:none!important}
+.ev-open.nx-pick::after,.ev-open.nx-pick::before{display:none}
+.nx-s{position:relative;z-index:3;pointer-events:auto;display:grid;grid-template:"t" auto "s" minmax(0,1fr) "p" auto/100%;width:100%;height:calc(100svh - 56px);min-height:620px;padding:0 0 14px;background:#0d0a08;text-align:center;color:#f7f1e3}
+.nx-s>.nx-h{grid-area:t;margin:8px 0 0;font-size:2.1rem}
+.nx-s>.nx-stage{grid-area:s;position:relative;min-height:0;overflow:hidden}
+.nx-s>.nx-panel{grid-area:p;display:flex;flex-direction:column;align-items:center;padding:0 8px;min-width:0}
+.nx-s>.nx-card{grid-area:p;align-self:start;margin:6px 12px 0;padding:14px 14px 8px;border:1px solid rgba(232,199,126,.4);border-radius:22px;background:rgba(232,199,126,.05);animation:nx-in .5s .8s both}
+.nx-s>.nx-card[hidden]{display:none}
+.nx-s>.nx-card:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.nx-s>.nx-card{animation:none}}
+.nx-s.nx-open>.nx-panel{display:none}
+.nx-s.nx-open:not(.nx-s-choose)>.nx-h{display:none}
+.nx-s.nx-open:not(.nx-s-choose){grid-template:"s" minmax(0,1fr) "p" auto/100%}
+.nx-card small{font:400 .72rem sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9f}
+.nx-card h3{margin:6px 0;font:500 2rem/1.1 'Cormorant Garamond Local','Cormorant Garamond',Georgia,serif;color:#f7f1e3}
+.nx-card p{margin:3px 0;font:600 .9rem/1.4 sans-serif;color:#f0e7d4}
+.nx-card .nx-go{margin-top:10px}
+.nx-x{display:block;margin:2px auto 0;min-height:36px;padding:6px 20px;border:0;background:none;color:#cdbf9f;font:400 .8rem sans-serif;cursor:pointer}
+.nx-stage>.nx-rest,.nx-stage>.nx-show{position:absolute;inset:0}
+.nx-stage>.nx-show{visibility:hidden}
+.nx-figure .nx-stage>.nx-show{visibility:visible}
+.nx-figure .nx-stage>.nx-rest{visibility:hidden}
+.nx-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nx-rest>i{position:absolute;left:12px;right:12px;top:0;bottom:46px}
+.nx-name{position:absolute;left:0;right:0;bottom:2px;margin:0;font:400 .8rem sans-serif;color:#cdbf9f}
+.nx-name b{display:block;font:500 1.5rem Georgia,serif;color:#f3dc9f}
+.nx-name small{display:block;font-size:.8rem}
+.nx-s button i{display:block;position:relative}
+.nx-s button{border:0;background:none;padding:0;color:#f0e7d4;cursor:pointer;font:600 .75rem/1.25 sans-serif}
+.nx-s button small{display:block;font-weight:400;color:#cdbf9f}
+.nx-s .nx-go{margin-top:8px}
+.nx-s button.nx-go{padding:14px 26px;border-radius:32px;background:linear-gradient(180deg,#f3dc9f,#E8C77E);color:#1a120a;font:700 1rem sans-serif}
+.nx-until{display:inline-block;margin:4px 0 0;padding:5px 12px;border:1px dashed #E8C77E;border-radius:20px;color:#f3dc9f;font:700 .75rem sans-serif}
+
+/* the choice */
+.nx-s-choose .nx-rest>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.nx-s-choose .nx-rest>iframe.on{opacity:1}
+.nx-s-choose .nx-rest>.nx-name{display:none}
+.nx-s-choose.nx-some:not(.nx-open) .nx-stage>.nx-show{bottom:46px}
+.nx-s-choose.nx-some:not(.nx-open) .nx-stage>.nx-rest{visibility:visible}
+.nx-s-choose.nx-some:not(.nx-open) .nx-rest>iframe{visibility:hidden}
+.nx-s-choose.nx-some:not(.nx-open) .nx-rest>.nx-name{display:block}
+.nx-signs{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:520px}
+.nx-sign{width:33.3%}.nx-sign i{height:84px}
+.nx-sign[aria-pressed=true]{color:#E8C77E}
+.nx-some .nx-sign[aria-pressed=false]{opacity:.45}
+.nx-win{margin:6px 0 0;min-height:44px;display:flex;align-items:center;justify-content:center;font:400 .8rem sans-serif;color:#cdbf9f}
+.nx-win.on a{padding:14px 24px;border-radius:32px;background:linear-gradient(180deg,#f3dc9f,#E8C77E);color:#1a120a;font:700 1rem sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(232,199,126,.35)}
+
+/* the year */
+#nx-year{min-height:0}
+.nx-s-year [hidden]{display:none!important}
+.nx-months{position:absolute;inset:4px 10px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:2px 8px}
+.nx-s .nx-m{display:flex;flex-direction:column;min-height:44px;min-width:0}
+.nx-m i{flex:1;min-height:0}
+.nx-m span{font:500 1.05rem/1.2 'Cormorant Garamond Local','Cormorant Garamond',Georgia,serif;color:#f3dc9f}
+.nx-m.on span{color:#fff;text-shadow:0 0 12px #E8C77E}.nx-m.on span::after{content:' ✦';color:#E8C77E}
+.nx-m.nx-soon small{flex:1;display:flex;align-items:center;justify-content:center}
+.nx-few{grid-template-rows:minmax(0,1fr) repeat(3,58px)}   /* the live page until the ◦ dates are allowed: the months with a date stand large */
+.nx-m.nx-soon small{flex:none;order:2}.nx-m.nx-soon{justify-content:center}.nx-m.nx-soon span{color:#cdbf9f}
+.nx-month{position:absolute;inset:0 10px;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:6px}
+.nx-month[data-n="3"],.nx-month[data-n="4"],.nx-month[data-n="5"]{grid-template-columns:1fr 1fr}
+.nx-month[data-n="3"]>:last-child,.nx-month[data-n="5"]>:last-child{grid-column:1/3}
+.nx-s .nx-run{display:flex;flex-direction:column;min-width:0;min-height:0}
+.nx-run i{flex:1;min-height:0}
+.nx-run b{font:500 1.5rem/1.1 Georgia,serif;color:#f3dc9f}
+.nx-run span{font-size:.85rem}
+.nx-run:disabled{cursor:default;color:#cdbf9f}
+.nx-run[aria-pressed=true] b{color:#fff;text-shadow:0 0 14px #E8C77E}.nx-run[aria-pressed=true] span::before{content:'✓ '}
+.nx-none{align-self:center;font:500 1.5rem Georgia,serif;color:#f3dc9f}
+.nx-nav{display:flex;align-items:center;justify-content:center;gap:10px}
+.nx-s .nx-nav button{min-width:56px;min-height:44px;font-size:.9rem;color:#E8C77E}.nx-s .nx-nav button[data-to="1"],.nx-s .nx-nav button[data-to="-1"]{font:500 2rem/1 Georgia,serif}
+.nx-have{margin:0;min-height:1.2em;font:600 .8rem/1.2 sans-serif;color:#f0e7d4}
+/* the choice at the heart and the attentiometer */
+.nx-takes{position:relative;z-index:4;text-align:center}.nx-takes[hidden]{display:none}
+.nx-takes .nx-go{margin:4px 0 2px;padding:12px 22px;font-size:1rem}.nx-takes .nx-have{display:block}
+.nx-take[aria-pressed=true]{background:none;color:#f3dc9f;box-shadow:inset 0 0 0 1px #E8C77E}
+.nx-clubs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:560px}
+.nx-club i{height:96px}
+.nx-rate{font-size:.72rem;color:#cdbf9f;margin:5px 0}
+
+/* before and after */
+#chisla.nx-own,#ceni.nx-own-prices{display:block;padding:0!important;min-height:0}
+#chisla.nx-own>:not(.nx-s){display:none!important}
+.nx-s-numbers .nx-rest>i{cursor:pointer;left:8px;right:8px}
+.nx-pair2{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:520px}
+.nx-ba i{height:112px}
+.nx-nums{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:520px}
+.nx-s .nx-num{min-height:44px;font:600 1.5rem Georgia,serif;color:#f3dc9f}
+.nx-num small{font:400 .72rem sans-serif}
+.nx-deal{display:flex;align-items:center;justify-content:center;gap:12px}
+.nx-deal .nx-34 i{width:170px;height:64px}
+.nx-deal p{margin:0;font:600 .75rem sans-serif}
+
+/* the prices */
+#ceni.nx-own-prices .ev-cards,#ceni.nx-own-prices .ev-h{display:none!important}
+#ceni.nx-own-prices>.ev-txt{margin:0 auto;padding:8px 12px}
+.nx-heaps{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;width:100%;max-width:560px}
+.nx-heap i{height:80px}
+.nx-heap i .nx-dust{transform:scale(var(--k,1));transform-origin:50% 100%}
+.nx-heap b{display:block}
+.nx-heap[aria-pressed=true]{color:#E8C77E}
+.nx-pcts{margin-top:6px}
+.nx-pcts .nx-num[aria-pressed=true]{color:#fff;text-shadow:0 0 14px #E8C77E}
+.nx-more{position:relative;z-index:3;text-align:center;padding:0 12px 16px}
+.nx-more summary{cursor:pointer;color:#E8C77E;font-size:.85rem;margin:10px 0;min-height:30px}
+
+/* over the form: the signs, then the form; the built words follow it */
+#form.nx-form{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:0}
+#form.nx-form>*{width:100%}
+#form.nx-form>.ev-host{order:1;max-width:560px}
+#form.nx-form>.ev-txt{order:2}
+.nx-head{position:relative;text-align:center;margin:0 0 8px}
+.nx-two-signs{display:flex;justify-content:center;height:40svh;min-height:240px}
+.nx-two-signs i{position:relative;flex:1;max-width:420px}
+.nx-head p{margin:0}.nx-head b{display:block;font:500 1.5rem Georgia,serif;color:#f3dc9f}.nx-head small{font:600 .75rem sans-serif;color:#f0e7d4}
+
+@media (min-width:900px){
+  .nx-s,.nx-s.nx-open:not(.nx-s-choose){grid-template:"s t" auto "s p" minmax(0,1fr)/61.8% 38.2%;padding:0;align-content:start}
+  .nx-s>.nx-h{margin-top:36px}
+  .nx-s>.nx-panel{justify-content:center;padding:0 16px 24px}
+  .nx-s>.nx-card{align-self:center;margin:0 40px 0 0}
+  .nx-s.nx-open:not(.nx-s-choose){grid-template:"s p" minmax(0,1fr)/61.8% 38.2%}
+  .nx-s.nx-open>.nx-card{grid-area:p}
+  .nx-sign{width:50%}.nx-sign i{height:110px}
+  .nx-heaps{grid-template-columns:1fr 1fr}.nx-heap i{height:150px}
+  .nx-club i{height:130px}
+  #form.nx-form{display:grid;grid-template-columns:61.8% 38.2%;align-content:start}
+  #form.nx-form>*{width:auto;min-width:0}
+  #form.nx-form>.nx-head{grid-column:1;grid-row:1/3;position:sticky;top:80px;align-self:start}
+  #form.nx-form>.ev-host{grid-column:2;grid-row:1;padding:0 16px}
+  #form.nx-form>.ev-txt{grid-column:2;grid-row:2;padding:0 16px}
+  .nx-two-signs{height:62svh}
+}
+
+/* an anchor stops under the bar, not behind it */
+#form.nx-form,#chisla.nx-own,#ceni.nx-own-prices{scroll-margin-top:0}
+
+/* a wide screen: the controls larger, their words and the choice at the right */
+@media (min-width:1000px){
+  .ev .ev-two .ev-play>.nx-takes{grid-area:4/3/9/4;align-self:start;margin-top:210px;text-align:left}
+  .ev .ev-two #attentiometer>.nx-takes{margin-top:110px}
+  .ev .ev-two .ev-play>.ev-step,.ev .ev-two .ev-play .ev-say{position:relative;z-index:4}
+  #heart .heartc{transform:scale(1.27);transform-origin:50% 0}
+  #wheel .ev-ctl>:first-child{transform:scale(1.08);transform-origin:50% 0}
+  #heart .ev-ctl,#wheel .ev-ctl,#attentiometer .ev-ctl{overflow:visible}
+  #attentiometer .atm{transform:scale(1.06);transform-origin:50% 0;overflow:visible}
+  #attentiometer .atm-low{flex-direction:row;justify-content:center;gap:18px;max-width:none}
+  #attentiometer .atm-low>*{flex:none;white-space:nowrap}
+}
+@media (max-width:999px){#heart .ev-h{font-size:min(28px,7.1vw);white-space:nowrap}.nx-takes .nx-have{display:none}.nx-takes{margin-top:-6px}#heart>.nx-takes{margin-top:-18px}}
+
+/* text screens */
+.nx-parent[hidden]{display:none}
+.ev .ev-choose{display:none}

@@ -1,0 +1,171 @@
+/* Pages made by builder/ (MET-3538): what stands beside the shell: doors, facts, voices, the one form. --main and --deep = the colour of the production (site.json). Every rule starts with .ev, .ev- or .ff-, so none reaches into a control. */
+@font-face{font-family:"Ev Cormorant";src:url(fonts/ny-cormorant.woff) format("woff");font-weight:300 700;unicode-range:U+20AC;font-display:swap}   /* only the sign €, which the letter of the home lacks */
+a.ev-name{display:flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none}
+.ev-d{display:block}.ev-when:empty{display:none}
+.ev-more .ev-txt{max-width:680px}
+.ev-quote{display:block;margin:12px auto 0;max-width:34em;font:500 20px/1.35 var(--serif);color:#fff0c8;text-wrap:balance}
+.ev-quote small{display:block;margin-top:4px;font:400 13.5px/1.4 var(--sans);color:var(--soft)}
+.ev-more .ev-quote{margin-top:26px;font-size:23px}
+.ev-way{display:flex;width:fit-content;align-items:center;min-height:44px;margin:6px auto 0;color:var(--main);font-size:16px}
+.ev-facts{list-style:none;margin:18px 0 0;padding:0;text-align:left}
+.ev-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--main) 26%,transparent);font-size:16px;color:#efe7d6}
+.ev-facts li:last-child{border-bottom:1px solid color-mix(in srgb,var(--main) 26%,transparent)}
+.ev-facts small{display:block;font-size:14px;color:var(--soft)}
+.ev-facts li:has(>a){padding:0}.ev-facts a{display:flex;flex:1;justify-content:space-between;align-items:baseline;gap:18px;min-height:48px;padding:13px 0;box-sizing:border-box;color:inherit;text-decoration:none}
+.ev-facts a>span{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--main) 60%,transparent);text-underline-offset:4px}.ev-facts a small{text-decoration:none;display:inline-block;width:100%}
+.ev-facts b{flex:none;max-width:52%;font:600 23px/1.2 var(--serif);color:var(--main);text-align:right}
+/* a way to another page, while its date is ahead */
+.ev-door{margin:14px 0 0;font-size:14.5px;line-height:1.4;color:#efe7d6}
+.ev-door b{display:block;margin-bottom:8px;font:600 21px/1.3 var(--serif);color:#fff0c8}
+.ev-door span{display:block;margin-top:6px}
+.ev .ev-open .ev-door .ev-go{margin-top:0}
+.ev .ev-open .ev-second{margin-top:10px;min-height:44px;background:#0d0a08b3;border:1px solid var(--main);color:var(--main);font-size:15px}
+.ev-line-go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 22px;box-sizing:border-box;border:1px solid var(--main);border-radius:24px;color:var(--main);font:600 16px/1.25 var(--sans);text-align:center;text-decoration:none}
+.ev-host>.ev-door{margin-top:28px;text-align:center}
+.ev-foot{line-height:2}.ev-foot a{display:inline-block;padding:9px 2px}
+/* the card of the form: the parchment of the evenings, its button in the colour of the production */
+.fcard{box-sizing:border-box;max-width:520px;margin:14px auto 0;padding:22px 18px;border:1px solid rgba(232,199,126,.6);border-radius:18px;background:linear-gradient(180deg,#efe4c9,#e2d3b0);color:#2a1f16;box-shadow:0 30px 70px -30px #000,inset 0 0 0 1px rgba(138,106,46,.25)}
+.fcard *{box-sizing:border-box}
+.fcard h3{margin:0;font:600 25px/1.15 var(--serif);color:#2a1f16;text-align:center;text-wrap:balance}
+.fcard p{margin:0}
+.fcard .ff-name{margin-top:6px;font:600 19px/1.25 var(--serif);color:var(--deep);text-align:center}.fcard .ff-name+.ff-day{margin-top:2px}
+.fcard .ff-day{margin-top:6px;font:500 19px/1.3 var(--serif);color:#3d2e1e;text-align:center}
+.fcard .ff-lead,.fcard .ff-small{margin-top:8px;font-size:14px;line-height:1.45;color:#4f3f2f;text-align:center;text-wrap:balance}
+.ff-row{margin:14px 0 0;padding:0;border:0;min-width:0}
+.ff-row label,.ff-row legend{display:block;margin:0 0 5px;padding:0;font:600 14px/1.35 var(--sans);color:#5d431a}
+.ff-row i{font-style:normal;font-weight:400}
+.ff-row input:not([type=radio]),.ff-row textarea{display:block;width:100%;min-height:48px;padding:12px;border:1px solid rgba(138,106,46,.55);border-radius:10px;background:rgba(255,255,255,.6);color:#2a1f16;font:400 16px/1.3 var(--sans);outline:none}
+.ff-row textarea{min-height:92px;resize:vertical}
+.ff-row input::placeholder{color:#7d6c57}
+.ff-row input:focus,.ff-row textarea:focus{border-color:var(--deep);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 45%,transparent)}
+.fcard [aria-invalid=true]{border-color:#a3321f!important}
+.fcard .ff-wrong{margin-top:4px;font-size:14px;color:#a3321f}.fcard .ff-wrong:empty{display:none}
+.ff-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ff-pick label:last-child:nth-child(odd){grid-column:1/-1}   /* two in a row; a last one alone takes the whole row */
+.ff-pick label{position:relative;margin:0}
+.ff-pick input{position:absolute;opacity:0;inset:0;margin:0}
+.ff-pick span{display:flex;align-items:center;justify-content:center;height:100%;min-height:48px;padding:8px 14px;box-sizing:border-box;overflow-wrap:anywhere;border:1px solid rgba(138,106,46,.5);border-radius:10px;background:rgba(255,255,255,.45);font-weight:500;text-align:center;color:#2a1f16;cursor:pointer}
+.ff-pick input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff5d6}
+.ff-pick input:focus-visible+span{outline:2px solid var(--deep);outline-offset:2px}
+.ff-tick{display:grid;grid-template-columns:22px 1fr;gap:0 10px;margin-top:14px;font-size:15px;line-height:1.45;color:#4a3b2c}
+.ff-tick input{width:22px;height:22px;margin:11px 0 0;accent-color:var(--deep)}
+.ff-tick label{padding:11px 0}
+.ff-tick span{grid-column:2}
+.fcard a:not(.ff-go){color:var(--deep)}
+.ff-tick a,.ff-small a{display:inline-block;padding:12px 0}
+.ff-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fcard .ff-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:16px;padding:8px 20px;border:0;border-radius:27px;background:linear-gradient(120deg,color-mix(in srgb,var(--deep) 72%,#000),var(--deep));color:#fff5d6;font:600 17px/1.2 var(--sans);text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -14px #2a1f16}
+.fcard .ff-go:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.fcard .ff-go[disabled]{opacity:.6}
+.fcard .ff-go[hidden],.fcard [hidden]{display:none}
+.fcard .ff-status{margin-top:10px;font-size:15px;text-align:center;color:#3d2e1e}.fcard .ff-status:empty{display:none}.fcard .ff-status.bad{color:#a3321f}
+/* after the sign-up */
+.ff-after{text-align:center;outline:none;scroll-margin-top:96px}
+.fcard .ff-after p{margin-top:12px;font-size:16px;line-height:1.45;color:#3d2e1e;text-wrap:balance}
+.fcard .ff-after .ff-mine{font:600 19px/1.3 var(--serif);color:var(--deep)}.ff-after .ff-mine:empty{display:none}
+.fcard .ff-letter{padding:12px;border:1px solid rgba(138,106,46,.45);border-radius:12px;background:rgba(255,255,255,.45)}.ff-letter b{display:block;overflow-wrap:anywhere}
+.ff-cal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ff-cal span{flex:1 0 100%;font:500 19px/1.3 var(--serif)}
+.ff-cal a{display:flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid currentColor;border-radius:24px;font:600 15px/1.2 var(--sans);text-decoration:none}
+.ff-after .ev-line-go{margin-top:14px;border-color:currentColor;color:var(--deep)}.ff-after .ev-door b{color:#2a1f16}.ff-after .ev-door{border-top:1px solid rgba(138,106,46,.35);padding-top:14px}
+.signed #form .ev-txt,.signed .ev-go,.signed .ev-host>.ev-door{display:none}
+/* the date is over, or the sign-up is not open */
+.ff-over{display:none;margin:0;font:500 21px/1.4 var(--serif);color:var(--ink);text-align:center}
+.ff-over a{display:inline-block;padding:10px 4px;color:var(--main)}
+.ev-off .ff-over{display:block}.ev-off .ff-shut,.ev-off #form .ev-txt{display:none}
+.ff-shut{text-align:center}.ff-shut a{color:var(--main)}.ff-shut .ff-cal{margin-top:18px}.ff-shut .ff-cal .ff-g{background:var(--main);border-color:var(--main);color:#1a120a}.ff-shut .ev-line-go{margin-top:14px}.ev-host>.ev-door+.ff-shut{margin-top:30px}.ev-door+.ff-shut .ff-big{font-size:19px;font-weight:500;color:var(--soft)}
+.ff-big{margin:0;font:600 23px/1.35 var(--serif);color:#fff0c8}
+.ev-step{display:none}
+/* a choice that may stay empty: one closed line */
+.ff-fold{margin:14px 0;border-top:1px solid rgba(138,106,46,.35);border-bottom:1px solid rgba(138,106,46,.35)}.ff-fold summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.ff-fold summary::-webkit-details-marker{display:none}.ff-fold summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}.ff-fold[open] summary::after{content:"–"}.ff-fold summary i{font-weight:400;font-style:normal}.ff-fold summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ff-fold legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ff-fold .ff-row{margin-bottom:12px}
+/* the line over a control: what tells stays, only its last sentence gives its place to the answer */
+.ev-play .ev-keep{margin-top:8px}.ev-keep:empty{display:none}.ev-play .ev-keep+.ev-line{margin-top:2px}
+@media(max-width:380px){.ev-bar .ev-name{font-size:15px}}
+@media(max-width:999px) and (max-height:759px){.ev-play .ev-keep{margin-top:3px;font-size:14.5px;line-height:1.3}}
+/* the numbers of the attentiometer get smaller with it on a phone: the place to tap stays about 44 px */
+@media(max-width:999px){.ev .atm-n::before{content:"";position:absolute;inset:-9px}
+/* and its small words stay readable: --z = how much smaller the shell made the piece */
+.ev .atm-kicker{font-size:calc(12px/var(--z,1));line-height:1;letter-spacing:.1em}.ev .atm-how{font-size:calc(14px/var(--z,1));line-height:1.3}.ev .atm-s em{font-size:calc(12px/var(--z,1))!important;line-height:1.1}.ev .atm-go span{font-size:calc(11.5px/var(--z,1));letter-spacing:.06em}.ev .atm-save span{font-size:calc(14px/var(--z,1))}}
+@media(max-width:999px) and (max-height:759px){.ev .atm-s em{font-size:calc(11px/var(--z,1))!important;letter-spacing:-.01em}}
+/* one line that the guest writes under a control */
+.ev .ev-write{width:calc(100% - 32px);max-width:460px;margin:6px auto 4px;padding:14px 16px}.ev-write b{display:block;margin-bottom:6px}.ev-write .ff-row{margin:0}.fcard .ev-frame{margin-top:8px;font:600 18px/1.3 var(--serif);color:var(--deep)}.fcard .ev-frame:empty{display:none}
+/* the seal over the thanks */
+.ff-after h3::before{content:"✦";display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 12px;border:1px solid var(--deep);border-radius:50%;color:var(--deep);font-size:24px}
+.ev-choose button,.ev-card,.ff-askgo,.ff-x,.fcard .ff-go{text-transform:none;letter-spacing:normal}   /* a theme of another site may set capitals on every button */
+/* buttons that make a choice of the form: two doors, price cards */
+.ev-choose{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px auto 0;max-width:460px}
+.ev-choose button{min-height:48px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--main) 65%,transparent);border-radius:24px;background:#0d0a08b3;color:#fff0c8;font:600 15px/1.2 var(--sans);cursor:pointer}
+.ev-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ev-card{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:14px 10px;border:1px solid color-mix(in srgb,var(--main) 45%,transparent);border-radius:14px;background:#15100c;color:#efe7d6;font:400 14px/1.35 var(--sans);text-align:center}button.ev-card{cursor:pointer}
+.ev-card b{font:600 19px/1.15 var(--serif);color:#fff0c8;text-wrap:balance}.ev-card em{margin-top:auto;font:600 25px/1.1 var(--serif);color:var(--main)}.ev-card em small{display:block;margin-top:2px;font:400 13px/1.3 var(--sans);color:var(--soft)}.ev-card i{font-style:normal;color:var(--soft);text-wrap:balance}
+.ev-choose [aria-pressed=true],.ev-card[aria-pressed=true]{border-color:var(--main);background:color-mix(in srgb,var(--main) 24%,#0d0a08);box-shadow:inset 0 0 0 1px var(--main)}
+.ev-choose button:focus-visible,.ev-card:focus-visible{outline:2px solid #fff5d6;outline-offset:3px}
+.ev-seat{margin:18px 0 0;font:600 21px/1.3 var(--serif);color:#fff0c8;text-wrap:balance}
+.ev-holds{margin:16px auto 0;max-width:34em;text-align:left}.ev-holds[hidden],.ev-holds [hidden]{display:none}.ev-holds h3{margin:0;font:600 20px/1.3 var(--serif);color:var(--main);text-align:center}.ev-holds h3 b{font-weight:600}
+.ev-holds ul{list-style:none;margin:8px 0 0;padding:0}.ev-holds li{padding:9px 0 9px 26px;border-top:1px solid color-mix(in srgb,var(--main) 26%,transparent);position:relative;font-size:16px}.ev-holds li::before{content:"✓";position:absolute;left:2px;color:var(--main)}.ev-holds small{display:block;font-size:14px;color:var(--soft)}
+.ev-more .ev-txt>.ev-go{margin-top:18px;min-height:52px;padding:0 26px;border-radius:26px;font-size:17px}.ev-more .ev-go+.ev-for{margin-top:18px}
+/* the way chosen on the cards, said again in the form · the question · the window · links after the sign-up */
+.ff-way{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;border-top:1px solid rgba(138,106,46,.35);border-bottom:1px solid rgba(138,106,46,.35);font-size:15px;color:#4a3b2c}.ff-way b{flex:1;color:#2a1f16}.ff-way a{display:inline-flex;align-items:center;min-height:48px}.ff-way .ff-wrong{flex:1 0 100%}
+.fcard .ff-ask{margin-top:8px;font-size:15px;text-align:center;color:#4a3b2c}.ff-ask a,.ff-askgo{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:var(--deep);font:600 15px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ff-asking{display:flex;flex-direction:column}.ff-asking>*{order:3}.ff-asking>h3{order:1}.ff-asking>.ff-row:has(textarea){order:2}.fcard .ff-asking :is(.ff-ask,.ff-lead,.ff-way),.ff-asking :is(.ff-fold,fieldset),.ff-asking>.ff-day{display:none}
+.ff-win{width:min(560px,100vw);max-width:none;max-height:100dvh;margin:auto;padding:0;border:0;background:none;overflow:auto;overscroll-behavior:contain}.ff-win::backdrop{background:#0d0a08e0}.ff-win .fcard{max-width:none;margin:0;padding-top:52px}
+.ff-x{position:absolute;z-index:1;right:8px;top:6px;width:48px;height:48px;border:0;background:none;color:#5d431a;font:400 30px/1 var(--sans);cursor:pointer}.ff-x:focus-visible{outline:2px solid #5d431a}
+.fcard h4{margin:20px 0 0;font:600 21px/1.25 var(--serif);color:#2a1f16}.ff-media{list-style:none;margin:8px 0 0;padding:0;text-align:left}.ff-media a{display:block;min-height:48px;padding:10px 0;border-top:1px solid rgba(138,106,46,.35);font-size:16px;line-height:1.35}.ff-media small{display:block;font-size:14px;color:#4f3f2f}
+/* a sign-up that is shut: the foot fills the rest of the window, no empty half screen */
+.ev #form.ev-scr:has(.ff-shut){min-height:calc(100vh - 120px);padding-bottom:36px}
+/* one family with the home (measured there, 825c435): gold titles without a second colour, its bar and its button. The colour of the production stays in dates, links, buttons, cards and the controls */
+.ev .ev-h{color:var(--gold)}.ev .ev-h em{font-style:normal;color:inherit}
+.ev .ev-bar{height:var(--barh);padding:0 18px;background:rgba(13,10,8,.94);border-bottom-color:rgba(232,199,126,.22)}
+.ev .ev-bar .ev-go{min-height:44px;padding:0 16px;background:#e8c77e;font-size:12.8px;box-shadow:0 6px 18px -8px rgba(232,199,126,.8)}
+@media(min-width:1000px){.ev:not(.ev-in){--barh:63px}.ev .ev-bar{padding:0 max(64px,calc((100vw - 1400px)/2))}.ev .ev-h{font-size:44.8px}.ev .ev-open .ev-h{font-size:clamp(48px,4.8vw,62px)}.ev .ev-open,.ev .ev-guide{padding-left:max(44px,calc((100vw - 1400px)/2 - 20px))}}
+/* the guide on a phone: the photo first, whole and free, the words begin under it */
+@media(max-width:999px){
+  .ev .ev-guide{min-height:0;padding:var(--barh) 0 28px;justify-content:flex-start}
+  .ev .ev-guide .ev-pic{position:relative;inset:auto;top:0;height:min(100vw,58svh);object-position:50% 8%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .ev .ev-guide::after{display:none}.ev .ev-guide .ev-txt{margin-top:6px}
+}
+/* a wide screen: the words left as on the opening and at the guide, the control right and as high as the window */
+@media(min-width:1000px){
+  .ev .ev-two .ev-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(640px,54vw)) minmax(0,1fr);grid-template-rows:auto 9vh auto auto auto auto auto 1fr auto;column-gap:20px;justify-items:stretch;min-height:100vh;box-sizing:border-box;padding:calc(var(--barh) + 12px) max(64px,calc((100vw - 1400px)/2)) 12px;text-align:left}   /* as on the home: the title in the middle over the control, the words left of it on the edge of the name in the bar; what the tap brings stands right of it, „Нататък“ under it */
+  .ev .ev-two .ev-play>.ev-txt{display:contents}.ev .ev-two .ev-play .ev-h{grid-area:1/1/2/-1;text-align:center}
+  .ev .ev-two .ev-play .ev-trail{grid-area:3/3;font-size:16px}.ev .ev-two .ev-play .ev-keep{grid-area:3/1/5/2}.ev .ev-two .ev-play .ev-line{display:contents}.ev .ev-two .ev-play .ev-line .ev-p{grid-area:5/1;margin-top:8px}.ev .ev-two .ev-play .ev-say{grid-area:4/3/9/4;align-self:start}.ev .ev-two .ev-play .ev-step{grid-area:4/3/9/4;align-self:start}
+  .ev .ev-two .hrt-book{display:none}.ev .ev-two .ev-step{display:block;margin:0;font:500 23px/1.35 var(--serif);color:#fff0c8}.ev-step b{display:block;font-size:28px;line-height:1.2;font-weight:600;color:var(--main)}   /* the words of a step of the heart: beside it */
+  .ev .ev-two .ev-play>.ev-down{grid-area:9/2;justify-self:center;margin:0;font-size:17px}
+  .ev .ev-two .ev-play>.ev-write{grid-area:4/3/9/4;align-self:end;margin:0 0 24px;width:100%}
+  .ev .ev-two .ev-play>.ev-ctl{grid-area:2/2/9/3;align-self:start;max-width:none;margin:0}
+  .ev-two .ev-play .ev-p,.ev-two .ev-play .ev-say{margin-left:0;margin-right:0;max-width:none;text-wrap:pretty}
+  .ev .ev-two .ev-play .ev-say{min-height:0;font-size:25px;line-height:1.3}.ev .ev-two .ev-play .ev-say:not(:empty)+.ev-p{visibility:visible}   /* room for both: the answer comes right of the control, the line stays */
+  .ev-two .ev-play .ev-p{font-size:19.5px;line-height:1.45;color:#efe7d6}
+}
+/* a short phone: the words stand on the dark, the face stays free */
+@media(max-width:999px) and (max-height:759px){
+  .ev .ev-open .ev-pic{top:calc(-1*var(--raise,0%));height:calc(100% + var(--raise,0%)*.76)}   /* picture.raise: a face low in the painting comes above the title */
+  .ev .ev-open .ev-h{font-size:32px}.ev .ev-open .ev-p{font-size:15px}.ev .ev-open .ev-when{margin-top:8px;font-size:18px}.ev .ev-open .ev-go{margin-top:10px;min-height:46px}.ev-door{margin-top:8px}.ev-open .ev-for{font-size:13.5px}
+  .ev-open .ev-choose{margin-top:8px}.ev-open .ev-choose button{font-size:14px}
+  .ev .ev-open::after{background:linear-gradient(#0d0a0866 0,#0d0a0800 14%,#0d0a0800 24%,#0d0a08d9 50%,#0d0a08 90%)}
+  .ev .ev-with-door::after{background:linear-gradient(#0d0a0866 0,#0d0a0833 14%,#0d0a08cc 30%,#0d0a08f2 70%)}
+}
+@media(min-width:1000px){.ev-choose{margin-left:0}.ev-more .ev-choose{margin-left:auto}.ev .ev-more .ev-txt:has(.ev-cards){max-width:980px}.ev-cards{grid-template-columns:repeat(4,1fr)}.ev-open .ev-door .ev-go{width:max-content}.ev-guide :is(.ev-quote,.ev-way){margin-left:0}}
+/* while a free evening leads, its button stands in the bar; when its time is over it leaves and the page's own button comes */
+.ev-bar .ev-go[data-until]+.ev-go,.ev-bar .ev-go[data-lead]+.ev-go{display:none}
+.ev-host>.ev-door+.fcard{margin-top:26px}
+/* inside another site: no bar, so no room for it */
+.ev.ev-in{--barh:12px}.ev-in .ev-scr{scroll-margin-top:0}
+/* the goal card: what the controls above chose, as the server names it (builder/goal.js) */
+.ff-picks{margin:14px 0 0}
+.ff-picks div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid rgba(138,106,46,.3)}
+.ff-picks dt{font:600 14px/1.35 var(--sans);color:#5d431a}.ff-picks dd{margin:0;font:600 19px/1.25 var(--serif);text-align:right;color:#2a1f16}
+.fcard .ff-say,.fcard .ff-done{margin-top:12px;text-align:center;color:#3d2e1e;overflow-wrap:anywhere}
+/* the Path: one agent, one screen, the painting whole (builder/path.js) */
+.ev-pt-say{gap:18px;padding-left:20px;padding-right:20px}
+.ev-pt-stand,.ev-pt-agent{padding-left:16px;padding-right:16px}
+.ev-pt-stages{list-style:none;margin:16px 0 8px;padding:0;width:100%;max-width:420px;counter-reset:s;text-align:left}
+.ev-pt-stages li{counter-increment:s;display:flex;align-items:baseline;gap:12px;padding:9px 2px;border-bottom:1px solid color-mix(in srgb,var(--main) 22%,transparent);color:var(--soft);font:500 19px/1.25 var(--serif)}
+.ev-pt-stages li::before{content:counter(s);min-width:1.2em;color:var(--main)}
+.ev-pt-stages li small{margin-left:auto;font:400 13px/1.3 var(--sans);color:var(--main)}
+.ev-pt-stages li.done,.ev-pt-stages li.now{color:#f7f1e3}
+.ev .ev-pt-agent{min-height:100svh;padding-left:0;padding-right:0;justify-content:flex-start}
+.ev-pt-art{margin:0 0 14px;width:100%}
+.ev-pt-art img{display:block;width:100%;height:auto;max-height:calc(100svh - var(--barh));object-fit:contain}   /* whole, and as large as the window lets it be */
+.ev-pt-art figcaption{padding:6px 14px 0;font:400 12.5px/1.4 var(--sans);color:var(--soft)}

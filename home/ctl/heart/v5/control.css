@@ -1,0 +1,33 @@
+/* Heart · controls/heart/v5 · the light is drawn on one canvas; the words and the five places to tap lie over it as text. The ground is transparent. --t0..--t3 = the four tones of the data. */
+.heartc { --word: color-mix(in srgb, var(--t1) 45%, var(--t2)); position: relative; width: 100%; overflow: clip; text-align: center; color: var(--t3); font-family: 'Control Cormorant 2', 'Cormorant Garamond', Georgia, serif; -webkit-user-select: none; user-select: none; }
+.heartc, .heartc *, .heartc *::before, .heartc *::after { box-sizing: border-box; }
+.heartc :is(h2, h3, p, canvas, button) { margin: 0; }
+.heartc .hrt-cv { position: absolute; left: 0; top: 0; width: 100%; display: block; pointer-events: none; -webkit-mask: linear-gradient(#000 84%, transparent 98%); mask: linear-gradient(#000 84%, transparent 98%); }
+.heartc .hrt-title { position: absolute; left: 0; right: 0; padding: 0 10px; font-size: 33px; line-height: 36px; font-weight: 600; color: var(--word); white-space: pre-line; }
+
+/* the five seals: 56 px to tap, the ring of light is drawn, the name is part of the button */
+.heartc .hrt-seal { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: none; appearance: none; color: color-mix(in srgb, var(--t2) 30%, var(--t3)); font: 600 21px/56px 'Control Cormorant 2', 'Cormorant Garamond', Georgia, serif; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.heartc .hrt-seal b { display: block; font-weight: 600; transition: transform .5s, color .5s; }
+.heartc .hrt-seal span { position: absolute; left: 50%; top: 50%; height: 44px; padding: 9px 8px; font-size: 19px; line-height: 26px; white-space: nowrap; transition: color .5s; }
+.heartc .hrt-seal.on, .heartc .hrt-seal.on span { color: var(--t3); }
+.heartc .hrt-seal.on b { transform: scale(1.25); }
+.heartc .hrt-seal:focus { outline: 0; }
+.heartc .hrt-seal:focus-visible b { outline: 2px solid var(--t1); outline-offset: -8px; border-radius: 50%; }
+
+/* the words under the heart */
+.heartc .hrt-how { position: absolute; left: 0; right: 0; padding: 0 10px; font: 16px/20px Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+.heartc .hrt-book { position: absolute; left: 0; right: 0; padding: 0 10px; }
+.heartc .hrt-book h3 { font-size: 36px; line-height: 42px; font-weight: 600; color: var(--word); }
+.heartc .hrt-book p { margin-top: 3px; font-size: 22px; line-height: 30px; font-weight: 600; }
+.heartc .hrt-book.in > * { animation: hrtin .6s both; }
+.heartc .hrt-book.in > p { animation-delay: .1s; }
+@keyframes hrtin { from { opacity: 0; transform: translateY(5px); } }
+.heartc .hrt-go { position: absolute; left: 50%; min-width: 240px; height: 44px; padding: 0 16px; transform: translateX(-50%); border: 0; background: none; appearance: none; color: var(--t2); font: 600 19px/40px 'Control Cormorant 2', 'Cormorant Garamond', Georgia, serif; white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.heartc .hrt-go.show { opacity: 1; visibility: visible; }
+.heartc .hrt-go:focus-visible { outline: 2px solid var(--t1); border-radius: 8px; }
+.heartc .hrt-go i { position: absolute; left: 14%; right: 14%; bottom: 4px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--t1) 30%, var(--t3)); transform: scaleX(0); transform-origin: 0 50%; }
+.heartc .hrt-go.run i { animation: hrtread var(--read, 2s) linear forwards; }
+@keyframes hrtread { to { transform: scaleX(1); } }
+.heartc .hrt-next { position: absolute; left: 50%; width: min(366px, 100% - 24px); transform: translateX(-50%); font-size: 16.5px; line-height: 22px; font-weight: 600; color: color-mix(in srgb, var(--t2) 66%, transparent); }
+@media (prefers-reduced-motion: reduce) { .heartc :is(*, *::before, *::after) { animation: none !important; transition: none !important; } }
+.heartc.still :is(*, *::before, *::after) { animation: none !important; transition: none !important; }

@@ -4,7 +4,7 @@
      set takes the same keys, and level: '' or the id of a sphere, asleep: true while a card lies over the control. won = all won ids; a new one flies to its place.
    options: still: true (no motion) · auto: false (it does not play by itself) · height, scale: numbers or functions (the free height of the window; a smaller piece when that is short)
    out: control:pick {control, id, label, value} · control:change {control, level} or {control, landed} for a line or a count that the page keeps
-   The piece is drawn by holo.js (WebGL2), the dust by play.js, the look comes from controls/_look/v1. Here are the choice, the taps, the needle, the levels, the turn under the finger, the sleep.
+   The piece is drawn by holo.js (WebGL2), the dust by play.js, the look comes from controls/look/v1. Here are the choice, the taps, the needle, the levels, the turn under the finger, the sleep.
    2: the heart of two halves; 4: the first sphere comes forward; 8: the second. After the first card of the four the eight lights up as the next step. A tap on the middle goes back to the two.
    The word: only one, the large one on the lower arc, and it names the sign where the needle is; the mouse and the keyboard draw the needle to their sign. box.dataset.word = the word that stands now.
    The needle is a weight on a spring: at rest it goes round, sign after sign; on a pick it swings past, trembles and settles before the sign, never over it.
@@ -18,7 +18,7 @@
   function load() {   // everything the control needs, once for a page; what the page has put in by itself is not asked for again
     var M = mountMettamer; return parts || (parts = Promise.all([
       new Promise(function (ok) { if (document.querySelector('[data-mettamer-css]')) return ok(); var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HERE + 'control.css'; l.setAttribute('data-mettamer-css', ''); l.onload = l.onerror = ok; document.head.appendChild(l); }),
-      script(HERE + '../../_look/v1/look.js', function () { return window.ControlLook; }).then(function () { return Promise.all([script(HERE + 'play.js', function () { return M.play; }), window.ControlLook.font()]); }).then(function () { return script(HERE + 'holo.js', function () { return M.holo; }); })
+      script(HERE + '../../look/v1/look.js', function () { return window.ControlLook; }).then(function () { return Promise.all([script(HERE + 'play.js', function () { return M.play; }), window.ControlLook.font()]); }).then(function () { return script(HERE + 'holo.js', function () { return M.holo; }); })
     ]));
   }
   window.mountMettamer = function (host, data, options) {

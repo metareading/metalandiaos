@@ -157,7 +157,7 @@
 
   /* golden dust over the opening; no 3D = the painting alone */
   function dust(box) {
-    script(CTL + '_look/v2/dust.js').then(function () {
+    script(CTL + 'look/v2/dust.js').then(function () {
       var cv = el('canvas', 'ev-dust'); cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv); var D = window.DustV2(cv, { maxDpr: 2, nearZ: .5, tones: E.tones }); if (!D) return cv.remove();
       var n = 900, pos = new Float32Array(n * 3), light = new Float32Array(n), size = new Float32Array(n), tone = new Float32Array(n), i, seen = true, raf = 0, R = Math.random;
       for (i = 0; i < n; i++) { pos[i * 3] = (R() - .5) * 9; pos[i * 3 + 1] = (R() - .5) * 6; pos[i * 3 + 2] = (R() - .5) * 3; light[i] = .14 + 1.1 * Math.pow(R(), 2.6); size[i] = .008 + .012 * R() + (R() > .985 ? .02 : 0); tone[i] = 1 + 1.8 * R(); }

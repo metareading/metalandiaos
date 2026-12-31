@@ -1,4 +1,4 @@
-/* controls/_look/v2/dust.js · one small engine for form made of light grains · WebGL2, no library · MET-2667, 26.12.2026
+/* controls/look/v2/dust.js · one small engine for form made of light grains · WebGL2, no library · MET-2667, 26.12.2026
    One file for wheel, heart and attentiometer: the engine, the letter, the reader of points. A plain script: window.DustV2 (and window.Dust, when that name is free).
    The API is in README.md. The ground is transparent: the host gives the black, or a film. The colours are data: four tones from ember to white. */
 (function () {
@@ -151,7 +151,7 @@
     D.resize(); D.camera({ eye: [0, 0, 6], at: [0, 0, 0] }); return D;
   }
 
-  // ── files, points, signs, the letter. Dust.files['_look/signs/goal.i16'] = 'data:…;base64,…' or an ArrayBuffer takes the place of any file
+  // ── files, points, signs, the letter. Dust.files['look/signs/goal.i16'] = 'data:…;base64,…' or an ArrayBuffer takes the place of any file
   var signs = {}, font = null;
   Dust.version = 'v2'; Dust.TONES = TONES; Dust.tint = tint; Dust.model = model; Dust.mul = mul; Dust.files = {}; Dust.motion = matchMedia('(prefers-reduced-motion: reduce)');
   Dust.bytes = function (url, key) {
@@ -162,10 +162,10 @@
     var a = new Int16Array(buffer), k = columns || 5, s = 1/(scale || 8192), n = Math.floor(a.length/k), raw = new Float32Array(n*k), P = new Float32Array(n*3), T = new Float32Array(n), L = new Float32Array(n), i, j;
     for (i = 0; i < n*k; i++) raw[i] = a[i]*s; for (i = 0; i < n; i++) { for (j = 0; j < 3; j++) P[i*3+j] = raw[i*k+j]; T[i] = k > 3 ? raw[i*k+3] : 1; L[i] = k > 4 ? raw[i*k+4] : 1; }
     return { n: n, pos: P, tone: T, light: L, raw: raw }; };
-  Dust.sign = function (name) { return signs[name] || (signs[name] = Dust.bytes(HERE + 'signs/' + name + '.i16', '_look/signs/' + name + '.i16').then(function (b) { return Dust.points(b, 5); }).catch(function (e) { delete signs[name]; throw e; })); };
+  Dust.sign = function (name) { return signs[name] || (signs[name] = Dust.bytes(HERE + 'signs/' + name + '.i16', 'look/signs/' + name + '.i16').then(function (b) { return Dust.points(b, 5); }).catch(function (e) { delete signs[name]; throw e; })); };
   Dust.letter = 'Control Cormorant 2';
   Dust.font = function () {   // Cormorant Garamond (OFL), 300 to 700, upright and italic, with even numerals; without it the page's serif stands
     return font || (font = Promise.all([['cormorant.woff', {}], ['cormorant-italic.woff', { style: 'italic' }], ['numerals.ttf', { unicodeRange: 'U+30-39,U+2B,U+2D' }]].map(function (x) {
-      return Dust.bytes(HERE + x[0], '_look/' + x[0]).then(function (b) { x[1].weight = '300 700'; return new FontFace(Dust.letter, b, x[1]).load(); }).catch(function () { return null; }); })).then(function (all) { all.forEach(function (f) { if (f) document.fonts.add(f); }); })); };
+      return Dust.bytes(HERE + x[0], 'look/' + x[0]).then(function (b) { x[1].weight = '300 700'; return new FontFace(Dust.letter, b, x[1]).load(); }).catch(function () { return null; }); })).then(function (all) { all.forEach(function (f) { if (f) document.fonts.add(f); }); })); };
   window.DustV2 = Dust; if (!window.Dust) window.Dust = Dust;
 })();

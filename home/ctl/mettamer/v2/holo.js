@@ -1,6 +1,6 @@
 /* mettamer/v2 (v1, and the word on the lower arc also follows the needle, MET-3538 · from the home r4, 15245fb · MET-3456 · MET-2667)
    The Метамер as a hologram in true 3D (MET-3456 · 25.12): an old bronze bowl throws up a disc of golden light with the heart, the four and the eight.
-   Plain WebGL2, no library. control.js says what is chosen, this file draws it. Reliefs come from the bake (atlas.webp), bronze and room light from controls/_look; the bodies are turned here from their profiles. One light, one metal, one ramp of gold from the ground #0D0A08 to #E8C77E. */
+   Plain WebGL2, no library. control.js says what is chosen, this file draws it. Reliefs come from the bake (atlas.webp), bronze and room light from controls/look; the bodies are turned here from their profiles. One light, one metal, one ramp of gold from the ground #0D0A08 to #E8C77E. */
 (function () {
   'use strict';
   var PI = Math.PI, TAU = PI * 2, DS = 5.5, TILT = 10 * PI / 180, IN4 = { 12: -45, 1: 45, 9: 135, 4: 225 }, OUT8 = { 3: 0, 8: 45, 6: 90, 11: 135, 2: 180, 10: 225, 7: 270, 5: 315 };

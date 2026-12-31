@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   if (window.mountHeart) return;
-  var HERE = ((document.currentScript || {}).src || '').replace(/[^\/]*$/, ''), LOOK = HERE + '../../_look/v2/', parts = null;
+  var HERE = ((document.currentScript || {}).src || '').replace(/[^\/]*$/, ''), LOOK = HERE + '../../look/v2/', parts = null;
   var TICK = 3.4, WHOLE = 4.4, DIST = 6.2, SN = 24000, tau = Math.PI * 2;   // seconds on a step, on the last one; the eye; rows of a sign
   var SEAL = [[0, 1.66], [1.57, -.13], [.68, -1.12], [-.68, -1.12], [-1.57, -.13]], NAME = [[0, 31], [-8, 40], [25, 31], [-25, 31], [8, 40]], MARK = ['I', 'II', 'III', 'IV', 'V'];
   var SIGN = { goal: [0, -.06, .92], monster: [0, -.02, 1.08], guide: [-.04, -.10, .90], plan: [0, .06, .86], act: [-.06, .02, .92] };   // where each stands and how large

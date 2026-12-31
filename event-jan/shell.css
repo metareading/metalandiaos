@@ -1,6 +1,6 @@
 /* Event page · shell look (MET-3498). Black, golden dust, the letter of the home. Every rule starts with .ev-, so no rule reaches into a control. */
-@font-face{font-family:"Ev Cormorant";src:url(../home/ctl/_look/v2/cormorant.woff) format("woff");font-weight:300 700;font-display:swap}
-@font-face{font-family:"Ev Cormorant";src:url(../home/ctl/_look/v2/numerals.ttf);font-weight:300 700;unicode-range:U+30-39,U+2B,U+2212;font-display:swap}
+@font-face{font-family:"Ev Cormorant";src:url(../home/ctl/look/v2/cormorant.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Ev Cormorant";src:url(../home/ctl/look/v2/numerals.ttf);font-weight:300 700;unicode-range:U+30-39,U+2B,U+2212;font-display:swap}
 .ev{--gold:#E8C77E;--ink:#F0EBE0;--soft:#d9d0bd;--main:#E8C77E;--fill:linear-gradient(120deg,color-mix(in srgb,var(--main) 62%,#fff),var(--main) 55%,color-mix(in srgb,var(--main) 86%,#3a2010));--serif:"Ev Cormorant",Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;--barh:56px;margin:0;background:#0d0a08;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 .ev-root{overflow-x:clip}
 .ev-root *,.ev-bar *{box-sizing:border-box}

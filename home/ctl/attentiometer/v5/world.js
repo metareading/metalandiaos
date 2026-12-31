@@ -1,5 +1,5 @@
 /* Attentiometer · v5 · world.js · the walk to the mountain inside the arch of light · MET-2667
-   Two numbers run the whole world: val 0..4 (the value, eased) and act[0..4] (how much each scene is there, eased). Drawn by _look/v2/dust.js; the mountain, the dawn and the storm are fine dust
+   Two numbers run the whole world: val 0..4 (the value, eased) and act[0..4] (how much each scene is there, eased). Drawn by look/v2/dust.js; the mountain, the dawn and the storm are fine dust
    laid on real forms (Layers), so they keep the richness of the still picture and still move with the view. Points: points.bin, made by make/bake.py. */
 (function () {
   'use strict';

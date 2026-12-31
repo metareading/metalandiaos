@@ -6,7 +6,7 @@
      set takes the same keys, and action: id · level: value · play: true or false · asleep: true while a card lies over the control.
    options: still: true (no motion) · auto: false (it does not play by itself) · film: true (only the arch and the world, no words, no buttons; set() drives it)
    out: control:pick {control, id, label, value} = a value is saved for an action · control:change {control, id, level, by: 'tap' | 'walk' | 'set'} = what is shown now; nothing is saved
-   The world is drawn by world.js and _look/v2/dust.js. Reduced motion: one still picture for each choice. Without 3D: ready pictures in still/. The control sleeps off the screen. */
+   The world is drawn by world.js and look/v2/dust.js. Reduced motion: one still picture for each choice. Without 3D: ready pictures in still/. The control sleeps off the screen. */
 (function () {
   'use strict';
   if (window.mountAttentiometer) return;
@@ -15,7 +15,7 @@
   function load() {   // everything the control needs, once for a page; what the page has put in by itself is not asked for again
     return parts || (parts = Promise.all([
       new Promise(function (ok) { if (document.querySelector('[data-attentiometer-css]')) return ok(); var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HERE + 'control.css'; l.setAttribute('data-attentiometer-css', ''); l.onload = l.onerror = ok; document.head.appendChild(l); }),
-      script(HERE + '../../_look/v2/dust.js', function () { return window.DustV2; }).then(function () { return window.DustV2.font(); }), script(HERE + 'world.js', function () { return mountAttentiometer.world; })
+      script(HERE + '../../look/v2/dust.js', function () { return window.DustV2; }).then(function () { return window.DustV2.font(); }), script(HERE + 'world.js', function () { return mountAttentiometer.world; })
     ]).catch(function (e) { parts = null; throw e; }));
   }
   window.mountAttentiometer = function (host, data, options) {

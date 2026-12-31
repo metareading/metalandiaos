@@ -30,7 +30,7 @@
   function load() {   // once for a page; what the page has put in by itself is not asked for again
     return parts || (parts = Promise.all([
       new Promise(function (ok) { if (document.querySelector('[data-wheel-css]')) return ok(); var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HERE + 'control.css'; l.setAttribute('data-wheel-css', ''); l.onload = l.onerror = ok; document.head.appendChild(l); }),
-      script(HERE + '../../_look/v2/dust.js', function () { return window.DustV2; }).then(function () { return Promise.all([window.DustV2.bytes(HERE + 'masks.bin', 'wheel/masks.bin'), window.DustV2.font()]); }).then(function (r) { return grains(r[0]); })
+      script(HERE + '../../look/v2/dust.js', function () { return window.DustV2; }).then(function () { return Promise.all([window.DustV2.bytes(HERE + 'masks.bin', 'wheel/masks.bin'), window.DustV2.font()]); }).then(function (r) { return grains(r[0]); })
     ]).then(function (r) { return r[1]; }).catch(function (e) { parts = null; throw e; }));
   }
   function grains(buf) {   // 4 bytes a grain: x 10 bits, y 11, z 6, light 5 (make/pack-masks.py); a breath of chance hides the steps

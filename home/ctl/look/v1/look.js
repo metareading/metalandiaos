@@ -1,6 +1,6 @@
-/* controls/_look/v1 · what all controls share: one gold, one ground, the light of one room, one old bronze, one letter; the loader, the start of WebGL, „may it move“.
+/* controls/look/v1 · what all controls share: one gold, one ground, the light of one room, one old bronze, one letter; the loader, the start of WebGL, „may it move“.
    A plain script: window.ControlLook. A control loads it by itself. Files come by relative address (fetch → blob → bitmap, so a texture is allowed in a sandboxed frame);
-   ControlLook.files['_look/tile.webp'] = 'data:…' takes the place of any file. */
+   ControlLook.files['look/tile.webp'] = 'data:…' takes the place of any file. */
 (function () {
   'use strict';
   if (window.ControlLook) return;
@@ -19,7 +19,7 @@
     // the one letter (Cormorant Garamond, OFL), weight 300 to 700; without it the page's serif stands
     font: function () {
       return font || (font = Promise.resolve().then(function () {
-        var u = L.url(HERE, '_look/cormorant.woff'); if (/^data:/.test(u)) return 'url(' + u + ')';
+        var u = L.url(HERE, 'look/cormorant.woff'); if (/^data:/.test(u)) return 'url(' + u + ')';
         return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); });
       }).then(function (d) { var f = new FontFace(L.letter, d, { weight: '300 700' }); return f.load().then(function () { document.fonts.add(f); }); }).catch(function () {}));
     },
@@ -32,7 +32,7 @@
     texture: function (gl, src, o) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!o.pre); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); return L.filters(gl, t, o); },
     filters: function (gl, t, o) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, o.rep ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, o.rep === 2 ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (o.mip) { gl.generateMipmap(gl.TEXTURE_2D); var x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); } gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, o.mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; },
     // the skin of old bronze (slope x, slope y, metal; it repeats) and the light of the room (five rows, from sharp to soft)
-    room: function (gl) { return Promise.all([L.bitmap(L.url(HERE, '_look/tile.webp')), L.bitmap(L.url(HERE, '_look/env.png'))]).then(function (i) { return { tile: L.texture(gl, i[0], { mip: 1, rep: 2 }), env: L.texture(gl, i[1], { rep: 1 }) }; }); },
+    room: function (gl) { return Promise.all([L.bitmap(L.url(HERE, 'look/tile.webp')), L.bitmap(L.url(HERE, 'look/env.png'))]).then(function (i) { return { tile: L.texture(gl, i[0], { mip: 1, rep: 2 }), env: L.texture(gl, i[1], { rep: 1 }) }; }); },
     glsl: {
       head: '#version 300 es\nprecision highp float;\n',
       // one yellow (K74): the shadows are old bronze, but every tone that reads as yellow lies on the line from the ground to #E8C77E; nothing goes past it

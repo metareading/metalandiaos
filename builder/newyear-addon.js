@@ -93,7 +93,7 @@
     }
     return out.buffer;
   }
-  function seals(D) { if (!D || !D.files) return; Object.keys(AT).forEach(function (n) { D.files['_look/signs/' + n + '.i16'] = grains(n); }); }
+  function seals(D) { if (!D || !D.files) return; Object.keys(AT).forEach(function (n) { D.files['look/signs/' + n + '.i16'] = grains(n); }); }
   (function () { var lib = window.DustV2; seals(lib); Object.defineProperty(window, 'DustV2', { configurable: true, enumerable: true, get: function () { return lib; }, set: function (v) { lib = v; seals(v); } }); })();   // before anything asks for a sign
 
   function focus(el) { if (el) el.focus({ preventScroll: true }); }

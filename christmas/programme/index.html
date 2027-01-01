@@ -645,11 +645,12 @@ const PACKAGES = [
   { id: 'course-in-person', k: 'course', col: 1, name: 'Курс, присъствено', short: 'Курс', text: 'Само курсът, присъствено' },
   { id: 'online', k: 'online', col: 0, name: 'Онлайн курс', short: 'Онлайн', text: 'Само курсът, от вкъщи' },
 ];
-/* price of one seat per package. GRID_A: Метачетене, Метатийн, Нова Жена (his words 13.12 and 18.12 MET-3520; nov2026 page). GRID_B: И4 (live page maitapp.com/i4/programa/, named packages) and Метаписане (the same four sums, staging /metapisane/programa; MET-3520 „price same as given at program“). */
+/* price of one seat per package, the same sums for every programme and the same as /newyear/. GRID_A: Метачетене, Метатийн, Нова Жена (his words 13.12 and 18.12 MET-3520; nov2026 page). GRID_B (Метаписане) and GRID_I4: his words 30.12 (MET-3456) „use the nov2026 prices for Метаписане and И4 too - lets for ease the proce for I4 is as the others - 789“; newer than the four sums of /i4/programa/ and /metapisane/programa. */
 const GRID_A = { 'retreat-12-months': 1597, retreat: 1321, 'course-in-person': 789, online: 610 };
-const GRID_B = { 'retreat-12-months': 1514, retreat: 1281, 'course-in-person': 990, online: 611 };
-const GRID_I4 = { 'retreat-12-months': 1514, retreat: 1281, 'course-in-person': 990, online: 611 };   /* И4 in gold: written by builder/build.py from builder/gold.json */
+const GRID_B = { 'retreat-12-months': 1597, retreat: 1321, 'course-in-person': 789, online: 610 };
+const GRID_I4 = { 'retreat-12-months': 1597, retreat: 1321, 'course-in-person': 789, online: 610 };   /* set by hand on his word 30.12; builder/gold.json does not write it */
 /* tag, bullets: his own pages metareading.com/koledna2026/ (Метачетене, Метаписане, Нова Жена, Метатийн) and maitapp.com/i4/ (И4). pain: live pages of the same course. */
+/* И4 date: his words 24.12 (MET-153) „I4 is the new production … starting 20-24 Jan“; place: his decision of 27.12 (MET-3538). */
 const PRODUCTIONS = {
   mr: { id: 'mr', name: MR, when: JAN, where: 'Банско или онлайн', seats: '12 места', price: GRID_A, tag: 'фокус, свобода и скоростно четене без напрежение.', pain: 'Четете много. <em>Помните малко.</em>',
     bullets: ['Фоточетене и скоростно четене', 'Упражнения за очите, паметта и концентрацията', 'Мисловни карти, целеполагане и планиране'] },
@@ -657,7 +658,7 @@ const PRODUCTIONS = {
     bullets: ['Отпушвате писането и преодолявате блокажите', 'Структура за текст: от идея до готово послание', 'Лични истории и вътрешен диалог, с повече лекота'] },
   nw: { id: 'nw', name: NW, when: FEB, where: 'Банско или онлайн', price: GRID_A, tag: 'спокойствие, присъствие и вътрешна опора.', pain: 'Не спя. Не спирам. <em>Не съм си на мястото.</em>',
     bullets: ['Истории, музика и работа с въображението', 'Практики за тялото и вниманието срещу стреса', 'Граници, грижа за себе си, партньорство и роли'] },
-  i4: { id: 'i4', name: I4, when: 'датата Ви казваме лично', where: '', price: GRID_I4, tag: 'изкуствен интелект с игри и изкуство.', pain: 'Имате мисия, <em>по-голяма от денонощието.</em>',
+  i4: { id: 'i4', name: I4, when: '20–24 януари 2027', where: 'Банско и онлайн', price: GRID_I4, tag: 'изкуствен интелект с игри и изкуство.', pain: 'Имате мисия, <em>по-голяма от денонощието.</em>',
     bullets: ['Виждате коя задача е за асистент и коя за агент', 'Асистентите ги вършат, Вие само проверявате', 'Повече време за творчество и за това, което обичате'] },
 };
 const C_MR = PRODUCTIONS.mr;

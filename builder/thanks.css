@@ -1,0 +1,15 @@
+/* The thank-you pages of builder/ (type „thanks“): only what page.css does not have. */
+.ev-thanks #form .ev-pick{display:none}
+.ev-thanks #form.ev-scr{min-height:0;padding-bottom:24px}
+.ev-thanks #form .ev-host{margin-top:8px}
+.ev-thanks .fcard.ev-now{margin-top:6px;text-align:center}
+.ev-thanks.ev-off :is(#form,.ev-play,.ev-more){display:none}   /* the evening is over: the opening says so */
+.ev-thanks .fcard .ff-cal{margin-top:16px}
+.ev-thanks .fcard .ff-letter{margin-top:10px;padding:10px;border:1px solid rgba(138,106,46,.45);border-radius:12px;text-align:center}
+.ev-thanks .fcard .ff-fold{margin:14px 0 0}
+.ev-help .ff-small{margin:0 0 10px}
+.ev-mine{font:500 21px/1.35 var(--serif);color:#fff0c8}
+.ev-more p.ev-mine{margin:12px 0 0;text-wrap:balance}
+.ev-task{margin:22px auto 0;max-width:30em;font:600 23px/1.35 var(--serif);color:var(--main);text-wrap:balance}
+.ev-play .ev-keep .ev-mine{display:block;font-size:18px}
+.ev-thanks .ev-more{padding-bottom:40px}

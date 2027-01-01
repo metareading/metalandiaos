@@ -404,8 +404,16 @@
     b.source = ['christmas-2026 · landing', days, tag, pack, more].filter(Boolean).join(' · ');
     return b;
   }
+  /* the thank-you page after the sign-up: without Метатийн, and without Метачетене alone, „За кого“ names no hero, so the link takes it from the picks (MET-3679). Метачетене with one other programme (mr+nw, mr+mw, mr+i4) takes its hero and both programmes in p= */
+  function thanks() {
+    var a = $('.ff-on'); if (!a) return;
+    if (!a.dataset.own) a.dataset.own = a.getAttribute('href');
+    var c = P.filter(function (p) { return has(p.id); }), other = c.length && !has('mt') && !(has('mr') && c.length === 1);
+    a.setAttribute('href', other ? a.dataset.own.replace('{who.code}', c[0].hero + '&p=' + c.map(function (p) { return p.id; }).join(',')) : a.dataset.own);
+  }
   var real = window.fetch;
   window.fetch = function (url, o) {
+    if (/\/webhook\/christmas/.test(String(url))) thanks();
     if (/\/webhook\/christmas/.test(String(url)) && o && o.body && picked.length) {
       try { o = Object.assign({}, o, { body: JSON.stringify(told(JSON.parse(o.body))) }); } catch (e) { console.error(e); }
     }
